@@ -19,12 +19,16 @@
   }
 
   &.toast {
+    background-color: var(--menu-bg);
+    border: 1px solid var(--menu-border-color);
+    border-radius: v.$radius-lg;
+    box-shadow: none;
+
     &.show {
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
       position: fixed;
       left: 50%;
       bottom: 30%;
+      max-width: calc(100vw - 2rem);
       transform: translateX(-50%);
       -webkit-animation: popup 0.8s;
       animation: popup 0.8s;
@@ -49,15 +53,16 @@
   $slide-in: slide-in 0.3s ease-out;
   $slide-out: slide-out 0.3s ease-out;
   $curtain-height: 2rem;
-  $backdrop: blur(5px);
 
   border-color: var(--toc-popup-border-color);
   border-width: 1px;
   border-radius: v.$radius-lg;
   color: var(--text-color);
-  background: var(--card-bg);
+  background: var(--menu-bg);
+  box-shadow: none;
   margin-top: v.$topbar-height;
-  min-width: 20rem;
+  width: calc(100vw - 2rem);
+  min-width: min(20rem, calc(100vw - 2rem));
   font-size: 1.05rem;
 
   @include bp.sm {
@@ -135,21 +140,19 @@
   }
 
   &::-webkit-backdrop {
-    -webkit-backdrop-filter: $backdrop;
-    backdrop-filter: $backdrop;
+    background: rgb(20 18 24 / 45%);
   }
 
   &::backdrop {
-    -webkit-backdrop-filter: $backdrop;
-    backdrop-filter: $backdrop;
+    background: rgb(20 18 24 / 45%);
   }
 
   &::after {
     display: flex;
     content: '';
     position: relative;
-    background: linear-gradient(transparent, var(--card-bg) 70%);
-    height: $curtain-height;
+    background: transparent;
+    height: 0.5rem;
   }
 
   #toc-popup-content {

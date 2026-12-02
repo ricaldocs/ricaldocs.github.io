@@ -3,7 +3,8 @@
 
 %heading {
   color: var(--heading-color);
-  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   font-family: v.$font-family-heading;
   scroll-margin-top: 3.5rem;
 }
@@ -31,22 +32,21 @@
 }
 
 %tag-hover {
-  @extend %link-color;
-
+  color: var(--sidebar-active-color);
   background: var(--tag-hover);
-  border-color: var(--tag-hover);
-  transition: background 0.35s ease-in-out;
+  border-color: transparent;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
 }
 
 %table-cell {
-  padding: 0.4rem 1rem;
-  font-size: 95%;
-  white-space: nowrap;
+  padding: 0.65rem 1rem;
+  font-size: 0.9375rem;
+  vertical-align: top;
 }
 
 %link-hover {
-  color: #d2603a !important;
-  border-bottom: 1px solid #d2603a;
+  color: var(--link-hover-color) !important;
+  border-bottom: 1px solid var(--link-hover-color);
   text-decoration: none;
 }
 
@@ -92,7 +92,7 @@
     font-style: normal;
     font-size: 80%;
     padding: 0;
-    color: #6d6c6c;
+    color: var(--text-muted-color);
   }
 }
 
@@ -141,7 +141,7 @@
 
 %btn-color {
   button i {
-    color: #999999;
+    color: var(--text-muted-color);
   }
 }
 

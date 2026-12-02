@@ -9,14 +9,15 @@
   position: fixed;
   right: 1rem;
   bottom: calc(v.$footer-height-large - v.$back2top-size / 2);
-  background: var(--button-bg);
+  background: var(--sidebar-hover-bg);
   color: var(--btn-backtotop-color);
   padding: 0;
   width: v.$back2top-size;
   height: v.$back2top-size;
-  border-radius: 50%;
+  border-radius: v.$radius-lg;
   border: 1px solid var(--btn-backtotop-border-color);
-  transition: opacity 0.5s ease-in-out, transform 0.2s ease-out;
+  box-shadow: none;
+  transition: opacity 0.3s ease-in-out, background-color 0.2s ease, color 0.2s ease;
 
   @include bp.lg {
     right: 5%;
@@ -34,14 +35,14 @@
   }
 
   &:hover {
-    transform: translate3d(0, -5px, 0);
-    -webkit-transform: translate3d(0, -5px, 0);
+    background: var(--link-color);
+    color: var(--main-bg);
   }
 
   i {
     line-height: v.$back2top-size;
     position: relative;
-    bottom: 2px;
+    bottom: 1px;
   }
 
   &.show {

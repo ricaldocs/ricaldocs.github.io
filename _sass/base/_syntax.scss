@@ -14,6 +14,7 @@
   @extend %code-snippet-bg;
 
   overflow: auto;
+  padding-top: 0.65rem;
   padding-bottom: 0.75rem;
 
   @at-root figure#{&} {
@@ -63,10 +64,11 @@ code {
   color: var(--code-color);
 
   &.highlighter-rouge {
-    font-size: v.$code-font-size;
-    padding: 3px 5px;
+    font-size: 0.86em;
+    padding: 0.12em 0.4em;
     overflow-wrap: break-word;
-    border-radius: v.$radius-sm;
+    border-radius: 6px;
+    border: 1px solid var(--language-border-color);
     background-color: var(--inline-code-bg);
   }
 
@@ -78,8 +80,9 @@ code {
   }
 
   a > &.highlighter-rouge {
-    padding-bottom: 0; /* show link's underline */
+    padding: 0.08em 0.35em;
     color: inherit;
+    border-color: transparent;
   }
 
   a:hover > &.highlighter-rouge {
@@ -109,16 +112,20 @@ div[class^='language-'] {
   @extend %rounded;
   @extend %code-snippet-bg;
 
-  box-shadow: var(--language-border-color) 0 0 0 1px;
+  border: 1px solid var(--language-border-color);
+  box-shadow: none;
 
   .content > & {
     @include mx.ml-mr(-1rem);
 
     border-radius: 0;
+    border-left: 0;
+    border-right: 0;
 
     @include bp.sm {
       @include mx.ml-mr(0);
 
+      border: 1px solid var(--language-border-color);
       border-radius: v.$radius-lg;
     }
   }
@@ -130,8 +137,12 @@ div[class^='language-'] {
     justify-content: space-between;
     align-items: center;
     height: v.$code-header-height;
-    margin-left: 0.75rem;
-    margin-right: 0.25rem;
+    margin: 0;
+    padding: 0 0.25rem 0 0.75rem;
+    background-color: var(--card-header-bg);
+    border-bottom: 1px solid var(--language-border-color);
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
 
     /* the label block */
     span {
@@ -168,14 +179,14 @@ div[class^='language-'] {
     /* clipboard */
     button {
       @extend %cursor-pointer;
-      @extend %rounded;
 
+      border-radius: v.$radius-sm;
       border: 1px solid transparent;
-      height: 2rem;
-      width: 2rem;
-      margin-right: 0.125rem;
+      height: 1.9rem;
+      width: 1.9rem;
+      margin-right: 0.15rem;
       padding: 0;
-      background-color: inherit;
+      background-color: transparent;
 
       i {
         color: var(--code-header-icon-color);
@@ -197,16 +208,16 @@ div[class^='language-'] {
       }
 
       &:not([timeout]):hover {
-        background-color: rgb(128 128 128 / 37%);
+        background-color: var(--sidebar-hover-bg);
 
         i {
-          color: white;
+          color: var(--sidebar-active-color);
         }
       }
     }
 
     @include bp.sm {
-      @include mx.ml-mr(0);
+      padding: 0 0.35rem 0 0;
 
       $dot-margin: 1rem;
 
@@ -236,6 +247,7 @@ div[class^='language-'] {
   }
 
   .highlight {
+    padding-top: 0.5rem;
     border-top-left-radius: 0;
     border-top-right-radius: 0;
   }

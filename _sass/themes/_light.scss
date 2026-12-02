@@ -1,145 +1,130 @@
 @mixin styles {
+  /* Material You (M3) Light - Clean 2D Flat */
   /* Framework color */
-  --main-bg: #ffffff;
-  --mask-bg: #f5f3fb;
-  --main-border-color: #e8e5ef;
+  --main-bg: #fdfbfe;
+  --mask-bg: #eee9f6;
+  --main-border-color: #e3dce9;
 
   /* Common color */
-  --text-color: #0f0e1a;
-  --text-muted-color: #6b6a8a;
-  --text-muted-highlight-color: #3b3a54;
-  --heading-color: #0f0e1a;
-  --label-color: #6b6a8a;
-  --blockquote-border-color: #7c3aed;
-  --blockquote-text-color: #3b3a54;
-  --link-color: #7c3aed;
-  --link-underline-color: #e8e5ef;
-  --button-bg: #ffffff;
-  --btn-border-color: #e8e5ef;
-  --btn-backtotop-color: #6b6a8a;
-  --btn-backtotop-border-color: #e8e5ef;
-  --checkbox-color: #e8e5ef;
-  --checkbox-checked-color: #7c3aed;
-  --img-bg: radial-gradient(circle, #ffffff 0%, #f5f3fb 100%);
+  --text-color: #1d1b20;
+  --text-muted-color: #49454f;
+  --text-muted-highlight-color: #322f37;
+  --heading-color: #1d1b20;
+  --label-color: #49454f;
+  --blockquote-border-color: #6750a4;
+  --blockquote-text-color: #49454f;
+  --link-color: #6750a4;
+  --link-hover-color: #4f378b;
+  --link-underline-color: #cac4d0;
+  --button-bg: #f4f0f8;
+  --btn-border-color: #dfd8e7;
+  --btn-backtotop-color: #21005d;
+  --btn-backtotop-border-color: transparent;
+  --card-header-bg: #ebe5f4;
+  --checkbox-color: #79747e;
+  --checkbox-checked-color: #6750a4;
+  --img-bg: #f4f0f8;
   --shimmer-bg: linear-gradient(
     90deg,
-    rgb(255 255 255 / 0%) 0%,
-    rgb(245 243 251 / 100%) 50%,
-    rgb(255 255 255 / 0%) 100%
+    rgb(253 251 254 / 0%) 0%,
+    rgb(235 229 244 / 100%) 50%,
+    rgb(253 251 254 / 0%) 100%
   );
   --menu-bg: #ffffff;
-  --menu-border-color: #e8e5ef;
-  --menu-shadow-color: rgb(124 58 237 / 8%);
-  --menu-active-color: #7c3aed;
-  --menu-highlight-bg: #ede9fe;
+  --menu-border-color: #dfd8e7;
+  --menu-shadow-color: transparent;
+  --menu-active-color: #21005d;
+  --menu-highlight-bg: #eaddff;
 
   /* Sidebar */
-  --site-title-color: #0f0e1a;
-  --site-subtitle-color: #6b6a8a;
-  --sidebar-bg: #faf9fe;
-  --sidebar-border-color: #e8e5ef;
-  --sidebar-muted-color: #6b6a8a;
-  --sidebar-active-color: #7c3aed;
-  --sidebar-hover-bg: #ede9fe;
-  --sidebar-btn-bg: #ffffff;
-  --sidebar-btn-color: #6b6a8a;
-  --avatar-border-color: #e8e5ef;
+  --site-title-color: #1d1b20;
+  --site-subtitle-color: #49454f;
+  --sidebar-bg: #f4f0f8;
+  --sidebar-border-color: #e3dce9;
+  --sidebar-muted-color: #49454f;
+  --sidebar-active-color: #21005d;
+  --sidebar-hover-bg: #eaddff;
+  --sidebar-btn-bg: #ebe5f4;
+  --sidebar-btn-color: #49454f;
+  --avatar-border-color: #dfd8e7;
 
   /* Topbar */
-  --topbar-bg: rgb(255 255 255 / 95%);
-  --topbar-text-color: #3b3a54;
-  --search-border-color: #e8e5ef;
-  --search-icon-color: #6b6a8a;
-  --input-focus-border-color: #7c3aed;
+  --topbar-bg: #fdfbfe;
+  --topbar-text-color: #1d1b20;
+  --search-bg: #eee9f6;
+  --search-border-color: transparent;
+  --search-icon-color: #49454f;
+  --input-focus-border-color: #6750a4;
 
   /* Home page */
-  --post-list-text-color: #3b3a54;
-  --btn-patinator-text-color: #6b6a8a;
-  --btn-paginator-hover-color: #ede9fe;
+  --post-list-text-color: #49454f;
+  --btn-patinator-text-color: #49454f;
+  --btn-paginator-hover-color: #eaddff;
 
   /* Posts */
-  --toc-highlight: #7c3aed;
-  --toc-popup-border-color: #e8e5ef;
-  --btn-share-color: #6b6a8a;
-  --btn-share-hover-color: #7c3aed;
-  --card-bg: #ffffff;
-  --card-hover-bg: #faf9fe;
-  --card-shadow:
-    rgb(124 58 237 / 4%) 0 2px 8px 0, rgb(232 229 239 / 100%) 0 0 0 1px;
-  --footnote-target-bg: #ede9fe;
-  --tb-odd-bg: #faf9fe;
-  --tb-border-color: #e8e5ef;
-  --dash-color: #e8e5ef;
-  --kbd-wrap-color: #e8e5ef;
-  --kbd-text-color: #0f0e1a;
-  --kbd-bg-color: #ffffff;
-  --prompt-text-color: #3b3a54;
-  --prompt-tip-bg: rgb(16 185 129 / 8%);
-  --prompt-tip-icon-color: #10b981;
-  --prompt-info-bg: #ede9fe;
-  --prompt-info-icon-color: #7c3aed;
-  --prompt-warning-bg: rgb(245 158 11 / 8%);
-  --prompt-warning-icon-color: #f59e0b;
-  --prompt-danger-bg: rgb(239 68 68 / 8%);
-  --prompt-danger-icon-color: #ef4444;
+  --toc-highlight: #6750a4;
+  --toc-popup-border-color: #dfd8e7;
+  --btn-share-color: #49454f;
+  --btn-share-hover-color: #6750a4;
+  --card-bg: #f5f1fa;
+  --card-hover-bg: #ebe5f4;
+  --card-shadow: none;
+  --footnote-target-bg: #eaddff;
+  --tb-odd-bg: #f6f3fb;
+  --tb-even-bg: #fdfbfe;
+  --tb-border-color: #e3dce9;
+  --dash-color: #d5cee0;
+  --kbd-wrap-color: #d5cee0;
+  --kbd-text-color: #1d1b20;
+  --kbd-bg-color: #f4f0f8;
+  --prompt-text-color: #1d1b20;
+  --prompt-tip-bg: #e6f4ea;
+  --prompt-tip-icon-color: #146c2e;
+  --prompt-info-bg: #eaddff;
+  --prompt-info-icon-color: #21005d;
+  --prompt-warning-bg: #fef3d6;
+  --prompt-warning-icon-color: #7c4d00;
+  --prompt-danger-bg: #f9dedc;
+  --prompt-danger-icon-color: #8c1d18;
 
   /* Tags */
-  --tag-border: #e8e5ef;
-  --tag-shadow: #e8e5ef;
-  --tag-hover: #ede9fe;
-  --search-tag-bg: #faf9fe;
+  --tag-border: #dfd8e7;
+  --tag-shadow: transparent;
+  --tag-hover: #eaddff;
+  --search-tag-bg: #eee9f6;
 
   /* Categories */
-  --categories-border: #e8e5ef;
-  --categories-hover-bg: #ede9fe;
-  --categories-icon-hover-color: #7c3aed;
+  --categories-border: #e3dce9;
+  --categories-hover-bg: #eaddff;
+  --categories-icon-hover-color: #21005d;
 
   /* Archive */
-  --timeline-color: #e8e5ef;
-  --timeline-node-bg: #7c3aed;
-  --timeline-year-dot-color: #ffffff;
+  --timeline-color: #e3dce9;
+  --timeline-node-bg: #6750a4;
+  --timeline-year-dot-color: #fdfbfe;
 
   /* --- Custom code light mode colors --- */
-  --language-border-color: #e8e5ef;
-  --highlight-bg-color: #faf9fe;
-  --highlighter-rouge-color: #7c3aed;
-  --highlight-lineno-color: #6b6a8a;
-  --inline-code-bg: #f5f3fb;
-  --code-color: #0f0e1a;
-  --code-header-text-color: #6b6a8a;
-  --code-header-muted-color: #e8e5ef;
-  --code-header-icon-color: #6b6a8a;
-  --clipboard-checked-color: #10b981;
+  --language-border-color: #e3dce9;
+  --highlight-bg-color: #f4f0f8;
+  --highlighter-rouge-color: #6750a4;
+  --highlight-lineno-color: #79747e;
+  --inline-code-bg: #ebe4f3;
+  --code-color: #21005d;
+  --code-header-text-color: #49454f;
+  --code-header-muted-color: #d5cee0;
+  --code-header-icon-color: #49454f;
+  --clipboard-checked-color: #146c2e;
+  --filepath-text-color: #322f37;
 
   [class^='prompt-'] {
-    --link-underline-color: #e8e5ef;
+    --link-underline-color: #cac4d0;
   }
 
   .dark {
     display: none;
   }
 
-  body {
-    line-height: 1.7;
-    font-size: 16px;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    line-height: 1.3;
-    margin-top: 2em;
-    margin-bottom: 0.8em;
-  }
-
-  p {
-    margin-bottom: 1.5em;
-  }
-
-  /* --- Syntax highlight theme from `rougify style github` --- */
+  /* --- Syntax highlight theme (Material You Light) --- */
 
   .highlight table td {
     padding: 8px;
@@ -151,8 +136,8 @@
 
   .highlight,
   .highlight .w {
-    color: #0f0e1a;
-    background-color: #faf9fe;
+    color: #1d1b20;
+    background-color: #f4f0f8;
   }
 
   .highlight .k,
@@ -162,34 +147,34 @@
   .highlight .kr,
   .highlight .kt,
   .highlight .kv {
-    color: #ef4444;
+    color: #b3261e;
   }
 
   .highlight .gr {
-    color: #faf9fe;
+    color: #f4f0f8;
   }
 
   .highlight .gd {
-    color: #991b1b;
-    background-color: #fef2f2;
+    color: #8c1d18;
+    background-color: #f9dedc;
   }
 
   .highlight .nb,
   .highlight .nc,
   .highlight .no,
   .highlight .nn {
-    color: #d97706;
+    color: #7c4d00;
   }
 
   .highlight .sr,
   .highlight .na,
   .highlight .nt,
   .highlight .gi {
-    color: #10b981;
+    color: #146c2e;
   }
 
   .highlight .gi {
-    background-color: #ecfdf5;
+    background-color: #e6f4ea;
   }
 
   .highlight .kc,
@@ -217,7 +202,7 @@
   .highlight .ow,
   .highlight .gh,
   .highlight .gu {
-    color: #7c3aed;
+    color: #6750a4;
   }
 
   .highlight .gh,
@@ -236,18 +221,18 @@
   .highlight .sx,
   .highlight .s1,
   .highlight .ss {
-    color: #5b21b6;
+    color: #4f378b;
   }
 
   .highlight .nd,
   .highlight .nf,
   .highlight .fm {
-    color: #6d28d9;
+    color: #7d5260;
   }
 
   .highlight .err {
-    color: #faf9fe;
-    background-color: #991b1b;
+    color: #f4f0f8;
+    background-color: #b3261e;
   }
 
   .highlight .c,
@@ -260,7 +245,7 @@
   .highlight .cs,
   .highlight .gl,
   .highlight .gt {
-    color: #6b6a8a;
+    color: #79747e;
     font-style: italic;
   }
 
@@ -268,7 +253,7 @@
   .highlight .si,
   .highlight .ge,
   .highlight .gs {
-    color: #0f0e1a;
+    color: #1d1b20;
   }
 
   .highlight .ge {

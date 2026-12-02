@@ -2,12 +2,18 @@
 @use '../abstracts/placeholders';
 
 %-category-icon-color {
-  color: gray;
+  color: var(--text-muted-color);
+}
+
+.categories.card,
+.categories .list-group-item {
+  background-color: var(--card-bg);
 }
 
 .categories {
   margin-bottom: 2rem;
-  border-color: var(--categories-border);
+  border: 1px solid var(--categories-border);
+  box-shadow: none;
 
   &.card,
   .list-group {
@@ -20,10 +26,12 @@
     padding: 0.75rem;
     border-radius: $radius;
     border-bottom: 0;
+    background-color: var(--card-header-bg);
 
     &.hide-border-bottom {
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
+      border-bottom: 1px solid var(--categories-border);
     }
   }
 
@@ -37,14 +45,17 @@
     border-left: none;
     border-right: none;
     padding-left: 2rem;
+    border-color: var(--categories-border);
 
     &:first-child {
+      border-top: 0;
       border-top-left-radius: 0;
       border-top-right-radius: 0;
     }
 
     &:last-child {
       border-bottom: 0;
+      border-bottom-color: var(--card-bg);
     }
   }
 } /* .categories */
@@ -54,7 +65,7 @@
   height: 1.7rem;
   border-radius: 50%;
   text-align: center;
-  color: #6c757d !important;
+  color: var(--text-muted-color) !important;
 
   i {
     position: relative;

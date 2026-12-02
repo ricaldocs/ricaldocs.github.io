@@ -17,6 +17,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
   overflow-y: auto;
   width: v.$sidebar-width;
   background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border-color);
 
   /* Hide scrollbar for IE, Edge and Firefox */
   -ms-overflow-style: none; /* IE and Edge */
@@ -57,7 +58,8 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     width: 6.5rem;
     height: 6.5rem;
     overflow: hidden;
-    box-shadow: var(--avatar-border-color) 0 0 0 2px;
+    border: 2px solid var(--avatar-border-color);
+    box-shadow: none;
     transform: translateZ(0); /* fixed the zoom in Safari */
 
     @include bp.sm {
@@ -66,10 +68,10 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     }
 
     img {
-      transition: transform 0.5s;
+      transition: transform 0.35s ease;
 
       &:hover {
-        transform: scale(1.2);
+        transform: scale(1.06);
       }
     }
   }
@@ -116,7 +118,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     color: var(--site-subtitle-color);
     margin-top: 0.25rem;
     word-spacing: 1px;
-    height: 3rem;
+    min-height: 2.25rem;
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
@@ -127,31 +129,32 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     margin-bottom: 2rem;
 
     li.nav-item {
-      opacity: 0.9;
       width: 100%;
 
       @include mx.pl-pr(1.5rem);
 
       @include bp.xxxl {
-        @include mx.pl-pr(2.75rem);
+        @include mx.pl-pr(2.5rem);
       }
 
       a.nav-link {
-        @include mx.pt-pb(0.6rem);
+        @include mx.pt-pb(0.65rem);
+        @include mx.pl-pr(1rem);
 
         display: flex;
         align-items: center;
-        border-radius: 0.75rem;
+        border-radius: 9999px;
         font-weight: 600;
 
         &:hover {
           background-color: var(--sidebar-hover-bg);
+          color: var(--sidebar-active-color);
         }
 
         i {
           font-size: 95%;
-          opacity: 0.8;
-          margin-right: 1.5rem;
+          opacity: 0.85;
+          margin-right: 1.25rem;
         }
 
         span {
@@ -196,17 +199,17 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
       border-radius: 50%;
       color: var(--sidebar-btn-color);
       background-color: var(--sidebar-btn-bg);
+      border: 1px solid var(--sidebar-border-color);
+      box-shadow: none;
       text-align: center;
       display: flex;
       align-items: center;
       justify-content: center;
 
-      &:not(:focus-visible) {
-        box-shadow: var(--sidebar-border-color) 0 0 0 1px;
-      }
-
       &:hover {
         background-color: var(--sidebar-hover-bg);
+        color: var(--sidebar-active-color);
+        border-color: transparent;
       }
     }
 
@@ -277,9 +280,10 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
 
       + .dropdown-menu {
         background-color: var(--menu-bg);
-        border-color: var(--menu-border-color);
-        box-shadow: var(--menu-shadow-color) 0 1px 4px;
-        border-radius: 0.75rem !important;
+        border: 1px solid var(--menu-border-color);
+        box-shadow: none;
+        border-radius: v.$radius-lg !important;
+        padding: 0.35rem !important;
 
         &.show {
           display: flex;
@@ -291,7 +295,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
         }
 
         .dropdown-item {
-          border-radius: 0.5rem;
+          border-radius: 9999px;
           color: var(--sidebar-muted-color);
           font-size: 90%;
 
@@ -303,7 +307,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
               content: '\f00c';
               font: var(--fa-font-solid);
               font-size: 0.75rem;
-              color: var(--sidebar-btn-color);
+              color: var(--menu-active-color);
               margin-left: auto;
               padding-left: 1rem;
             }
@@ -313,10 +317,11 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
           &:hover,
           &.active {
             background-color: var(--menu-highlight-bg);
+            color: var(--menu-active-color);
           }
 
           > i {
-            color: var(--sidebar-btn-color);
+            color: inherit;
             margin-right: 0.5rem;
           }
         }

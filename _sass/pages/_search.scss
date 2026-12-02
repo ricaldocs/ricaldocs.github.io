@@ -4,11 +4,13 @@
 
 search {
   display: flex;
+  align-items: center;
   width: 100%;
-  border-radius: 1rem;
+  height: 2.35rem;
+  border-radius: 9999px;
   border: 1px solid var(--search-border-color);
-  background: var(--main-bg);
-  padding: 0 0.5rem;
+  background: var(--search-bg);
+  padding: 0.1rem 0.75rem;
 
   i {
     z-index: 2;
@@ -18,6 +20,10 @@ search {
 
   @include bp.lt(bp.get(lg)) {
     display: none;
+
+    &.d-flex {
+      margin-left: 0 !important;
+    }
   }
 
   @include bp.lg {
@@ -111,7 +117,7 @@ search {
 
     /* icons */
     i {
-      color: #818182;
+      color: var(--text-muted-color);
       margin-right: 0.15rem;
       font-size: 80%;
     }
@@ -132,6 +138,7 @@ search {
   color: var(--link-color);
   display: none;
   white-space: nowrap;
+  margin-left: 0.5rem;
 
   @extend %cursor-pointer;
 }
@@ -168,10 +175,11 @@ search {
     display: inline-block;
     line-height: 1rem;
     font-size: 1rem;
+    border-radius: 9999px;
     background: var(--search-tag-bg);
-    border: none;
-    padding: 0.5rem;
-    margin: 0 1.25rem 1rem 0;
+    border: 1px solid var(--tag-border);
+    padding: 0.45rem 0.85rem;
+    margin: 0 0.75rem 0.85rem 0;
 
     &::before {
       content: '#';

@@ -53,10 +53,13 @@ img {
 }
 
 blockquote {
-  border-left: 0.125rem solid var(--blockquote-border-color);
-  padding-left: 1rem;
+  border-left: 3px solid var(--blockquote-border-color);
+  padding: 0.75rem 1.1rem;
+  background-color: var(--card-bg);
+  border-radius: 0 v.$radius-sm v.$radius-sm 0;
   color: var(--blockquote-text-color);
   margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
 
   > p:last-child {
     margin-bottom: 0;
@@ -64,8 +67,9 @@ blockquote {
 
   &[class^='prompt-'] {
     border-left: 0;
+    border: 1px solid var(--main-border-color);
     position: relative;
-    padding: 1rem 1rem 1rem 3rem;
+    padding: 1rem 1.25rem 1rem 3rem;
     color: var(--prompt-text-color);
 
     @extend %rounded;
@@ -95,12 +99,12 @@ kbd {
   min-width: 1.75rem;
   text-align: center;
   margin: 0 0.3rem;
-  padding-top: 0.1rem;
+  padding: 0.05rem 0.4rem;
   color: var(--kbd-text-color);
   background-color: var(--kbd-bg-color);
   border-radius: v.$radius-sm;
-  border: solid 1px var(--kbd-wrap-color);
-  box-shadow: inset 0 -2px 0 var(--kbd-wrap-color);
+  border: 1px solid var(--kbd-wrap-color);
+  box-shadow: none;
 }
 
 hr {
@@ -175,10 +179,7 @@ main {
   @include bp.lte(bp.get(sm)) {
     .content {
       > blockquote[class^='prompt-'] {
-        @include mx.ml-mr(-1rem);
-
-        border-radius: 0;
-        max-width: none;
+        padding: 0.9rem 1rem 0.9rem 2.75rem;
       }
     }
   }
@@ -229,6 +230,8 @@ main {
 .table-wrapper {
   overflow-x: auto;
   margin-bottom: 1.5rem;
+  border: 1px solid var(--tb-border-color);
+  border-radius: v.$radius-lg;
 
   > table {
     min-width: 100%;
@@ -236,16 +239,25 @@ main {
     border-spacing: 0;
 
     thead {
-      border-bottom: solid 2px rgb(210 215 217 / 75%);
+      background-color: var(--card-header-bg);
+      color: var(--heading-color);
+      border-bottom: 1px solid var(--tb-border-color);
 
       th {
         @extend %table-cell;
+
+        font-weight: 600;
+        white-space: nowrap;
       }
     }
 
     tbody {
       tr {
         border-bottom: 1px solid var(--tb-border-color);
+
+        &:last-child {
+          border-bottom: 0;
+        }
 
         &:nth-child(2n) {
           background-color: var(--tb-even-bg);

@@ -24,10 +24,12 @@
     background: none;
 
     %img-radius {
-      border-radius: v.$radius-lg v.$radius-lg 0 0;
+      $inner-radius: calc(v.$radius-lg - 1px);
+
+      border-radius: $inner-radius $inner-radius 0 0;
 
       @include bp.md {
-        border-radius: 0 v.$radius-lg v.$radius-lg 0;
+        border-radius: 0 $inner-radius $inner-radius 0;
       }
     }
 
@@ -133,22 +135,26 @@
 
     .page-link {
       color: var(--btn-patinator-text-color);
-      padding: 0 0.6rem;
-      border-radius: 0.5rem;
-      border: 0;
+      padding: 0 0.7rem;
+      border-radius: 9999px;
+      border: 1px solid transparent;
       background-color: inherit;
     }
 
     &.active {
       .page-link {
         background-color: var(--btn-paginator-hover-color);
+        color: var(--sidebar-active-color);
+        font-weight: 600;
       }
     }
 
     &:not(.active) {
       .page-link {
         &:hover {
-          box-shadow: inset var(--btn-border-color) 0 0 0 1px;
+          background-color: var(--card-bg);
+          border-color: var(--btn-border-color);
+          box-shadow: none;
         }
       }
     }
@@ -157,7 +163,8 @@
       cursor: not-allowed;
 
       .page-link {
-        color: rgb(108 117 125 / 57%);
+        color: var(--text-muted-color);
+        opacity: 0.45;
       }
     }
   } /* .page-item */

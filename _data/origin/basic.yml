@@ -5,7 +5,7 @@ webfonts: /assets/lib/fonts/main.css
 # Libraries
 
 toc:
-  css: /assets/lib/tocbot/tocbot.min.css
+  css: /assets/css/tocbot.min.css
   js: /assets/lib/tocbot/tocbot.min.js
 
 fontawesome:
@@ -29,8 +29,8 @@ glightbox:
   js: /assets/lib/glightbox/glightbox.min.js
 
 lazy-polyfill:
-  css: /assets/lib/loading-attribute-polyfill/loading-attribute-polyfill.min.css
-  js: /assets/lib/loading-attribute-polyfill/loading-attribute-polyfill.umd.min.js
+  css: /assets/css/loading-attribute-polyfill.min.css
+  js: /assets/js/loading-attribute-polyfill.umd.min.js
 
 clipboard:
   js: /assets/lib/clipboard/clipboard.min.js

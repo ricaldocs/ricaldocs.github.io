@@ -56,28 +56,24 @@
       border: 3px solid;
       background-color: var(--timeline-year-dot-color);
       border-color: var(--timeline-node-bg);
-      box-shadow: 0 0 2px 0 #c2c6cc;
+      box-shadow: none;
       z-index: 1;
     }
   }
 
   ul {
     li {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       line-height: 3rem;
+      margin-left: -0.5rem;
+      padding-left: 0.5rem;
+      padding-right: 0.75rem;
 
       @extend %text-ellipsis;
 
       &:nth-child(odd) {
-        background-color: var(--main-bg, #ffffff);
-        background-image: linear-gradient(
-          to left,
-          #ffffff,
-          #fbfbfb,
-          #fbfbfb,
-          #fbfbfb,
-          #ffffff
-        );
+        background-color: var(--card-bg);
+        border-radius: 8px;
       }
 
       &::before {
@@ -133,7 +129,7 @@
       top: 1.35rem;
       left: 71px;
       background-color: var(--timeline-node-bg);
-      box-shadow: 0 0 3px 0 #c2c6cc;
+      box-shadow: none;
       z-index: 1;
     }
   }

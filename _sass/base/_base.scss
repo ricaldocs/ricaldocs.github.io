@@ -97,26 +97,14 @@ main {
 .post-preview {
   @extend %rounded;
 
-  border: 0;
+  border: 1px solid var(--main-border-color);
   background: var(--card-bg);
-  box-shadow: var(--card-shadow);
-
-  &::before {
-    @extend %rounded;
-
-    content: '';
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    background-color: var(--card-hover-bg);
-    opacity: 0;
-    transition: opacity 0.35s ease-in-out;
-  }
+  box-shadow: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 
   &:hover {
-    &::before {
-      opacity: 0.3;
-    }
+    background: var(--card-hover-bg);
+    border-color: var(--dash-color);
   }
 }
 
@@ -135,12 +123,45 @@ main {
 }
 
 .content {
-  font-size: 1.08rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
   margin-top: 2rem;
   overflow-wrap: break-word;
 
-  @include bp.xl {
-    font-size: 1.03rem;
+  @include bp.md {
+    font-size: 1.05rem;
+  }
+
+  p {
+    margin-bottom: 1.35em;
+  }
+
+  h2 {
+    margin-top: 2.4rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--main-border-color);
+    font-weight: 700;
+  }
+
+  h3 {
+    margin-top: 1.9rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+  }
+
+  h4,
+  h5,
+  h6 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+  }
+
+  strong,
+  b {
+    color: var(--heading-color);
+    font-weight: 600;
   }
 
   a {
@@ -169,8 +190,9 @@ main {
       padding-inline-start: 1.75rem;
 
       li {
-        margin: 0.25rem 0;
+        margin: 0.35rem 0;
         padding-left: 0.25rem;
+        line-height: 1.7;
       }
 
       ol,
@@ -236,19 +258,20 @@ main {
   display: inline-block;
   min-width: 2rem;
   text-align: center;
-  border-radius: 0.5rem;
+  border-radius: 9999px;
   border: 1px solid var(--btn-border-color);
-  padding: 0 0.4rem;
+  background-color: var(--card-bg);
+  padding: 0.1rem 0.65rem;
   color: var(--text-muted-color);
-  line-height: 1.3rem;
+  line-height: 1.35rem;
 
   &:not(:last-child) {
-    margin-right: 0.2rem;
+    margin-right: 0.35rem;
   }
 }
 
 .rounded-10 {
-  border-radius: 10px !important;
+  border-radius: v.$radius-lg !important;
 }
 
 .img-link {
@@ -338,7 +361,7 @@ main {
 }
 
 .btn-box-shadow {
-  box-shadow: var(--card-shadow);
+  box-shadow: none;
 }
 
 /* overwrite bootstrap muted */
@@ -355,13 +378,19 @@ main {
 
 /* Overwrite bootstrap outline button */
 .btn.btn-outline-primary {
+  color: var(--link-color);
+  border-color: var(--btn-border-color);
+
   &:not(.disabled):hover {
-    border-color: #007bff !important;
+    background-color: var(--sidebar-hover-bg) !important;
+    color: var(--sidebar-active-color) !important;
+    border-color: transparent !important;
   }
 }
 
 .disabled {
-  color: rgb(206 196 196);
+  color: var(--text-muted-color);
+  opacity: 0.45;
   pointer-events: auto;
   cursor: not-allowed;
 }
@@ -373,7 +402,7 @@ main {
 .input-focus {
   box-shadow: none;
   border-color: var(--input-focus-border-color) !important;
-  background: center !important;
+  background: var(--search-bg) !important;
   transition:
     background-color 0.15s ease-in-out,
     border-color 0.15s ease-in-out;
@@ -409,11 +438,11 @@ mjx-container {
   }
 
   .nav-link {
-    transition: background-color 0.3s ease-in-out;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
   }
 
   .post-preview {
-    transition: background-color 0.35s ease-in-out;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
   }
 }
 
