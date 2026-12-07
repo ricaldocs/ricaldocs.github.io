@@ -209,8 +209,8 @@ sudo apt install -y torsocks
 torsocks curl http://xxxxxxxxxxxxxxxx.onion
 ```
 1. Dari perangkat lain di jaringan berbeda (bukan server yang sama), akses alamat `.onion` melalui Tor Browser.
-    ![NoCOMINT](../assets/img/posts/2026-06-04-panduan-implementasi-hidden-service-tor.md/nocomint.webp)
-    _NoCOMINT by Ricalnet_
+    ![Privoss Chat](../assets/img/posts/2026-06-04-panduan-implementasi-hidden-service-tor.md/privoss-chat.webp)
+    _Privoss Chat_
 
 2. Periksa log akses aplikasi web untuk memastikan request masuk melalui localhost (127.0.0.1), bukan IP eksternal.
 

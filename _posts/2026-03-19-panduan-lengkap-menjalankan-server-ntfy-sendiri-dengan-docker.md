@@ -21,7 +21,7 @@ Sebelum memulai, pastikan sistem Anda telah memenuhi persyaratan berikut:
 
 ## 1. Instalasi Docker
 
-Docker adalah prerequisite mutlak sebelum menjalankan Ntfy. Ricalnet menyediakan script instalasi otomatis yang telah teruji di berbagai distribusi Linux.
+Docker adalah prerequisite mutlak sebelum menjalankan Ntfy. Privoss menyediakan script instalasi otomatis yang telah teruji di berbagai distribusi Linux.
 
 ### Clone Repository dan Instalasi Otomatis
 

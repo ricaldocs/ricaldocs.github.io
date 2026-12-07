@@ -415,7 +415,8 @@ dipen logs element-web
 
 Buka `http://127.0.0.1:9502` di browser.
 
-![alt text](../assets/img/posts/2025-09-14-cara-instal-matrix-synapse-dengan-docker-untuk-komunikasi-yang-aman-dan-privat/nocomint-sign-in.webp)
+![Privoss Chat](../assets/img/posts/2025-09-14-cara-instal-matrix-synapse-dengan-docker-untuk-komunikasi-yang-aman-dan-privat/privoss-chat.webp)
+_Privoss Chat_
 
 ## 5. Verifikasi dan Troubleshooting
 

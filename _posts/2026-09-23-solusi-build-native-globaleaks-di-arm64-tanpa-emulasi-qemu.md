@@ -89,8 +89,8 @@ Yang tidak dicakup: serangan fisik terhadap server, kompromi host OS, atau seran
 ### Langkah 1: Clone Repositori
 
 ```bash
-git clone https://git.privoss.web.id/rical/ricalnet-web.git ~/ricalnet-web
-cd ~/ricalnet-web/globaleaks
+git clone https://git.privoss.web.id/rical/leaks.git ~/leaks
+cd ~/leaks
 ```
 
 Repositori ini menyediakan `Containerfile` yang telah dikonfigurasi untuk build ARM64. Direktori `globaleaks` berisi seluruh konteks build yang diperlukan.

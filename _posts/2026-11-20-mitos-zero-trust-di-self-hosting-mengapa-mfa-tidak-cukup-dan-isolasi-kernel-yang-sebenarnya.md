@@ -1,8 +1,8 @@
 ---
 title: "Mitos Zero Trust di Self-Hosting: Mengapa MFA Tidak Cukup dan Isolasi Kernel yang Sebenarnya"
 description: Mengapa MFA saja tidak cukup untuk Zero Trust? Pelajari isolasi kernel, rootless Podman, dan binding localhost untuk membatasi blast radius di infrastruktur self-hosted.
-categories: [Cybersecurity, Privacy]
-tags: [privacy, globaleaks, threat model]
+categories: [Cybersecurity, Threat Model]
+tags: [privacy, globaleaks]
 author: rical
 last_modified_at: 2026-11-21
 pin: true
