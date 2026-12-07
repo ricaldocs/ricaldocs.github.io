@@ -26,12 +26,12 @@ Mengapa harus `regctl` dan bukan `skopeo` atau tool lain? Karena `regctl` menyed
 Sebelum memulai proses push, pastikan image yang sudah di-build di Podman memiliki tag yang sesuai dengan target registry Forgejo. Jika image masih bernama `localhost/globaleaks-arm64:latest`, tambahkan tag baru tanpa perlu build ulang:
 
 ```bash
-podman tag localhost/globaleaks-arm64:latest git.ricalnet.my.id/rical/globaleaks-arm64:latest
+podman tag localhost/globaleaks-arm64:latest git.privoss.web.id/rical/globaleaks-arm64:latest
 ```
 
 Mengapa langkah ini:
 - `podman tag` hanya membuat referensi tambahan ke image yang sama di storage lokal. Tidak ada layer baru, tidak ada rebuild, dan tidak ada konsumsi disk space signifikan.
-- Kedua nama (`localhost/globaleaks-arm64:latest` dan `git.ricalnet.my.id/rical/globaleaks-arm64:latest`) akan menunjuk ke image ID yang identik.
+- Kedua nama (`localhost/globaleaks-arm64:latest` dan `git.privoss.web.id/rical/globaleaks-arm64:latest`) akan menunjuk ke image ID yang identik.
 - Format penamaan `{registry}/{owner}/{image}:{tag}` mengikuti spesifikasi OCI Distribution, sehingga `regctl` dapat mengetahui ke registry mana image harus di-push.
 - Verifikasi dengan `podman images | grep globaleaks` — harusnya ada dua baris dengan image ID yang sama.
 
@@ -57,7 +57,7 @@ Mengapa langkah ini:
 
 Login ke registry Forgejo:
 ```bash
-regctl registry login git.ricalnet.my.id
+regctl registry login git.privoss.web.id
 ```
 
 Mengapa langkah ini:
@@ -69,21 +69,21 @@ Mengapa langkah ini:
 
 Set konfigurasi chunk (cukup sekali, tersimpan di `~/.regctl/config.json`):
 ```bash
-regctl registry set --blob-chunk 20971520 --blob-max 104857600 git.ricalnet.my.id
+regctl registry set --blob-chunk 20971520 --blob-max 104857600 git.privoss.web.id
 ```
 
 Mengapa langkah ini — bagian paling krusial:
 - `--blob-chunk 20971520` = 20MB per potongan upload. Layer akan dipecah menjadi chunk sebesar ini.
 - `--blob-max 104857600` = 100MB. Layer di bawah ukuran ini dikirim utuh; layer di atasnya otomatis di-chunk.
 - Perhitungan: 125 detik timeout ÷ 20MB chunk ≈ 6.25 MB/s throughput minimum yang dibutuhkan. Selama koneksi di atas kecepatan ini, push akan selesai sebelum timeout.
-- Konfigurasi tersimpan permanen per host. Push berikutnya ke `git.ricalnet.my.id` otomatis memakai setting ini.
+- Konfigurasi tersimpan permanen per host. Push berikutnya ke `git.privoss.web.id` otomatis memakai setting ini.
 - Jika masih timeout, turunkan `--blob-chunk` ke `10485760` (10MB).
 
 ### 4. Export Image dari Podman ke OCI Layout
 
 Export image dari Podman ke OCI layout directory:
 ```bash
-podman save --format oci-dir -o ./globaleaks-oci git.ricalnet.my.id/rical/globaleaks-arm64:latest
+podman save --format oci-dir -o ./globaleaks-oci git.privoss.web.id/rical/globaleaks-arm64:latest
 ```
 
 Mengapa langkah ini:
@@ -96,7 +96,7 @@ Mengapa langkah ini:
 
 Push menggunakan regctl image copy:
 ```bash
-regctl image copy ocidir://./globaleaks-oci:latest git.ricalnet.my.id/rical/globaleaks-arm64:latest
+regctl image copy ocidir://./globaleaks-oci:latest git.privoss.web.id/rical/globaleaks-arm64:latest
 ```
 
 Mengapa langkah ini:
@@ -125,8 +125,8 @@ Mengapa langkah ini:
 Setelah instalasi, login, dan `registry set` selesai (cukup sekali), alur push berikutnya menyusut menjadi tiga baris:
 
 ```bash
-podman save --format oci-dir -o ./globaleaks-oci git.ricalnet.my.id/rical/globaleaks-arm64:latest
-regctl image copy ocidir://./globaleaks-oci:latest git.ricalnet.my.id/rical/globaleaks-arm64:latest
+podman save --format oci-dir -o ./globaleaks-oci git.privoss.web.id/rical/globaleaks-arm64:latest
+regctl image copy ocidir://./globaleaks-oci:latest git.privoss.web.id/rical/globaleaks-arm64:latest
 rm -rf ./globaleaks-oci
 ```
 
@@ -137,7 +137,7 @@ Konfigurasi chunk, kredensial login, dan preferensi registry semuanya dibaca oto
 Setelah push selesai, verifikasi keberhasilan:
 
 ```bash
-regctl image digest git.ricalnet.my.id/rical/globaleaks-arm64:latest
+regctl image digest git.privoss.web.id/rical/globaleaks-arm64:latest
 ```
 
 Atau cek di web Forgejo pada tab Packages repositori. Image harus muncul dengan ukuran yang sesuai.
@@ -147,14 +147,14 @@ Atau cek di web Forgejo pada tab Packages repositori. Image harus muncul dengan 
 Uji pull untuk memastikan image bisa diambil kembali:
 
 ```bash
-podman pull git.ricalnet.my.id/rical/globaleaks-arm64:latest
+podman pull git.privoss.web.id/rical/globaleaks-arm64:latest
 ```
 
 ## Catatan Teknis
 
 Pengaturan `regctl` tersimpan di `~/.regctl/config.json` dan tidak mempengaruhi Podman, Docker, atau tool lain. Batasan chunk 20MB hanya berlaku untuk `regctl`; `podman pull` tetap menggunakan mekanisme defaultnya.
 
-Untuk keluar dari registry, gunakan `regctl registry logout git.ricalnet.my.id`. Untuk menghapus semua konfigurasi, hapus direktori `~/.regctl/`.
+Untuk keluar dari registry, gunakan `regctl registry logout git.privoss.web.id`. Untuk menghapus semua konfigurasi, hapus direktori `~/.regctl/`.
 
 Cukup `sudo rm /usr/local/bin/regctl` dan `rm -rf ~/.regctl/` jika ingin menghapus `regctl`. Tidak ada systemd service, cron, atau dependency yang tertinggal.
 
@@ -171,7 +171,7 @@ Solusi paling andal adalah melakukan push langsung ke registry Forgejo melalui k
 ### Prasyarat
 
 - Forgejo berjalan di container dan terikat di `127.0.0.1:9503` (port loopback lokal).
-- Image sudah ada di Podman dengan tag yang menunjuk ke registry publik, misalnya `git.ricalnet.my.id/rical/globaleaks-arm64:latest`.
+- Image sudah ada di Podman dengan tag yang menunjuk ke registry publik, misalnya `git.privoss.web.id/rical/globaleaks-arm64:latest`.
 
 ### Langkah 1: Verifikasi Image Lokal
 
@@ -182,7 +182,7 @@ podman images | grep globaleaks
 Output yang diharapkan:
 ```
 localhost/globaleaks-arm64                  latest    375c277c1ee4  About an hour ago  957 MB
-git.ricalnet.my.id/rical/globaleaks-arm64   latest    375c277c1ee4  About an hour ago  957 MB
+git.privoss.web.id/rical/globaleaks-arm64   latest    375c277c1ee4  About an hour ago  957 MB
 ```
 
 Catat IMAGE ID (`375c277c1ee4`). Image ID ini akan tetap sama setelah di-tag ulang karena tag hanyalah referensi, bukan duplikasi data.
@@ -260,10 +260,10 @@ Perintah ini hanya menghapus tag, bukan image-nya, selama masih ada tag lain yan
 
 ### Langkah 8: Pull dari Mesin Lain via Domain Publik
 
-Setelah image ada di registry, pull dari mesin lain melalui `git.ricalnet.my.id` akan berjalan normal:
+Setelah image ada di registry, pull dari mesin lain melalui `git.privoss.web.id` akan berjalan normal:
 
 ```bash
-podman pull git.ricalnet.my.id/rical/globaleaks-arm64:latest
+podman pull git.privoss.web.id/rical/globaleaks-arm64:latest
 ```
 
 Pull tidak melibatkan upload blob besar. Cloudflare Tunnel hanya meneruskan permintaan GET yang selesai dalam hitungan milidetik, jauh di bawah timeout 125 detik. Batasan yang menghantui push tidak berlaku untuk pull.
@@ -279,11 +279,11 @@ Pull tidak melibatkan upload blob besar. Cloudflare Tunnel hanya meneruskan perm
 | 5 | `podman push 127.0.0.1:9503/...` | Push image |
 | 6 | Buka web Forgejo | Verifikasi push |
 | 7 | `podman rmi 127.0.0.1:9503/...` | Bersihkan tag (opsional) |
-| 8 | `podman pull git.ricalnet.my.id/...` | Pull dari mesin lain |
+| 8 | `podman pull git.privoss.web.id/...` | Pull dari mesin lain |
 
 ### Catatan Teknis untuk Alur Lokal
 
-Mengapa tidak menggunakan `git.ricalnet.my.id` langsung? Domain tersebut melewati Cloudflare Tunnel yang memiliki tiga batasan keras, yaitu Proxy Read Timeout 125 detik, batas ukuran upload 100MB per request, dan bug `cloudflared` yang menghapus `Transfer-Encoding: chunked` pada body request. Ketiganya membuat push blob besar tidak mungkin berhasil.
+Mengapa tidak menggunakan `git.privoss.web.id` langsung? Domain tersebut melewati Cloudflare Tunnel yang memiliki tiga batasan keras, yaitu Proxy Read Timeout 125 detik, batas ukuran upload 100MB per request, dan bug `cloudflared` yang menghapus `Transfer-Encoding: chunked` pada body request. Ketiganya membuat push blob besar tidak mungkin berhasil.
 
 Mengapa tidak menggunakan `regctl` untuk push lokal? Sebenarnya bisa, tetapi tidak perlu. `regctl` diperlukan hanya ketika upload harus melewati Cloudflare Tunnel yang memiliki timeout. Untuk koneksi lokal, Podman sudah cukup dan lebih sederhana.
 

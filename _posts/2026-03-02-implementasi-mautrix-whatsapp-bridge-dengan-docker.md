@@ -61,7 +61,7 @@ Komponen utama:
 Clone repositori dan buat struktur direktori untuk data jembatan:
 
 ```bash
-git clone https://git.ricalnet.my.id/Privoss/digital-independence.git
+git clone https://git.privoss.web.id/Privoss/digital-independence.git
 cd digital-independence
 cd synapse/mautrix-whatsapp
 ```

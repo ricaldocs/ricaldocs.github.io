@@ -225,4 +225,4 @@ Catatan ini adalah titik awal, bukan titik akhir. Ia akan terus diperbarui seiri
 
 *Disusun oleh Privoss, sebuah inisiatif yang baru berdiri dan sedang membangun fondasi kedaulatan digital secara bertahap, dengan fokus pada dokumentasi dan pembelajaran terbuka.*
 
-> File: [Community Meetup - Digital Sovereignty - Privoss.pdf](https://cloud.ricalnet.my.id/s/cEdbQGArbMb6qnB)
+> File: [Community Meetup - Digital Sovereignty - Privoss.pdf](https://cloud.privoss.web.id/s/cEdbQGArbMb6qnB)

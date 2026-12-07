@@ -24,43 +24,43 @@ last_modified_at: 2026-06-01
 ## Daftar Course (A-Z)
 
 ### Algorithms & Programming
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/wr4eDZkecSCxbe9)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/wr4eDZkecSCxbe9)
 
 ### Cloud Computing
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/tzNGDWKywrNKWXz)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/tzNGDWKywrNKWXz)
 
 ### Communication System
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/WS8fsjRJABssyBi)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/WS8fsjRJABssyBi)
 
 ### Computer Network
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/ak89jjQxZDH3kb3)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/ak89jjQxZDH3kb3)
 
 ### Digital System
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/2aqxJibTc9e2kbn)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/2aqxJibTc9e2kbn)
 
 ### Electronics Workshop
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/QyYtKxHrEFnnX3t)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/QyYtKxHrEFnnX3t)
 
 ### Microcontroller Applications and Interfaces
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/eyTFWKLdN75HnHx)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/eyTFWKLdN75HnHx)
 
 ### Mobile Communication
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/tRDAwsLDJ3xi9qH)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/tRDAwsLDJ3xi9qH)
 
 ### Network Security
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/xHSjrrkixGD9NXH)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/xHSjrrkixGD9NXH)
 
 ### Optical Communication Systems
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/84PTxdaBsAAoiZN)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/84PTxdaBsAAoiZN)
 
 ### Signal Processing
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/j8Zd3WTHj3nXczy)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/j8Zd3WTHj3nXczy)
 
 ### Telecommunication Network
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/jfNoD6c2cd6Gopi)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/jfNoD6c2cd6Gopi)
 
 ### Web Design
-[📁 Semua Modul](https://cloud.ricalnet.my.id/s/dtzAHt7KcYb6qgn)
+[📁 Semua Modul](https://cloud.privoss.web.id/s/dtzAHt7KcYb6qgn)
 
 ### NSA NCCP Course
 1. [Network Penetration Testing](https://drive.google.com/drive/folders/1MkwI4Db1RFzbhcjc3EuFrtn4VefuVKxZ?usp=sharing)

@@ -35,11 +35,11 @@ social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
   name: Privoss
-  email: contact@ricalnet.my.id # change to your email address
+  email: contact@privoss.web.id # change to your email address
   fediverse_handle: # fill in your fediverse handle. E.g. "@username@domain.com"
   links:
     # The first element serves as the copyright owner's link
-    - https://ricalnet.my.id/
+    - https://privoss.web.id/
     - https://github.com/ricaldocs
     # Uncomment below to add more social links
     # - https://www.facebook.com/username

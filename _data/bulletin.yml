@@ -33,7 +33,7 @@ content: "Infrastruktur terkelola Privoss saat ini membuka akses bertahap. Berga
 # Tautan / tombol aksi (opsional, kosongkan 'url' jika tidak diperlukan)
 link:
   text: "Gabung Daftar Tunggu"
-  url: "https://ricalnet.my.id/#pricing"
+  url: "https://privoss.web.id/#plans"
   external: true
 
 # Tombol 'x' bulat minimalis agar pengunjung bisa menutup pengumuman (true / false)

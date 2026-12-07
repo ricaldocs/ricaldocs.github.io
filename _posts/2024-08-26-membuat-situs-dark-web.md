@@ -246,7 +246,7 @@ Implementasi kode HTML dengan consideration security headers dan minimal metadat
             <div class="card">
                 <h2 class="card-title">🔍 Tentang Kami</h2>
                 <p class="card-content">Ricalnet adalah platform yang berfokus pada pengembangan teknologi privasi dan kemandirian digital. Kami menyediakan platform pendidikan dan tools untuk melindungi kebebasan berekspresi di era digital.</p>
-                <a href="https://ricalnet.my.id" class="btn">Selengkapnya</a>
+                <a href="https://privoss.web.id" class="btn">Selengkapnya</a>
             </div>
         </div>
         

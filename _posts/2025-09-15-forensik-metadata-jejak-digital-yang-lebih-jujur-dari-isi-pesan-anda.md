@@ -77,7 +77,7 @@ Selama kita terus menerima narasi bahwa metadata "tidak terlalu berbahaya", sela
 
 Teori sudah cukup. Sekarang saatnya Anda membuktikan sendiri betapa "berisik" metadata itu.
 
-Saya sudah menyiapkan dua gambar di cloud: [cloud.ricalnet.my.id](https://cloud.ricalnet.my.id/s/AekqeH5fpsDALrq)
+Saya sudah menyiapkan dua gambar di cloud: [cloud.privoss.web.id](https://cloud.privoss.web.id/s/AekqeH5fpsDALrq)
 
 - `berita-1.jpeg`
 - `berita-2.jpeg`
@@ -105,7 +105,7 @@ Saya sudah menyiapkan dua gambar di cloud: [cloud.ricalnet.my.id](https://cloud.
 
 **Cara Submit:**
 
-Kirim hasil temuan Anda ke [contact@ricalnet.my.id](mailto:contact@ricalnet.my.id)  dengan format bebas:
+Kirim hasil temuan Anda ke [contact@privoss.web.id](mailto:contact@privoss.web.id)  dengan format bebas:
 - Screenshot output tool yang Anda pakai, atau
 - File teks berisi hasil ekstraksi, atau
 - Tulisan singkat berisi jawaban + penjelasan cara Anda mendapatkannya.

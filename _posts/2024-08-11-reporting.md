@@ -20,8 +20,8 @@ last_modified_at: 2026-06-01
 
 ## Saluran Laporan
 
-- **GitHub**: [Buka issue](https://git.ricalnet.my.id/rical/ricaldocs/issues)
-- **Email**: `contact@ricalnet.my.id`
+- **GitHub**: [Buka issue](https://git.privoss.web.id/rical/ricaldocs/issues)
+- **Email**: `contact@privoss.web.id`
 
 ## Proses Verifikasi
 

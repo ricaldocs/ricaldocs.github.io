@@ -366,5 +366,5 @@ Trade-off:
 - Kompleksitas vs Maintainability (Custom vs Standard)
 
 ## Referensi dan Sumber Daya Tambahan
-- [Quantum Hasher](https://ricalnet.my.id/tools/quantum-hasher) - Interactive hashing tool
-- [Chantik: Encrypted Backup System with ChaCha20](https://ricalnet.my.id/tools/chantik)
+- [Quantum Hasher](https://privoss.web.id/tools/quantum-hasher) - Interactive hashing tool
+- [Chantik: Encrypted Backup System with ChaCha20](https://privoss.web.id/tools/chantik)

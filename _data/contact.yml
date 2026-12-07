@@ -2,17 +2,17 @@
 
 - type: website
   icon: "fas fa-globe"
-  url: "https://ricalnet.my.id/"
+  url: "https://privoss.web.id/"
   noblank: true
 
 - type: website
   icon: "fas fa-heart-pulse"
-  url: "https://status.ricalnet.my.id"
+  url: "https://status.privoss.web.id"
   noblank: true # open link in current tab
 
 - type: website
   icon: "fas fa-code-fork"
-  url: "https://git.ricalnet.my.id/rical/ricaldocs"
+  url: "https://git.privoss.web.id/rical/ricaldocs"
 
 - type: rss
   icon: "fas fa-rss"

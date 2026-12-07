@@ -41,7 +41,7 @@ gem install jekyll bundler
 #### 4. Clone the Repository
 
 ```bash
-git clone https://git.ricalnet.my.id/rical/ricaldocs.git
+git clone https://git.privoss.web.id/rical/ricaldocs.git
 cd ricaldocs
 ```
 

@@ -9,7 +9,7 @@ last_modified_at: 2026-09-30
 
 > Artikel ini ditulis untuk keperluan pengembangan, riset, dan pembelajaran. Konfigurasi, perintah, dan skenario yang dijelaskan di sini belum melalui audit keamanan dan tidak dirancang untuk deployment produksi yang melindungi pelapor sungguhan.
 > 
-> Untuk pemakaian langsung di lingkungan nyata, gunakan image resmi dan panduan instalasi yang telah diverifikasi di [git.ricalnet.my.id/rical/leaks](https://git.ricalnet.my.id/rical/leaks). Repositori tersebut menyediakan konfigurasi yang siap pakai, teruji, dan diperbarui secara berkala.
+> Untuk pemakaian langsung di lingkungan nyata, gunakan image resmi dan panduan instalasi yang telah diverifikasi di [git.privoss.web.id/rical/leaks](https://git.privoss.web.id/rical/leaks). Repositori tersebut menyediakan konfigurasi yang siap pakai, teruji, dan diperbarui secara berkala.
 {: .prompt-danger }
 
 ## Apa itu GlobaLeaks?
@@ -89,7 +89,7 @@ Yang tidak dicakup: serangan fisik terhadap server, kompromi host OS, atau seran
 ### Langkah 1: Clone Repositori
 
 ```bash
-git clone https://git.ricalnet.my.id/rical/ricalnet-web.git ~/ricalnet-web
+git clone https://git.privoss.web.id/rical/ricalnet-web.git ~/ricalnet-web
 cd ~/ricalnet-web/globaleaks
 ```
 
@@ -98,7 +98,7 @@ Repositori ini menyediakan `Containerfile` yang telah dikonfigurasi untuk build 
 ### Langkah 2: Instal Podman
 
 ```bash
-curl -fLO https://git.ricalnet.my.id/Privoss/digital-independence/raw/branch/main/install-podman.sh
+curl -fLO https://git.privoss.web.id/Privoss/digital-independence/raw/branch/main/install-podman.sh
 chmod +x install-podman.sh
 ./install-podman.sh
 ```
@@ -110,7 +110,7 @@ Script installer dari repositori digital-independence mengonfigurasi Podman bese
 ```bash
 mkdir -p ./globaleaks-data
 
-podman build -t git.ricalnet.my.id/globaleaks-arm64:latest -f Containerfile .
+podman build -t git.privoss.web.id/globaleaks-arm64:latest -f Containerfile .
 podman compose up -d
 sleep 180
 podman-compose logs -f

@@ -7,7 +7,7 @@ author: rical
 last_modified_at: 2026-06-07
 ---
 
-> **Referensi**: [Salinan UU Nomor 27 Tahun 2022](https://cloud.ricalnet.my.id/s/H9SM2rJ2M9NfQaq?dir=/&editing=false&openfile=true)
+> **Referensi**: [Salinan UU Nomor 27 Tahun 2022](https://cloud.privoss.web.id/s/H9SM2rJ2M9NfQaq?dir=/&editing=false&openfile=true)
 
 > Artikel ini disusun untuk tujuan edukasi dan pemahaman publik, bukan sebagai konsultasi hukum. Untuk kebutuhan hukum spesifik, konsultasikan dengan profesional hukum yang berkompeten.
 {: .prompt-info}

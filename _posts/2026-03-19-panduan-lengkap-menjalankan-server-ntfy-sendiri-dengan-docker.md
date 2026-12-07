@@ -26,7 +26,7 @@ Docker adalah prerequisite mutlak sebelum menjalankan Ntfy. Ricalnet menyediakan
 ### Clone Repository dan Instalasi Otomatis
 
 ```bash
-git clone https://git.ricalnet.my.id/Privoss/digital-independence.git
+git clone https://git.privoss.web.id/Privoss/digital-independence.git
 cd digital-independence
 ```
 

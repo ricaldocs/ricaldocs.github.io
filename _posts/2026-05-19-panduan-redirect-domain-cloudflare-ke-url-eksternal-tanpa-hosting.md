@@ -68,7 +68,7 @@ Setelah DNS record berhasil dikonfigurasi, langkah selanjutnya adalah membuat at
      - `/*` — menangkap seluruh path yang terdapat setelah domain.
 
 4. Pada seksi **Then…**, tentukan aksi pengalihan dengan parameter berikut:
-   - **Target URL**: `https://sokanak.ricalnet.my.id/`
+   - **Target URL**: `https://sokanak.privoss.web.id/`
    - **Status code**: `301` (Permanent Redirect). Kode status ini mengindikasikan kepada mesin pencari bahwa pengalihan bersifat permanen, sehingga otoritas halaman akan ditransfer ke URL tujuan.
    - **Preserve query string**: Aktifkan. Fitur ini memastikan parameter query (contoh: `?utm_source=twitter`) tetap diteruskan ke URL target.
    ![Tangkapan layar konfigurasi aksi redirect](<../assets/img/posts/2026-05-19-panduan-redirect-domain-cloudflare-ke-url-eksternal-tanpa-hosting/Screenshot From 2026-05-19 20-13-39.webp>)
@@ -80,11 +80,11 @@ Setelah DNS record berhasil dikonfigurasi, langkah selanjutnya adalah membuat at
 Aturan redirect umumnya mulai berlaku dalam rentang waktu 1–2 menit, meskipun propagasi penuh dapat memerlukan waktu hingga 5–10 menit. Untuk memverifikasi keberhasilan konfigurasi, lakukan prosedur pengujian berikut:
 
 1. Buka peramban (browser), disarankan menggunakan mode Incognito/Private untuk menghindari interferensi cache.
-2. Akses `http://sokanak.id` — sistem seharusnya secara otomatis mengalihkan ke `https://sokanak.ricalnet.my.id/`.
+2. Akses `http://sokanak.id` — sistem seharusnya secara otomatis mengalihkan ke `https://sokanak.privoss.web.id/`.
 3. Lakukan pengujian dengan subdomain dan path spesifik, contoh:  
-   `https://www.sokanak.id/halaman` → harus diarahkan ke `https://sokanak.ricalnet.my.id/halaman`.
+   `https://www.sokanak.id/halaman` → harus diarahkan ke `https://sokanak.privoss.web.id/halaman`.
 4. Lakukan pengujian dengan parameter query:  
-   `http://sokanak.id/produk?ref=cloudflare` → harus diarahkan ke `https://sokanak.ricalnet.my.id/produk?ref=cloudflare`.
+   `http://sokanak.id/produk?ref=cloudflare` → harus diarahkan ke `https://sokanak.privoss.web.id/produk?ref=cloudflare`.
 
 Apabila pengalihan belum berfungsi, tunggu beberapa menit tambahan atau periksa kembali status proxy serta sintaks pola wildcard. Penggunaan alat bantu seperti `curl -I` juga direkomendasikan untuk memeriksa header `Location` dari respons redirect.
 

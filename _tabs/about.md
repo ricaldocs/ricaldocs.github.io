@@ -49,7 +49,7 @@ Mengapa filosofi ini penting? Karena pengetahuan yang terkunci di balik tembok b
 
 | Kontak                                                                 | Tujuan                                     |
 | ---------------------------------------------------------------------- | ------------------------------------------ |
-| Email: contact@ricalnet.my.id                                               | Pertanyaan umum, saran, kritik             |
-| Forgejo: [rical/ricaldocs](https://git.ricalnet.my.id/rical/ricaldocs) | Kontribusi kode, laporan bug, pull request |
+| Email: contact@privoss.web.id                                               | Pertanyaan umum, saran, kritik             |
+| Forgejo: [rical/ricaldocs](https://git.privoss.web.id/rical/ricaldocs) | Kontribusi kode, laporan bug, pull request |
 
-Dibangun dengan [Chirpy](https://git.ricalnet.my.id/rical/ricaldocs/src/branch/main/README.md) | Terima kasih untuk seluruh kontributor dan komunitas sumber terbuka.
+Dibangun dengan [Chirpy](https://git.privoss.web.id/rical/ricaldocs/src/branch/main/README.md) | Terima kasih untuk seluruh kontributor dan komunitas sumber terbuka.

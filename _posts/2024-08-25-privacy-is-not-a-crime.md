@@ -94,5 +94,5 @@ Mari berhenti memaklumi pengawasan digital massal yang dibungkus retorika keaman
 
 ## Pranala Luar
 
-- [Privoss: Sumber Daya Privasi dan Keamanan](https://ricalnet.my.id/resources)
+- [Privoss: Sumber Daya Privasi dan Keamanan](https://privoss.web.id/resources)
 - [Electronic Frontier Foundation: Panduan Privasi Digital](https://www.eff.org/issues/privacy)

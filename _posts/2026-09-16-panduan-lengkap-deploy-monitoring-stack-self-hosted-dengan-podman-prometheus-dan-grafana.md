@@ -32,7 +32,7 @@ Sebelum mulai, pastikan:
 ## Langkah 1: Clone Repository & Install Podman
 
 ```bash
-git clone https://git.ricalnet.my.id/Privoss/digital-independence.git ~/digital-independence
+git clone https://git.privoss.web.id/Privoss/digital-independence.git ~/digital-independence
 cd ~/digital-independence
 ./install-podman.sh
 ```
@@ -78,11 +78,11 @@ Output yang diharapkan:
 [1/1] Processing monitoring...
 ▶ monitoring...
 CONTAINER ID  IMAGE                                                       COMMAND               CREATED       STATUS                 PORTS                     NAMES
-59c5ed2099e0  git.ricalnet.my.id/rical/prometheus:stable                  --config.file=/et...  31 hours ago  Up 31 hours (healthy)  127.0.0.1:8500->9090/tcp  prometheus
-0876b38b5c40  git.ricalnet.my.id/rical/node-exporter:stable               --path.procfs=/ho...  31 hours ago  Up 31 hours (healthy)  127.0.0.1:8502->9100/tcp  node-exporter
-44cc17cab2b0  git.ricalnet.my.id/rical/prometheus-podman-exporter:stable  --collector.enabl...  31 hours ago  Up 31 hours (healthy)  127.0.0.1:8503->9882/tcp  podman-exporter
-dcd830635938  git.ricalnet.my.id/rical/alertmanager:stable                --config.file=/et...  31 hours ago  Up 31 hours (healthy)  127.0.0.1:8504->9093/tcp  alertmanager
-7eefae1c82c6  git.ricalnet.my.id/rical/grafana-oss:stable                                       31 hours ago  Up 31 hours (healthy)  127.0.0.1:8501->3000/tcp  grafana
+59c5ed2099e0  git.privoss.web.id/rical/prometheus:stable                  --config.file=/et...  31 hours ago  Up 31 hours (healthy)  127.0.0.1:8500->9090/tcp  prometheus
+0876b38b5c40  git.privoss.web.id/rical/node-exporter:stable               --path.procfs=/ho...  31 hours ago  Up 31 hours (healthy)  127.0.0.1:8502->9100/tcp  node-exporter
+44cc17cab2b0  git.privoss.web.id/rical/prometheus-podman-exporter:stable  --collector.enabl...  31 hours ago  Up 31 hours (healthy)  127.0.0.1:8503->9882/tcp  podman-exporter
+dcd830635938  git.privoss.web.id/rical/alertmanager:stable                --config.file=/et...  31 hours ago  Up 31 hours (healthy)  127.0.0.1:8504->9093/tcp  alertmanager
+7eefae1c82c6  git.privoss.web.id/rical/grafana-oss:stable                                       31 hours ago  Up 31 hours (healthy)  127.0.0.1:8501->3000/tcp  grafana
 bb633ff7ceb6  docker.io/xenrox/ntfy-alertmanager:latest                                         31 hours ago  Up 31 hours (healthy)                            ntfy-alertmanager
 ```
 
@@ -437,7 +437,7 @@ Mengapa perlu Save & Test? Grafana tidak otomatis tahu apakah URL `http://promet
 
 ### Import Dashboard
 
-Download dashboard dari [cloud.ricalnet.my.id](https://cloud.ricalnet.my.id/s/TLa5HKPWJdPM4KN) atau langsung dari [Grafana.com](https://grafana.com).
+Download dashboard dari [cloud.privoss.web.id](https://cloud.privoss.web.id/s/TLa5HKPWJdPM4KN) atau langsung dari [Grafana.com](https://grafana.com).
 
 Cara import:
 
