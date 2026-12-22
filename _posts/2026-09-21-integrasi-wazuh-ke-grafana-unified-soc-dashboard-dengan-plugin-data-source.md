@@ -1,6 +1,6 @@
 ---
 render_with_liquid: false
-title: Integrasi Wazuh ke Grafana — Unified SOC Dashboard dengan Plugin Data Source
+title: "Integrasi Wazuh ke Grafana: Unified SOC Dashboard dengan Plugin Data Source"
 description: Panduan teknis mengintegrasikan Wazuh ke Grafana via plugin armanfeyzi-wazuh-datasource. Konfigurasi data source, UID wazuh, service account token, dan visualisasi alert, CVE, FIM, SCA dalam satu dashboard.
 categories: [Digital Independence, Monitoring]
 tags: [wazuh, grafana, soc, linux, forensics, incident response, podman, siem]
@@ -12,14 +12,14 @@ last_modified_at: 2026-10-11
 > 
 > 1. [Panduan Lengkap Deploy Monitoring Stack Self-Hosted dengan Podman, Prometheus, dan Grafana](https://docs.ricalnet.my.id/posts/panduan-lengkap-deploy-monitoring-stack-self-hosted-dengan-podman-prometheus-dan-grafana/)
 > 2. [Panduan Lengkap Instalasi dan Konfigurasi Wazuh](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-dan-konfigurasi-wazuh/)
-> 3. [Konfigurasi Wazuh Agent untuk Keamanan Host — FIM, Rootcheck, dan SCA](https://docs.ricalnet.my.id/posts/konfigurasi-wazuh-agent-untuk-keamanan-host-fim-rootcheck-dan-sca/)
+> 3. [Konfigurasi Wazuh Agent untuk Keamanan Host: FIM, Rootcheck, dan SCA](https://docs.ricalnet.my.id/posts/konfigurasi-wazuh-agent-untuk-keamanan-host-fim-rootcheck-dan-sca/)
 {: .prompt-info}
 
 ## Mengapa Integrasi Ini Penting?
 
 Wazuh Dashboard dan Grafana sama-sama kuat, tetapi memiliki fokus berbeda. Wazuh unggul dalam analisis alert keamanan dan manajemen agent, sedangkan Grafana unggul dalam visualisasi metrik deret waktu dan korelasi data lintas sumber. Memisahkan keduanya berarti operator SOC harus berpindah antarmuka untuk menjawab pertanyaan sederhana seperti: "Apakah lonjakan CPU di container ini berkorelasi dengan alert SSH brute force?"
 
-Integrasi ini menyatukan kedua dunia tersebut. Data keamanan Wazuh (alert, kerentanan, FIM, SCA, status agent) mengalir ke Grafana melalui plugin data source, sehingga tersedia berdampingan dengan metrik operasional dari Prometheus dan Podman Exporter. Hasilnya adalah single pane of glass — satu antarmuka untuk keputusan operasional dan keamanan.
+Integrasi ini menyatukan kedua dunia tersebut. Data keamanan Wazuh (alert, kerentanan, FIM, SCA, status agent) mengalir ke Grafana melalui plugin data source, sehingga tersedia berdampingan dengan metrik operasional dari Prometheus dan Podman Exporter. Hasilnya adalah single pane of glass, satu antarmuka untuk keputusan operasional dan keamanan.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -147,7 +147,7 @@ Token diperlukan untuk autentikasi API Grafana saat membuat data source. Penggun
    - Display name: `patch-uid`
      ![alt text](<../assets/img/posts/2026-09-21-integrasi-wazuh-ke-grafana-unified-security-and-operational-dashboard/Screenshot From 2026-09-21 14-55-25.webp>)
 
-4. Salin token yang muncul — hanya ditampilkan sekali
+4. Salin token yang muncul, hanya ditampilkan sekali
 
 Simpan token di variabel shell untuk memudahkan langkah berikutnya:
 

@@ -14,7 +14,7 @@ last_modified_at: 2026-09-30
 
 ## Apa itu GlobaLeaks?
 
-GlobaLeaks adalah platform open-source untuk whistleblowing yang dirancang untuk memungkinkan pelaporan anonim yang aman. Dikembangkan oleh Hermes Center for Transparency and Digital Human Rights, GlobaLeaks menyediakan infrastruktur yang memungkinkan organisasi — mulai dari media investigatif, lembaga antikorupsi, hingga korporasi — untuk menerima laporan sensitif tanpa mengungkap identitas pelapor.
+GlobaLeaks adalah platform open-source untuk whistleblowing yang dirancang untuk memungkinkan pelaporan anonim yang aman. Dikembangkan oleh Hermes Center for Transparency and Digital Human Rights, GlobaLeaks menyediakan infrastruktur yang memungkinkan organisasi (mulai dari media investigatif, lembaga antikorupsi, hingga korporasi) untuk menerima laporan sensitif tanpa mengungkap identitas pelapor.
 
 Secara arsitektural, GlobaLeaks mengombinasikan beberapa teknologi keamanan:
 
@@ -35,7 +35,7 @@ Namun, ekosistem container masih didominasi oleh image x86_64. Inilah akar masal
 
 ### Konsep Multi-Architecture Build
 
-Container image modern mengikuti spesifikasi OCI (Open Container Initiative) yang mendukung manifest list — sebuah indeks yang memetakan arsitektur (linux/amd64, linux/arm64, linux/arm/v7) ke image spesifik. Ketika Anda menjalankan `podman pull globaleaks/globaleaks:latest`, container runtime akan memilih image yang sesuai dengan arsitektur host.
+Container image modern mengikuti spesifikasi OCI (Open Container Initiative) yang mendukung manifest list, sebuah indeks yang memetakan arsitektur (linux/amd64, linux/arm64, linux/arm/v7) ke image spesifik. Ketika Anda menjalankan `podman pull globaleaks/globaleaks:latest`, container runtime akan memilih image yang sesuai dengan arsitektur host.
 
 Masalahnya, jika upstream hanya menyediakan manifest untuk amd64, runtime di ARM64 tidak akan menemukan image yang cocok. Ada dua solusi:
 
@@ -63,7 +63,7 @@ GlobaLeaks bergantung pada Tor Hidden Service (kini disebut Onion Service) untuk
 1. GlobaLeaks menjalankan Tor daemon internal dengan ControlPort aktif
 2. Melalui ControlPort, GlobaLeaks memerintahkan Tor untuk membuat ephemeral onion service (versi 3, menggunakan Ed25519)
 3. Tor menghasilkan onion address 56 karakter yang merupakan hash dari public key service
-4. Private key disimpan di direktori `globaleaks-data` — inilah mengapa direktori ini kritis dan tidak boleh hilang
+4. Private key disimpan di direktori `globaleaks-data`, inilah mengapa direktori ini kritis dan tidak boleh hilang
 
 Onion Service v3 menggunakan rendezvous protocol di mana klien dan service bertemu di titik netral tanpa pernah mengetahui IP satu sama lain. Inilah yang membuat GlobaLeaks dapat dihosting bahkan di balik NAT tanpa port forwarding.
 
@@ -123,7 +123,7 @@ Penjelasan setiap perintah:
 | `mkdir -p ./globaleaks-data` | Membuat direktori persistensi data GlobaLeaks (database, konfigurasi, keyring Tor) |
 | `podman build -t localhost/globaleaks-arm64:latest` | Build image native ARM64 dengan tag lokal |
 | `podman compose up -d` | Menjalankan service dalam mode detached |
-| `sleep 180` | Jeda inisialisasi — GlobaLeaks memerlukan waktu untuk bootstrap Tor dan generate onion service |
+| `sleep 180` | Jeda inisialisasi: GlobaLeaks memerlukan waktu untuk bootstrap Tor dan generate onion service |
 | `podman-compose logs -f` | Stream log real-time untuk verifikasi |
 
 ## Verifikasi Output
@@ -141,9 +141,9 @@ Tunggu hingga koneksi Tor dan alamat onion dihasilkan. Output yang diharapkan:
 
 Interpretasi log:
 
-- `Successfully connected to Tor control port` — koneksi ke Tor daemon berhasil
-- `Setting up the onion service` — pembuatan hidden service sedang berlangsung
-- `Initialization ... completed` — onion service siap diakses
+- `Successfully connected to Tor control port`: koneksi ke Tor daemon berhasil
+- `Setting up the onion service`: pembuatan hidden service sedang berlangsung
+- `Initialization ... completed`: onion service siap diakses
 
 Mengapa ini penting? Alamat `.onion` bersifat persisten selama direktori `globaleaks-data` tidak dihapus. Kehilangan direktori ini berarti kehilangan identitas onion service.
 
@@ -154,7 +154,7 @@ Dua jalur akses tersedia:
 1. Via Tor Browser: akses `http://abcdefghijkl1234.onion` (ganti dengan alamat aktual dari log)
 2. Via Setup Wizard lokal akses `https://localhost:4443`
 
-> Akses `https://localhost:4443` menggunakan self-signed certificate. Browser akan menampilkan peringatan — terima untuk melanjutkan ke wizard.
+> Akses `https://localhost:4443` menggunakan self-signed certificate. Browser akan menampilkan peringatan. Terima untuk melanjutkan ke wizard.
 {: .prompt-warning}
 
 ![alt text](<../assets/img/posts/2026-09-23-solusi-build-native-globaleaks-di-arm64-tanpa-emulasi-qemu/Screenshot From 2026-09-23 16-44-33.webp>)

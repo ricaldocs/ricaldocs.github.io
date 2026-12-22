@@ -7,7 +7,7 @@ author: rical
 last_modified_at: 2026-11-03
 ---
 
-Whistleblower adalah individu yang melaporkan pelanggaran, kecurangan, atau tindak pidana yang terjadi di dalam suatu organisasi kepada pihak yang berwenang. Menjadi whistleblower bukan sekadar tindakan moral, melainkan operasi manajemen risiko. Risiko yang dihadapi tidak berhenti pada kehilangan pekerjaan, tetapi mencakup serangan balik administratif—mutasi, demosi, Surat Peringatan yang tidak wajar—hingga kriminalisasi balik melalui pasal pencemaran nama baik dan serangan siber.
+Whistleblower adalah individu yang melaporkan pelanggaran, kecurangan, atau tindak pidana yang terjadi di dalam suatu organisasi kepada pihak yang berwenang. Menjadi whistleblower bukan sekadar tindakan moral, melainkan operasi manajemen risiko. Risiko yang dihadapi tidak berhenti pada kehilangan pekerjaan, tetapi mencakup serangan balik administratif (mutasi, demosi, Surat Peringatan yang tidak wajar) hingga kriminalisasi balik melalui pasal pencemaran nama baik dan serangan siber.
 
 Persoalannya, sistem perlindungan hukum sering bergantung pada kemampuan pelapor untuk tetap tidak teridentifikasi selama fase verifikasi awal. Apabila identitas bocor sejak awal, pihak terlapor memiliki kesempatan menghapus bukti atau menyusun strategi balasan sebelum auditor internal bergerak.
 
@@ -31,7 +31,7 @@ Aktifkan VPN tepercaya atau gunakan jaringan seluler. Jangan menyimpan salinan b
 
 ### Langkah 3: Bangun Berkas Kasus yang Tahan Verifikasi (4W+1H)
 
-Laporan yang tidak memenuhi unsur prima facie akan diabaikan atau dikembalikan. Kondisi ini memaksa pelapor mengungkap identitas guna melengkapi data—sesuatu yang harus dihindari.
+Laporan yang tidak memenuhi unsur prima facie akan diabaikan atau dikembalikan. Kondisi ini memaksa pelapor mengungkap identitas guna melengkapi data, sesuatu yang harus dihindari.
 
 Format wajib:
 - **What:** jenis pelanggaran (misalnya mark-up anggaran, suap)
@@ -40,7 +40,7 @@ Format wajib:
 - **When:** kronologi waktu yang presisi
 - **How:** modus operandi (misalnya rekanan fiktif, transfer ke rekening tertentu)
 
-Auditor internal (Inspektorat) bekerja berdasarkan audit trail. Tanpa kronologi dan modus yang jelas, uji petik tidak dapat dilakukan. Semakin detail bukti awal yang dilampirkan—dokumen, foto, rekaman—semakin kecil ketergantungan auditor pada keterangan tambahan dari pelapor, sehingga risiko terbukanya identitas turut berkurang.
+Auditor internal (Inspektorat) bekerja berdasarkan audit trail. Tanpa kronologi dan modus yang jelas, uji petik tidak dapat dilakukan. Semakin detail bukti awal yang dilampirkan (dokumen, foto, rekaman) semakin kecil ketergantungan auditor pada keterangan tambahan dari pelapor, sehingga risiko terbukanya identitas turut berkurang.
 
 ### Langkah 4: Sanitasi Metadata
 

@@ -1,5 +1,5 @@
 ---
-title: Konfigurasi Wazuh Agent untuk Keamanan Host — FIM, Rootcheck, dan SCA
+title: "Konfigurasi Wazuh Agent untuk Keamanan Host: FIM, Rootcheck, dan SCA"
 description: Panduan lengkap konfigurasi Wazuh agent host untuk SOC, meliputi instalasi via dashboard, rsyslog, ossec.conf optimal (FIM, rootcheck, SCA, syscollector), plus verifikasi alert dan troubleshooting.
 categories: [Digital Independence, Monitoring]
 tags: [wazuh, soc, linux, forensics, incident response, podman]
@@ -14,10 +14,10 @@ last_modified_at: 2026-10-11
 
 Wazuh adalah platform SIEM/XDR open-source yang mampu memantau banyak lapisan: container, cloud workload, endpoint, dan host. Namun, memantau semuanya sekaligus pada satu agent sering menimbulkan noise, overhead, dan ambiguitas alert. Untuk infrastruktur yang menjalankan container rootless (Podman), praktik terbaiknya adalah memisahkan peran agent:
 
-- Agent host — bertanggung jawab atas keamanan sistem operasi: integritas file, rootkit, konfigurasi keamanan, log sistem.
-- Agent container — opsional, dijalankan sebagai sidecar atau via socket Podman, khusus untuk event runtime container.
+- Agent host: bertanggung jawab atas keamanan sistem operasi: integritas file, rootkit, konfigurasi keamanan, log sistem.
+- Agent container: opsional, dijalankan sebagai sidecar atau via socket Podman, khusus untuk event runtime container.
 
-Artikel ini membahas agent host secara menyeluruh. Tujuannya untuk menghasilkan telemetri keamanan yang bersih, dapat ditindaklanjuti, dan minim false positive — tanpa membebani CPU/RAM host secara berlebihan.
+Artikel ini membahas agent host secara menyeluruh. Tujuannya untuk menghasilkan telemetri keamanan yang bersih, dapat ditindaklanjuti, dan minim false positive, tanpa membebani CPU/RAM host secara berlebihan.
 
 ## 1. Instalasi Agent via Wazuh Dashboard
 
@@ -68,7 +68,7 @@ Wazuh agent_control. List of available agents:
 
 Wazuh memiliki ruleset bawaan yang sangat kaya untuk file log klasik seperti `/var/log/auth.log` (SSH, sudo, su) dan `/var/log/syslog` (kernel, service, cron). Ruleset ini dirancang untuk format syslog tradisional.
 
-Masalahnya, pada instalasi Debian 12+/13 minimal dan Raspberry Pi OS modern, rsyslog tidak lagi terpasang secara default — sistem hanya mengandalkan `systemd-journald`. Akibatnya:
+Masalahnya, pada instalasi Debian 12+/13 minimal dan Raspberry Pi OS modern, rsyslog tidak lagi terpasang secara default. Sistem hanya mengandalkan `systemd-journald`. Akibatnya:
 
 - `/var/log/auth.log` dan `/var/log/syslog` tidak ada.
 - Wazuh logcollector akan menampilkan error `Could not open file`.
@@ -363,7 +363,7 @@ Setiap blok punya alasan teknis yang jelas:
 | `<rootcheck>` | Deteksi rootkit | Memindai file sistem terhadap signature rootkit & trojan yang diketahui |
 | `<wodle name="cis-cat">` | Benchmark CIS | Nonaktif secara default karena butuh Java. Aktifkan bila ingin audit CIS |
 | `<wodle name="osquery">` | Query OS | Nonaktif. Sangat berguna jika Anda ingin SQL-like query ke OS |
-| `<wodle name="syscollector">` | Inventaris | Mengumpulkan HW, OS, paket, port, proses, user — penting untuk vulnerability assessment |
+| `<wodle name="syscollector">` | Inventaris | Mengumpulkan HW, OS, paket, port, proses, user, penting untuk vulnerability assessment |
 | `<sca>` | Konfigurasi keamanan | Menjalankan CIS Debian 13 benchmark setiap 12 jam |
 | `<syscheck>` | FIM | Memantau integritas file kritis dengan realtime pada direktori sensitif |
 | `<localfile>` | Analisis log | Mengumpulkan output command dan log sistem |
@@ -373,9 +373,9 @@ Setiap blok punya alasan teknis yang jelas:
 
 `realtime="yes"` menggunakan `inotify` di kernel, sehingga perubahan file terdeteksi dalam hitungan detik. Ini hanya diaktifkan pada direktori yang jarang berubah ( `/etc/ssh`, `/etc/pam.d`, `/root`, dll). Direktori besar seperti `/usr/bin` dan `/usr/sbin` menggunakan scan terjadwal (12 jam) untuk menghemat CPU.
 
-`<ignore type="sregex">` menggunakan regex (bukan glob) untuk mengabaikan file. Pattern `\.sock$` mencegah Wazuh mencoba membaca Unix socket sebagai file biasa — yang akan menghasilkan error `w_compress_gzfile` dan menghabiskan I/O.
+`<ignore type="sregex">` menggunakan regex (bukan glob) untuk mengabaikan file. Pattern `\.sock$` mencegah Wazuh mencoba membaca Unix socket sebagai file biasa, yang akan menghasilkan error `w_compress_gzfile` dan menghabiskan I/O.
 
-`<nodiff>` mencegah Wazuh menghitung diff konten file — penting untuk file besar atau file biner seperti kunci privat, agar tidak membocorkan isi ke manager.
+`<nodiff>` mencegah Wazuh menghitung diff konten file, penting untuk file besar atau file biner seperti kunci privat, agar tidak membocorkan isi ke manager.
 
 ### 3.4 Detail Penting pada Sumber Log
 
@@ -454,21 +454,21 @@ wazuh-agentd: Connected to the server ([127.0.0.1]:1514/tcp).
 
 ### 5.1 Trigger Event Uji
 
-#### Test 1 — Login SSH gagal
+#### Test 1: Login SSH gagal
 
 ```bash
 ssh invaliduser@127.0.0.1 -p 22
 # Masukkan password salah 3-5 kali
 ```
 
-#### Test 2 — Modifikasi file FIM
+#### Test 2: Modifikasi file FIM
 
 ```bash
 sudo touch /etc/wazuh-test-$(date +%s)
 sudo rm /etc/wazuh-test-*
 ```
 
-#### Test 3 — sudo command
+#### Test 3: sudo command
 
 ```bash
 sudo ls /root
@@ -552,15 +552,15 @@ sudo tail -30 /var/ossec/logs/ossec.log
 
 Dengan konfigurasi di atas, Anda mendapatkan visibilitas keamanan host yang bersih dan dapat ditindaklanjuti tanpa noise dari monitoring container. Prinsip utamanya:
 
-1. Pisahkan peran — agent host fokus pada keamanan OS, agent container fokus pada runtime.
-2. Sediakan sumber log yang tepat — rsyslog memastikan ruleset Wazuh dapat bekerja maksimal.
-3. Pilih direktori FIM dengan bijak — realtime hanya untuk area yang jarang berubah, scheduled untuk sisanya.
-4. Abaikan yang tidak perlu — socket, PID, log, dan file volatile hanya menghasilkan noise dan error.
-5. Verifikasi berlapis — dari service, log agent, hingga arsip manager.
+1. Pisahkan peran: agent host fokus pada keamanan OS, agent container fokus pada runtime.
+2. Sediakan sumber log yang tepat: rsyslog memastikan ruleset Wazuh dapat bekerja maksimal.
+3. Pilih direktori FIM dengan bijak: realtime hanya untuk area yang jarang berubah, scheduled untuk sisanya.
+4. Abaikan yang tidak perlu: socket, PID, log, dan file volatile hanya menghasilkan noise dan error.
+5. Verifikasi berlapis: dari service, log agent, hingga arsip manager.
 
 Setelah semua langkah selesai, agent Anda siap menjadi sensor keamanan host yang andal dalam arsitektur SOC berbasis Wazuh.
 
-Langkah Selanjutnya: [Integrasi Wazuh ke Grafana — Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/)
+Langkah Selanjutnya: [Integrasi Wazuh ke Grafana: Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/)
 
 ## Tabel Filter Lengkap Wazuh Dashboard untuk Agent `ricalnet-os`
 
@@ -609,11 +609,11 @@ Gunakan ini sebagai referensi harian SOC.
 
 | Filter | Event yang muncul |
 |--------|-------------------|
-| `rule.level: [12 TO *]` | Critical — butuh tindakan segera |
-| `rule.level: [10 TO 11]` | High — investigasi dalam 24 jam |
-| `rule.level: [7 TO 9]` | Medium — tinjau harian |
-| `rule.level: [4 TO 6]` | Low — tinjau mingguan |
-| `rule.level: [0 TO 3]` | Info — arsip saja |
+| `rule.level: [12 TO *]` | Critical: butuh tindakan segera |
+| `rule.level: [10 TO 11]` | High: investigasi dalam 24 jam |
+| `rule.level: [7 TO 9]` | Medium: tinjau harian |
+| `rule.level: [4 TO 6]` | Low: tinjau mingguan |
+| `rule.level: [0 TO 3]` | Info: arsip saja |
 
 ### 4. Filter Berdasarkan MITRE ATT&CK
 
@@ -724,7 +724,7 @@ Gunakan ini sebagai referensi harian SOC.
 |--------|-------------------|
 | `agent.name: "ricalnet-os" AND rule.level: [10 TO *] AND rule.groups: "syscheck"` | Perubahan file kritis (level tinggi) |
 | `agent.name: "ricalnet-os" AND rule.level: [10 TO *] AND rule.groups: "authentication_failed"` | Brute force signifikan |
-| `agent.name: "ricalnet-os" AND rule.level: [12 TO *]` | Critical alert — eskalasi segera |
+| `agent.name: "ricalnet-os" AND rule.level: [12 TO *]` | Critical alert: eskalasi segera |
 | `agent.name: "ricalnet-os" AND rule.mitre.id: * AND rule.level: [10 TO *]` | Alert dengan MITRE mapping level tinggi |
 
 ### 13. Filter untuk Audit Keamanan Berkala

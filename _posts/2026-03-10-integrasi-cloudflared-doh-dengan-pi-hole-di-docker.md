@@ -12,7 +12,7 @@ last_modified_at: 2026-03-11
 
 ## 1. Pendahuluan
 
-DNS (Domain Name System) adalah salah satu celah terbesar privasi Anda. Setiap kali Anda mengunjungi situs web, permintaan DNS Anda dikirim dalam teks jelas (plaintext) ke server ISP atau penyedia DNS publik. Ini ibarat mengirim peta perjalanan digital Anda tanpa amplop—siapa pun yang mengintai di jaringan (ISP, pemerintah, atau aktor jahat) bisa melihat ke mana Anda akan pergi.
+DNS (Domain Name System) adalah salah satu celah terbesar privasi Anda. Setiap kali Anda mengunjungi situs web, permintaan DNS Anda dikirim dalam teks jelas (plaintext) ke server ISP atau penyedia DNS publik. Ini ibarat mengirim peta perjalanan digital Anda tanpa amplop. Siapa pun yang mengintai di jaringan (ISP, pemerintah, atau aktor jahat) bisa melihat ke mana Anda akan pergi.
 
 DNS-over-HTTPS (DoH) adalah solusinya. DoH membungkus permintaan DNS dalam lalu lintas HTTPS yang terenkripsi, sehingga tidak bisa disadap atau dimanipulasi. Cloudflared adalah klien DoH ringan dari Cloudflare yang dapat bertindak sebagai proxy DNS lokal. Dengan menggabungkannya bersama Pi-hole (penyaring iklan dan tracker di tingkat DNS), kita menciptakan benteng pertahanan privasi yang kokoh: iklan diblokir, dan semua pertanyaan DNS dikirim melalui saluran terenkripsi ke resolver yang tepercaya (LibreDNS, Quad9, dll.).
 

@@ -9,7 +9,7 @@ last_modified_at: 2026-09-15
 
 ## 1. Pendahuluan
 
-Dokumen ini adalah panduan teknis untuk melakukan deployment obfs4 bridge — sebuah jembatan Tor yang dirancang untuk menembus sensor internet — sekaligus memahami mengapa dan bagaimana teknologi ini bekerja.
+Dokumen ini adalah panduan teknis untuk melakukan deployment obfs4 bridge, sebuah jembatan Tor yang dirancang untuk menembus sensor internet, sekaligus memahami mengapa dan bagaimana teknologi ini bekerja.
 
 Deployment obfs4 sangat mudah, hanya 4 langkah. Namun, sangat direkomendasikan memahami bagaimana cara kerja obfs4 agar Anda dapat mengambil keputusan teknis yang tepat ketika menghadapi sensor jaringan.
 
@@ -40,9 +40,9 @@ cd ~/digital-independence
 
 Podman adalah container engine yang menjalankan obfs4 bridge dalam lingkungan terisolasi. Podman dipilih karena:
 
-- Rootless — dapat berjalan tanpa hak akses root penuh.
-- Daemonless — tidak memerlukan daemon latar belakang seperti Docker.
-- Kompatibel dengan Docker — dapat menjalankan image Docker.
+- Rootless: dapat berjalan tanpa hak akses root penuh.
+- Daemonless: tidak memerlukan daemon latar belakang seperti Docker.
+- Kompatibel dengan Docker: dapat menjalankan image Docker.
 
 ### Langkah 4: Jalankan Auto-Install Obfs4
 
@@ -84,12 +84,12 @@ Cara menggunakan:
 5. Paste bridge line.
 6. Simpan dan sambungkan.
 
-> Deployment selesai di sini. Bagian selanjutnya dari dokumen ini membahas teori — bagaimana obfs4 bekerja, mengapa ia sulit diblokir, dan apa yang sebenarnya terjadi di balik layar. Pemahaman teori ini sangat direkomendasikan agar Anda dapat mengambil keputusan teknis yang tepat ketika menghadapi sensor jaringan yang semakin canggih.
+> Deployment selesai di sini. Bagian selanjutnya dari dokumen ini membahas teori: bagaimana obfs4 bekerja, mengapa ia sulit diblokir, dan apa yang sebenarnya terjadi di balik layar. Pemahaman teori ini sangat direkomendasikan agar Anda dapat mengambil keputusan teknis yang tepat ketika menghadapi sensor jaringan yang semakin canggih.
 {: .prompt-tip}
 
 ## 3. Apa Itu Obfs4?
 
-Obfs4 adalah singkatan dari obfuscation version 4 — sebuah pluggable transport (transport yang dapat dipasang) untuk Tor. Pluggable transport adalah mekanisme yang memungkinkan lalu lintas Tor disamarkan agar tidak terdeteksi oleh sistem sensor jaringan.
+Obfs4 adalah singkatan dari obfuscation version 4, sebuah pluggable transport (transport yang dapat dipasang) untuk Tor. Pluggable transport adalah mekanisme yang memungkinkan lalu lintas Tor disamarkan agar tidak terdeteksi oleh sistem sensor jaringan.
 
 Secara sederhana, Obfs4 mengubah paket data Tor agar tidak terlihat seperti Tor, sehingga sistem sensor yang memblokir Tor tidak dapat mengenalinya.
 
@@ -117,7 +117,7 @@ Obfs4 adalah penerus dari obfs2 dan obfs3, dengan peningkatan signifikan pada as
 └─────────────────────────────────────────────────────────┘
 ```
 
-Bridge adalah relay Tor yang tidak terdaftar di direktori publik Tor. Karena tidak terdaftar, bridge tidak dapat ditemukan oleh sensor yang memindai direktori Tor. Namun, bridge masih bisa diblokir jika sensor dapat mengenali pola lalu lintas Tor — di sinilah obfs4 berperan.
+Bridge adalah relay Tor yang tidak terdaftar di direktori publik Tor. Karena tidak terdaftar, bridge tidak dapat ditemukan oleh sensor yang memindai direktori Tor. Namun, bridge masih bisa diblokir jika sensor dapat mengenali pola lalu lintas Tor. Di sinilah obfs4 berperan.
 
 ## 4. Mengapa Obfs4 Dibutuhkan?
 
@@ -127,7 +127,7 @@ Di banyak negara, penyedia layanan internet (ISP) atau pemerintah menggunakan De
 
 - Mengenali pola byte khas Tor.
 - Mengenali port yang biasa digunakan Tor.
-- Melakukan active probing — mengirim paket ke server untuk memverifikasi apakah itu Tor.
+- Melakukan active probing: mengirim paket ke server untuk memverifikasi apakah itu Tor.
 
 Jika terdeteksi, koneksi Tor akan diblokir.
 
@@ -174,7 +174,7 @@ Pada deployment ini:
 
 ### 5.4 Fingerprint
 
-Fingerprint adalah identitas kriptografis bridge Anda — sebuah hash 40 karakter heksadesimal (SHA-1) dari kunci publik relay. Fingerprint digunakan oleh klien untuk memverifikasi bahwa mereka terhubung ke bridge yang benar.
+Fingerprint adalah identitas kriptografis bridge Anda, sebuah hash 40 karakter heksadesimal (SHA-1) dari kunci publik relay. Fingerprint digunakan oleh klien untuk memverifikasi bahwa mereka terhubung ke bridge yang benar.
 
 ### 5.5 IAT Mode (Inter-Arrival Time)
 
@@ -261,7 +261,7 @@ Setelah menjalankan `auto-install-obfs4.sh`, beberapa hal terjadi secara berurut
 
 ### 7.1 Bootstrap Tor
 
-Saat container pertama kali dijalankan, Tor bridge melakukan bootstrap — proses membangun koneksi ke jaringan Tor. Proses ini melibatkan:
+Saat container pertama kali dijalankan, Tor bridge melakukan bootstrap, proses membangun koneksi ke jaringan Tor. Proses ini melibatkan:
 
 1. Membaca konfigurasi dari environment variable (`OR_PORT`, `PT_PORT`, `EMAIL`, `NICKNAME`).
 2. Membuat kunci identitas (fingerprint) jika belum ada.
@@ -356,10 +356,10 @@ Tor mengirim paket dengan pola waktu tertentu. Obfs4 dengan IAT mode > 0 menamba
 
 Obfs4 sangat efektif, tetapi bukan tanpa kelemahan:
 
-- Tidak menyembunyikan volume lalu lintas — jika Anda mengunduh banyak data, pola volume tetap terlihat.
-- Tidak menyembunyikan metadata — ukuran dan waktu paket masih bisa dianalisis dengan teknik canggih.
-- Bergantung pada bridge yang tidak diblokir — jika IP bridge diblokir, koneksi gagal.
-- Membutuhkan distribusi bridge line yang aman — jika bridge line jatuh ke tangan sensor, bridge bisa diblokir.
+- Tidak menyembunyikan volume lalu lintas: jika Anda mengunduh banyak data, pola volume tetap terlihat.
+- Tidak menyembunyikan metadata: ukuran dan waktu paket masih bisa dianalisis dengan teknik canggih.
+- Bergantung pada bridge yang tidak diblokir: jika IP bridge diblokir, koneksi gagal.
+- Membutuhkan distribusi bridge line yang aman: jika bridge line jatuh ke tangan sensor, bridge bisa diblokir.
 
 ## 9. Troubleshooting dan Verifikasi
 
@@ -413,7 +413,7 @@ Untuk memverifikasi bahwa bridge Anda berfungsi:
 
 ## 10. Referensi
 
-- [Tor Project — Pluggable Transports](https://tb-manual.torproject.org/bridges/)
+- [Tor Project: Pluggable Transports](https://tb-manual.torproject.org/bridges/)
 - [Obfs4 Protocol Specification](https://gitlab.com/yawning/obfs4)
 - [Tor Bridge Documentation](https://community.torproject.org/relay/setup/bridge/)
 - [Podman Documentation](https://podman.io/docs)
@@ -421,10 +421,10 @@ Untuk memverifikasi bahwa bridge Anda berfungsi:
 
 ## Penutup
 
-Deployment obfs4 bridge hanya membutuhkan 4 langkah. Namun, memahami mengapa obfs4 bekerja — obfuskasi statistik, handshake tahan probing, dan obfuskasi timing — sangat penting untuk:
+Deployment obfs4 bridge hanya membutuhkan 4 langkah. Namun, memahami mengapa obfs4 bekerja (obfuskasi statistik, handshake tahan probing, dan obfuskasi timing) sangat penting untuk:
 
 - Menjaga bridge tetap aman.
 - Menghadapi sensor yang semakin canggih.
 - Mengambil keputusan teknis yang tepat.
 
-Dengan memahami teori di balik obfs4, Anda tidak hanya menjalankan perintah — Anda memahami mengapa perintah itu ada, dan apa yang sebenarnya terjadi di balik layar.
+Dengan memahami teori di balik obfs4, Anda tidak hanya menjalankan perintah. Anda memahami mengapa perintah itu ada, dan apa yang sebenarnya terjadi di balik layar.

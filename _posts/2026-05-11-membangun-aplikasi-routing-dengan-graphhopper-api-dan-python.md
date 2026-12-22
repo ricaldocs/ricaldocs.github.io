@@ -348,7 +348,7 @@ Arrive at destination ( 0.0 km / 0.0 miles )
 
 ### 5.5 Penanganan Kesalahan Routing API
 
-Tidak semua pasangan koordinat dapat menghasilkan rute yang valid. GraphHopper API mengembalikan kode status HTTP `400 Bad Request` ketika algoritma routing gagal menemukan koneksi antara dua titik—situasi yang umum terjadi pada rute lintas benua (misalnya Beijing ke Jakarta) di mana tidak ada jaringan jalan yang menghubungkan secara kontinu. Tanpa penanganan yang tepat, aplikasi akan mengalami crash saat mencoba mengakses `paths_data["paths"][0]` karena array `paths` kosong atau tidak ada.
+Tidak semua pasangan koordinat dapat menghasilkan rute yang valid. GraphHopper API mengembalikan kode status HTTP `400 Bad Request` ketika algoritma routing gagal menemukan koneksi antara dua titik, situasi yang umum terjadi pada rute lintas benua (misalnya Beijing ke Jakarta) di mana tidak ada jaringan jalan yang menghubungkan secara kontinu. Tanpa penanganan yang tepat, aplikasi akan mengalami crash saat mencoba mengakses `paths_data["paths"][0]` karena array `paths` kosong atau tidak ada.
 
 Untuk mengatasi hal ini, tambahkan struktur `else` pada pengecekan `if paths_status == 200`. Pada blok `else`, aplikasi mengekstrak properti `message` dari respons JSON yang berisi deskripsi kesalahan dari server.
 

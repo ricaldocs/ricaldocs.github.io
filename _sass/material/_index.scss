@@ -1163,3 +1163,129 @@ div[class^='language-'] .code-header,
     }
   }
 }
+
+/* ---------- Pencarian di sidebar (desktop) ---------- */
+
+#sidebar-search {
+  display: none;
+}
+
+@include bp.lg {
+  #sidebar-search {
+    display: block;
+    padding: 0.25rem 0.5rem 0.25rem;
+
+    search {
+      width: 100%;
+      max-width: none;
+      height: 2.75rem;
+      margin: 0 !important;
+    }
+
+    #search-input {
+      min-width: 0;
+      font-size: 0.875rem;
+    }
+  }
+
+  #sidebar-search-rail {
+    display: none;
+  }
+
+  :root[data-sidebar='collapsed'] {
+    #sidebar-search {
+      display: flex;
+      justify-content: center;
+
+      search {
+        display: none;
+      }
+    }
+
+    #sidebar-search-rail {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      border-radius: 50%;
+      color: var(--md-on-surface-variant);
+
+      &:hover {
+        background: var(--md-hover);
+      }
+    }
+  }
+}
+
+/* ---------- Pencarian dan panel kanan ---------- */
+
+.row > #search-result-wrapper {
+  width: 100%;
+
+  @include bp.lg {
+    width: 91.666667%;
+  }
+}
+
+/* >= xl: seluruh panel menempel di bawah top bar, search selalu terlihat */
+@include bp.xl {
+  .row > #search-result-wrapper {
+    width: 75%;
+  }
+
+  #sidebar #sidebar-search {
+    display: none;
+  }
+
+  #panel-wrapper {
+    position: sticky;
+    top: v.$topbar-height;
+    align-self: flex-start;
+    max-height: calc(100vh - #{v.$topbar-height});
+    max-height: calc(100dvh - #{v.$topbar-height});
+    overflow-y: auto;
+
+    > #panel-search {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      margin-bottom: 0;
+      padding: 1.5rem 4px 0.75rem 1rem;
+      background: var(--md-surface);
+
+      search {
+        display: flex;
+        width: 100%;
+        max-width: none;
+        margin: 0 !important;
+      }
+
+      #search-input {
+        min-width: 0;
+      }
+    }
+
+    > .access,
+    #toc-wrapper {
+      position: static !important;
+      max-height: none;
+      overflow: visible;
+    }
+
+    > .access,
+    #toc-wrapper {
+      margin-top: 0;
+      padding-top: 0.75rem;
+    }
+
+    /* ruang agar tombol kembali ke atas tidak menutupi isi terakhir */
+    #toc-wrapper {
+      padding-bottom: 5rem !important;
+    }
+
+    .toc-border-cover {
+      display: none;
+    }
+  }
+}

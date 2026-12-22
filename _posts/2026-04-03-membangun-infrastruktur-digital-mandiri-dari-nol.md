@@ -1,6 +1,6 @@
 ---
 title: Membangun Infrastruktur Digital Mandiri dari Nol
-description: Ingin lepas dari raksasa teknologi? Pelajari cara membangun infrastruktur digital mandiri dari nol dengan Podman—orkestrasi 30+ layanan self-hosted dalam 15 menit, pengamanan firewall dengan IPC (Iptables Port Controller), dan backup terenkripsi ChaCha20 menggunakan Chantik.
+description: "Ingin lepas dari raksasa teknologi? Pelajari cara membangun infrastruktur digital mandiri dari nol dengan Podman: orkestrasi 30+ layanan self-hosted dalam 15 menit, pengamanan firewall dengan IPC (Iptables Port Controller), dan backup terenkripsi ChaCha20 menggunakan Chantik."
 categories: [Digital Independence]
 tags: [self-hosted, docker, podman, privacy, firewall, chantik, chacha20]
 author: rical
@@ -15,13 +15,13 @@ image:
 
 Data Anda tersimpan di perangkat dengan sistem operasi milik perusahaan asing, terhubung ke jaringan yang dipantau, dan berada di server yang tidak bisa Anda jangkau. Lalu, di mana letak privasi Anda?
 
-Di Indonesia, ini bukan sekadar teori. Data warga berada di yurisdiksi asing, akun bisa diblokir sepihak, dan harga naik tanpa negosiasi—sementara kita hanya bisa mengeluh di media sosial yang juga bukan milik kita. Kedaulatan digital bukan slogan; ini soal siapa yang memegang kunci data Anda.
+Di Indonesia, ini bukan sekadar teori. Data warga berada di yurisdiksi asing, akun bisa diblokir sepihak, dan harga naik tanpa negosiasi, sementara kita hanya bisa mengeluh di media sosial yang juga bukan milik kita. Kedaulatan digital bukan slogan; ini soal siapa yang memegang kunci data Anda.
 
 Self-hosted membalik logika itu. Data ada di perangkat Anda, tidak ada yang memonetisasi, dan konfigurasi sepenuhnya milik Anda. Privasi bukan fitur yang bisa dicabut, keamanan bukan celah yang menunggu, dan kemandirian bukan utopia. Modalnya? Komputer bekas atau Raspberry Pi sekecil dompet, listrik, dan internet. Itu saja.
 
-Membangunnya memang sering dianggap rumit—wajar, selama Anda masih mengetik perintah seperti tahun 2015 sambil berharap firewall tidak salah konfigurasi. Dipen mematahkan itu dengan 30+ layanan, satu CLI, dan 15 menit. Panduan ini memandu dari nol hingga layanan pertama berjalan.
+Membangunnya memang sering dianggap rumit. Wajar, selama Anda masih mengetik perintah seperti tahun 2015 sambil berharap firewall tidak salah konfigurasi. Dipen mematahkan itu dengan 30+ layanan, satu CLI, dan 15 menit. Panduan ini memandu dari nol hingga layanan pertama berjalan.
 
-Cocok untuk siapa? Individu dan organisasi yang menempatkan privasi dan keamanan sebagai prioritas—individu sadar privasi, aktivis dan jurnalis, profesional independen, tim remote skala kecil, serta organisasi yang membutuhkan kedaulatan data penuh atas infrastrukturnya sendiri.
+Cocok untuk siapa? Individu dan organisasi yang menempatkan privasi dan keamanan sebagai prioritas: individu sadar privasi, aktivis dan jurnalis, profesional independen, tim remote skala kecil, serta organisasi yang membutuhkan kedaulatan data penuh atas infrastrukturnya sendiri.
 
 ## Prasyarat
 - [git.privoss.web.id/Privoss/digital-independence](https://git.privoss.web.id/Privoss/digital-independence)
@@ -205,20 +205,20 @@ Menampilkan 50 baris log terakhir per layanan. Berguna untuk:
 
 ### 5.4 Monitoring Stack (Prometheus + Grafana)
 
-Setelah layanan berjalan, langkah berikutnya adalah observability. Untuk membangun monitoring stack lengkap — Prometheus, Grafana, Node Exporter, Podman Exporter, dan Alertmanager dengan notifikasi Ntfy — ikuti panduan terpisah:
+Setelah layanan berjalan, langkah berikutnya adalah observability. Untuk membangun monitoring stack lengkap (Prometheus, Grafana, Node Exporter, Podman Exporter, dan Alertmanager dengan notifikasi Ntfy), ikuti panduan terpisah:
 
 📖 [Panduan Lengkap Deploy Monitoring Stack Self-Hosted dengan Podman, Prometheus, dan Grafana](https://docs.ricalnet.my.id/posts/panduan-lengkap-deploy-monitoring-stack-self-hosted-dengan-podman-prometheus-dan-grafana/)
 
 Panduan tersebut mencakup verifikasi end-to-end, import 4 dashboard siap pakai (Node Exporter Full, Alertmanager, Prometheus, Podman Exporter), serta integrasi Ntfy untuk alert push. Monitoring stack ini melengkapi lapisan observability dari infrastruktur yang baru Anda bangun.
 
-> Untuk deployment skala kecil (2–3 layanan), monitoring stack penuh bersifat over-provisioned. Gunakan Homarr + dashdot (`dipen up dashdot`) — visibilitas host memadai, footprint minimal, tanpa overhead Prometheus/Grafana.
+> Untuk deployment skala kecil (2–3 layanan), monitoring stack penuh bersifat over-provisioned. Gunakan Homarr + dashdot (`dipen up dashdot`). Visibilitas host memadai, footprint minimal, tanpa overhead Prometheus/Grafana.
 {: .prompt-tip}
 
-Observability memang menjawab pertanyaan "apakah layanan berjalan?", tetapi tidak menjawab "apakah ada yang mencoba menyusup?". Ketika infrastruktur Anda mulai menyimpan data sensitif — kredensial, dokumen pribadi, arsip komunikasi — lapisan berikutnya yang wajib dibangun adalah pemantauan keamanan.
+Observability memang menjawab pertanyaan "apakah layanan berjalan?", tetapi tidak menjawab "apakah ada yang mencoba menyusup?". Ketika infrastruktur Anda mulai menyimpan data sensitif (kredensial, dokumen pribadi, arsip komunikasi), lapisan berikutnya yang wajib dibangun adalah pemantauan keamanan.
 
 Untuk itu, Wazuh hadir sebagai platform SIEM/XDR open-source yang menggabungkan File Integrity Monitoring (FIM), deteksi rootkit, Security Configuration Assessment (SCA), dan analisis log host dalam satu ekosistem. Agar data keamanan yang dihasilkan Wazuh dapat dikorelasikan dengan metrik operasional yang sudah dikumpulkan Prometheus, integrasikan Wazuh ke dalam Grafana sebagai data source terpadu.
 
-> Mulai dari integrasi data source melalui [Integrasi Wazuh ke Grafana — Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/), lalu lengkapi dengan konfigurasi agent yang bersih dari noise melalui panduan yang sama. Dengan begitu, alert keamanan (SSH brute force, modifikasi file kritis, CVE) dan metrik operasional (CPU, memori, status container) tersedia dalam satu antarmuka Grafana.
+> Mulai dari integrasi data source melalui [Integrasi Wazuh ke Grafana: Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/), lalu lengkapi dengan konfigurasi agent yang bersih dari noise melalui panduan yang sama. Dengan begitu, alert keamanan (SSH brute force, modifikasi file kritis, CVE) dan metrik operasional (CPU, memori, status container) tersedia dalam satu antarmuka Grafana.
 {: .prompt-tip}
 
 ## 6. Konfigurasi Firewall (Opsional)
@@ -242,12 +242,12 @@ sudo ipc enable 9000   # Authentik
 sudo ipc status
 ```
 
-> Dokumentasi lengkap: [Iptables Port Controller — Firewall](https://git.privoss.web.id/Privoss/digital-independence/wiki/Iptables-Port-Controller-%E2%80%94-Firewall)
+> Dokumentasi lengkap: [Iptables Port Controller: Firewall](https://git.privoss.web.id/Privoss/digital-independence/wiki/Iptables-Port-Controller-%E2%80%94-Firewall)
 {: .prompt-tip}
 
-Firewall membatasi siapa yang boleh masuk. Namun firewall tidak dapat memberi tahu Anda apa yang sudah terjadi — percobaan brute force SSH, modifikasi file konfigurasi kritis, atau eskalasi privilege yang tidak wajar.
+Firewall membatasi siapa yang boleh masuk. Namun firewall tidak dapat memberi tahu Anda apa yang sudah terjadi: percobaan brute force SSH, modifikasi file konfigurasi kritis, atau eskalasi privilege yang tidak wajar.
 
-Untuk visibilitas kejadian tersebut, integrasikan Wazuh sebagai lapisan deteksi. Jika Wazuh belum terpasang, mulai dari [Integrasi Wazuh ke Grafana — Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/); setelah itu konfigurasikan agent host agar tidak menghasilkan alert palsu dengan mengikuti panduan yang sama.
+Untuk visibilitas kejadian tersebut, integrasikan Wazuh sebagai lapisan deteksi. Jika Wazuh belum terpasang, mulai dari [Integrasi Wazuh ke Grafana: Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/); setelah itu konfigurasikan agent host agar tidak menghasilkan alert palsu dengan mengikuti panduan yang sama.
 
 ## 7. Akses Publik
 
@@ -257,7 +257,7 @@ Setelah layanan berjalan di localhost, pilih salah satu dari dua pendekatan beri
 
 | Aspek         | Tor Hidden Service                  | Cloudflare Tunnel                   |
 | ------------- | ----------------------------------- | ----------------------------------- |
-| Privasi       | Maksimal — IP tersembunyi           | Bergantung pada Cloudflare          |
+| Privasi       | Maksimal, IP tersembunyi           | Bergantung pada Cloudflare          |
 | Akses         | Hanya via Tor Browser               | Browser biasa                       |
 | Domain        | Tidak perlu                         | Wajib di Cloudflare                 |
 | Port firewall | Tidak dibuka                        | Tidak dibuka (outbound-only)        |
@@ -266,24 +266,24 @@ Setelah layanan berjalan di localhost, pilih salah satu dari dua pendekatan beri
 > Keduanya dapat dikombinasikan: Cloudflare Tunnel untuk akses publik, Tor untuk akses privat berlapis.
 {: .prompt-tip}
 
-### 7.2 Hidden Service Tor — Privasi Maksimal
+### 7.2 Hidden Service Tor: Privasi Maksimal
 
 Menyembunyikan IP server dan mengenkripsi lalu lintas end-to-end. Layanan hanya diakses via Tor menggunakan alamat `.onion`.
 
 📖 [Panduan Implementasi Hidden Service Tor](https://docs.ricalnet.my.id/posts/panduan-implementasi-hidden-service-tor/)
 
-Pilih jika butuh privasi maksimal dan anonimitas — cocok untuk server internal, jurnalisme investigatif, atau organisasi dengan kebutuhan privasi tinggi.
+Pilih jika butuh privasi maksimal dan anonimitas, cocok untuk server internal, jurnalisme investigatif, atau organisasi dengan kebutuhan privasi tinggi.
 
 > Bukan pengganti keamanan aplikasi. Tetap terapkan autentikasi dan pastikan aplikasi hanya listening di `127.0.0.1`.
 {: .prompt-warning}
 
-### 7.3 Cloudflare Tunnel — Kemudahan Akses
+### 7.3 Cloudflare Tunnel: Kemudahan Akses
 
 Mengekspos layanan ke internet tanpa membuka port firewall melalui koneksi outbound ke Cloudflare.
 
 📖 [Panduan Lengkap Mengonfigurasi Cloudflare Tunnel](https://docs.ricalnet.my.id/posts/panduan-lengkap-mengonfigurasi-cloudflare-tunnel-untuk-ekspos-layanan-lokal/)
 
-Pilih jika butuh akses publik via browser biasa, punya domain sendiri, dan ingin menghindari konfigurasi firewall tradisional — ideal untuk remote access dan hosting aplikasi internal.
+Pilih jika butuh akses publik via browser biasa, punya domain sendiri, dan ingin menghindari konfigurasi firewall tradisional, ideal untuk remote access dan hosting aplikasi internal.
 
 ## 8. Backup Terenkripsi dengan Chantik
 
@@ -399,12 +399,12 @@ chantik help              # Bantuan
 | Data at-rest | Chantik (ChaCha20) | Kebocoran backup, ransomware |
 | Host         | Wazuh              | Intrusi, rootkit, perubahan konfigurasi tidak sah |
 
-> Dokumentasi lengkap: [Chantik — ChaCha20-Authenticated Backup Protection](https://git.privoss.web.id/Privoss/digital-independence/wiki/Chantik+%E2%80%94+ChaCha20-Authenticated+Backup+Protection.-)
+> Dokumentasi lengkap: [Chantik: ChaCha20-Authenticated Backup Protection](https://git.privoss.web.id/Privoss/digital-independence/wiki/Chantik+%E2%80%94+ChaCha20-Authenticated+Backup+Protection.-)
 {: .prompt-tip}
 
 Tiga lapisan ini saling melengkapi. IPC mencegah akses, Chantik melindungi data saat istirahat, dan Wazuh mendeteksi aktivitas mencurigakan yang berhasil melewati dua lapisan sebelumnya.
 
-Untuk membangun lapisan ketiga, mulai dari [Integrasi Wazuh ke Grafana — Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/), lalu lanjutkan dengan panduan yang sama agar agent yang Anda pasang benar-benar menghasilkan sinyal yang dapat ditindaklanjuti, bukan sekadar noise. Dengan integrasi ini, seluruh sinyal keamanan dan operasional tersedia dalam satu antarmuka Grafana.
+Untuk membangun lapisan ketiga, mulai dari [Integrasi Wazuh ke Grafana: Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/), lalu lanjutkan dengan panduan yang sama agar agent yang Anda pasang benar-benar menghasilkan sinyal yang dapat ditindaklanjuti, bukan sekadar noise. Dengan integrasi ini, seluruh sinyal keamanan dan operasional tersedia dalam satu antarmuka Grafana.
 
 ## 9. Referensi Layanan Spesifik
 
@@ -426,16 +426,16 @@ Untuk membangun lapisan ketiga, mulai dari [Integrasi Wazuh ke Grafana — Unifi
 - [Panduan Deployment Matrix Synapse Self-Hosted dengan Mautrix Bridge WhatsApp dan Telegram](https://docs.ricalnet.my.id/posts/panduan-deployment-matrix-synapse-self-hosted-dengan-mautrix-bridge-whatsapp-dan-telegram/)
 
 ### Dashboard
-- [Cara Install Homarr — Dashboard Server Modern dan Rapi](https://docs.ricalnet.my.id/posts/cara-install-homarr-dashboard-server-modern-dan-rapi/)
+- [Cara Install Homarr: Dashboard Server Modern dan Rapi](https://docs.ricalnet.my.id/posts/cara-install-homarr-dashboard-server-modern-dan-rapi/)
 
 ### Monitoring
 - [Panduan Lengkap Deploy Monitoring Stack Self-Hosted dengan Podman, Prometheus, dan Grafana](https://docs.ricalnet.my.id/posts/panduan-lengkap-deploy-monitoring-stack-self-hosted-dengan-podman-prometheus-dan-grafana/)
 
 - [Panduan Lengkap Instalasi dan Konfigurasi Wazuh](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-dan-konfigurasi-wazuh/)
 
-- [Konfigurasi Wazuh Agent untuk Keamanan Host — FIM, Rootcheck, dan SCA](https://docs.ricalnet.my.id/posts/konfigurasi-wazuh-agent-untuk-keamanan-host-fim-rootcheck-dan-sca)
+- [Konfigurasi Wazuh Agent untuk Keamanan Host: FIM, Rootcheck, dan SCA](https://docs.ricalnet.my.id/posts/konfigurasi-wazuh-agent-untuk-keamanan-host-fim-rootcheck-dan-sca)
 
-- [Integrasi Wazuh ke Grafana — Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/)
+- [Integrasi Wazuh ke Grafana: Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/)
 
 ### Multimedia
 - [Instalasi Jellyfin untuk Media Server Pribadi](https://docs.ricalnet.my.id/posts/instalasi-jellyfin-untuk-media-server-pribadi/)
@@ -464,7 +464,7 @@ Untuk membangun lapisan ketiga, mulai dari [Integrasi Wazuh ke Grafana — Unifi
 - [Panduan Implementasi Self-Hosted Social Media](https://docs.ricalnet.my.id/posts/panduan-implementasi-self-hosted-social-media/)
 
 ### Telecommunications
-- [Deploy MQTT Broker dengan Podman — Panduan Teknis Eclipse Mosquitto](https://docs.ricalnet.my.id/posts/deploy-mqtt-broker-dengan-podman-panduan-teknis-eclipse-mosquitto/)
+- [Deploy MQTT Broker dengan Podman: Panduan Teknis Eclipse Mosquitto](https://docs.ricalnet.my.id/posts/deploy-mqtt-broker-dengan-podman-panduan-teknis-eclipse-mosquitto/)
 - [Membangun VoIP Server](https://docs.ricalnet.my.id/posts/membangun-voip-server/)
 - [Panduan Membangun 5G Core Sendiri Menggunakan Open5GS dan UERANSIM](https://docs.ricalnet.my.id/posts/panduan-membangun-5g-core-sendiri-menggunakan-open5gs-dan-ueransim/)
 - [Uji Ketahanan 5G Core terhadap Serangan DDoS dengan Open5GS dan UERANSIM](https://docs.ricalnet.my.id/posts/uji-ketahanan-5g-core-terhadap-serangan-ddos-dengan-open5gs-dan-ueransim/)

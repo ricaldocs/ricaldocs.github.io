@@ -1,7 +1,7 @@
 ---
 title: Panduan Hardening Akun Menggunakan Bitwarden dan 2FA
 description: Panduan lengkap memperkuat keamanan akun menggunakan Bitwarden self-hosted dan Two-Factor Authentication 2FA. Stop simpan password di catatan atau Excel, terapkan keamanan berlapis sekarang.
-categories: [Digital Independence, Password Manager]
+categories: [Privoss]
 tags: [bitwarden, vaultwarden, password-manager, 2fa, totp, self-hosted]
 author: rical
 last_modified_at: 2026-09-29

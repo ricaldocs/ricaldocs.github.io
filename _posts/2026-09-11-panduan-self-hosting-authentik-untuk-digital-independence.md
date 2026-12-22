@@ -13,20 +13,20 @@ Di era di mana setiap layanan digital menuntut akun terpisah, kita sering kali m
 
 Authentik hadir sebagai jawaban atas masalah ini. Ini adalah Identity Provider (IdP) open-source yang memungkinkan Anda mengelola autentikasi dan otorisasi untuk semua layanan self-hosted Anda dari satu titik terpusat. Dengan Authentik, Anda mendapatkan:
 
-- Single Sign-On (SSO) sejati — login sekali, akses semua layanan yang terintegrasi
-- Kendali penuh atas data identitas — kredensial dan metadata pengguna tetap di infrastruktur Anda
-- Dukungan protokol standar — OAuth2, OpenID Connect (OIDC), SAML, LDAP, dan lainnya
-- Manajemen pengguna dan grup — kontrol akses berbasis peran (RBAC) yang granular
-- Multi-factor authentication (MFA) — lapisan keamanan tambahan tanpa ketergantungan pihak ketiga
-- Audit log lengkap — lacak setiap upaya autentikasi dan perubahan konfigurasi
+- Single Sign-On (SSO) sejati: login sekali, akses semua layanan yang terintegrasi
+- Kendali penuh atas data identitas: kredensial dan metadata pengguna tetap di infrastruktur Anda
+- Dukungan protokol standar: OAuth2, OpenID Connect (OIDC), SAML, LDAP, dan lainnya
+- Manajemen pengguna dan grup: kontrol akses berbasis peran (RBAC) yang granular
+- Multi-factor authentication (MFA): lapisan keamanan tambahan tanpa ketergantungan pihak ketiga
+- Audit log lengkap: lacak setiap upaya autentikasi dan perubahan konfigurasi
 
-Dalam ekosistem Digital Independence, Authentik berfungsi sebagai "gerbang utama" yang menghubungkan puluhan layanan — dari Nextcloud, Immich, hingga Matrix — ke dalam satu sistem identitas yang kohesif. Ini bukan sekadar alat teknis, ini adalah fondasi kedaulatan digital Anda.
+Dalam ekosistem Digital Independence, Authentik berfungsi sebagai "gerbang utama" yang menghubungkan puluhan layanan, dari Nextcloud, Immich, hingga Matrix, ke dalam satu sistem identitas yang kohesif. Ini bukan sekadar alat teknis, ini adalah fondasi kedaulatan digital Anda.
 
 ## Memahami Komponen Inti
 
 Sebelum terjun ke deployment, penting untuk memahami bagaimana Authentik bekerja. Arsitektur Authentik terdiri dari empat komponen utama yang saling terhubung:
 
-### 1. Server — Otak dari Sistem
+### 1. Server: Otak dari Sistem
 
 Komponen `server` adalah inti dari Authentik. Ini menangani:
 - Antarmuka web (UI) untuk manajemen
@@ -45,7 +45,7 @@ server:
     - "${COMPOSE_PORT_HTTPS:-9443}:9443"
 ```
 
-### 2. Worker — Tenaga Kerja di Balik Layar
+### 2. Worker: Tenaga Kerja di Balik Layar
 
 Komponen `worker` menjalankan tugas-tugas asinkron:
 - Sinkronisasi dengan direktori eksternal (LDAP, Active Directory)
@@ -55,15 +55,15 @@ Komponen `worker` menjalankan tugas-tugas asinkron:
 
 Worker menggunakan image yang sama dengan server tetapi menjalankan perintah `worker` alih-alih `server`. Keduanya berbagi volume `media` dan `certs` untuk akses data yang konsisten.
 
-### 3. PostgreSQL — Penyimpanan Data Persisten
+### 3. PostgreSQL: Penyimpanan Data Persisten
 
 Semua data konfigurasi, pengguna, grup, dan audit log disimpan dalam database PostgreSQL. Dalam konfigurasi ini, PostgreSQL 18 Alpine digunakan dengan:
 
 - Health check untuk memastikan database siap sebelum server dimulai
 - Resource limits (2GB memory, 2 CPU) untuk mencegah konsumsi berlebihan
-- Security hardening — `no-new-privileges`, `cap_drop: ALL` dengan pengecualian minimal
+- Security hardening: `no-new-privileges`, `cap_drop: ALL` dengan pengecualian minimal
 
-### 4. Redis — Cache dan Sesi
+### 4. Redis: Cache dan Sesi
 
 Redis berfungsi sebagai:
 - Cache untuk sesi pengguna
@@ -242,7 +242,7 @@ Anda akan disambut dengan halaman setup awal Authentik. Ikuti wizard untuk membu
 
 ## Konfigurasi Firewall dengan IPC: Keamanan Berlapis
 
-Digital Independence menyertakan IPC (Iptables Port Controller) — alat manajemen firewall yang menerapkan kebijakan `default-deny`. Ini berarti semua koneksi masuk ditolak kecuali port yang secara eksplisit dibuka.
+Digital Independence menyertakan IPC (Iptables Port Controller), alat manajemen firewall yang menerapkan kebijakan `default-deny`. Ini berarti semua koneksi masuk ditolak kecuali port yang secara eksplisit dibuka.
 
 ### Mengapa Default-Deny?
 
@@ -333,7 +333,7 @@ Konfigurasi `compose.authentik.yaml` sudah menerapkan praktik keamanan berikut:
 
 ### 5. Backup Rutin
 
-Gunakan Chantik — alat backup terenkripsi yang disertakan dalam ekosistem Digital Independence:
+Gunakan Chantik, alat backup terenkripsi yang disertakan dalam ekosistem Digital Independence:
 
 ```bash
 # Backup harian (tambahkan ke cron)
@@ -446,7 +446,7 @@ podman exec -it authentik-server ak change_password --username admin
 
 ## Kesimpulan
 
-Authentik bukan sekadar alat teknis — ini adalah fondasi kedaulatan digital Anda. Dengan mengelola identitas secara mandiri, Anda:
+Authentik bukan sekadar alat teknis. Ini adalah fondasi kedaulatan digital Anda. Dengan mengelola identitas secara mandiri, Anda:
 
 - Memutus ketergantungan pada penyedia identitas pihak ketiga (Google, Facebook, GitHub)
 - Mengontrol penuh data pribadi dan metadata pengguna
@@ -463,7 +463,7 @@ Langkah selanjutnya:
 4. Setup backup rutin dengan Chantik
 5. Pantau dengan Wazuh dan Uptime Kuma
 
-Kedaulatan digital bukan tentang menolak teknologi — ini tentang memilih siapa yang mengendalikannya. Dan dengan Authentik, kendali itu ada di tangan Anda.
+Kedaulatan digital bukan tentang menolak teknologi. Ini tentang memilih siapa yang mengendalikannya. Dan dengan Authentik, kendali itu ada di tangan Anda.
 
 ## Referensi
 

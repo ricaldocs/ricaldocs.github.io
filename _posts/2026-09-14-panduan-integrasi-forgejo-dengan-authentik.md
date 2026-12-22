@@ -29,9 +29,9 @@ Alur autentikasi:
 
 ## Bagian 1: Konfigurasi Provider di Authentik
 
-Authentik berperan sebagai IdP — pihak yang memverifikasi identitas user.
+Authentik berperan sebagai IdP, pihak yang memverifikasi identitas user.
 
-### Langkah 1.1 — Buat Application
+### Langkah 1.1: Buat Application
 
 Navigasi: Applications → Applications → New Application
 
@@ -48,7 +48,7 @@ Isi konfigurasi:
 > Slug menjadi bagian dari discovery URL: `/application/o/<slug>/.well-known/openid-configuration`. Forgejo akan fetch metadata OIDC dari sini.
 {: .prompt-info}
 
-### Langkah 1.2 — Pilih Provider Type
+### Langkah 1.2: Pilih Provider Type
 
 Pilih: OAuth2/OpenID Provider
 
@@ -57,7 +57,7 @@ Pilih: OAuth2/OpenID Provider
 > OAuth2/OIDC Provider menghasilkan Client ID/Secret untuk aplikasi eksternal. Proxy Provider digunakan untuk aplikasi tanpa dukungan OAuth native.
 {: .prompt-info}
 
-### Langkah 1.3 — Konfigurasi OAuth2 Provider
+### Langkah 1.3: Konfigurasi OAuth2 Provider
 
 ![alt text](<../assets/img/posts/2026-09-14-panduan-integrasi-forgejo-dengan-authentik/Screenshot From 2026-09-14 22-19-02.webp>)
 
@@ -75,19 +75,19 @@ Pilih: OAuth2/OpenID Provider
 > Mengapa Confidential, bukan Public? Client Public (SPA/mobile) tidak bisa menyimpan secret. Forgejo adalah aplikasi server-side, sehingga bisa menjaga kerahasiaan Client Secret.
 {: .prompt-info}
 
-> Mengapa Redirect URI harus exact match? Untuk mencegah Authorization Code Interception Attack — penyerang mengarahkan callback ke domain mereka sendiri.
+> Mengapa Redirect URI harus exact match? Untuk mencegah Authorization Code Interception Attack: penyerang mengarahkan callback ke domain mereka sendiri.
 {: .prompt-info}
 
 Klik Create Application.
 
-> Catat Client ID dan Client Secret — akan dipakai di Bagian 2.
+> Catat Client ID dan Client Secret, akan dipakai di Bagian 2.
 {: .prompt-tip}
 
 ## Bagian 2: Konfigurasi Authentication Source di Forgejo
 
-Forgejo berperan sebagai SP/Relying Party — pihak yang mempercayai identitas dari IdP.
+Forgejo berperan sebagai SP/Relying Party, pihak yang mempercayai identitas dari IdP.
 
-### Langkah 2.1 — Tambah Authentication Source
+### Langkah 2.1: Tambah Authentication Source
 
 Navigasi: Site Administration → Identity & Access → Authentication Sources → Add Authentication Source
 
@@ -112,7 +112,7 @@ Navigasi: Site Administration → Identity & Access → Authentication Sources �
 > Mengapa pakai Auto Discovery? Forgejo otomatis fetch endpoint authorization, token, JWKS, dan userinfo dari satu URL. Mengurangi kesalahan konfigurasi manual.
 {: .prompt-info}
 
-> Mengapa scope `email profile`? Tanpa scope ini, ID Token tidak berisi klaim `email` dan `name` — Forgejo gagal membuat/mencocokkan akun lokal.
+> Mengapa scope `email profile`? Tanpa scope ini, ID Token tidak berisi klaim `email` dan `name`. Forgejo gagal membuat/mencocokkan akun lokal.
 {: .prompt-info}
 
 Klik Add Authentication Source.

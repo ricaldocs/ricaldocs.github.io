@@ -14,7 +14,7 @@ last_modified_at: 2026-06-07
 
 ## Mengapa Data Pribadi Perlu Dilindungi?
 
-Setiap kali Anda mengisi formulir online, mendaftar aplikasi, atau bertransaksi digital, Anda meninggalkan jejak data. Data ini bisa berupa nama, alamat, nomor telepon, hingga riwayat pembelian. Tanpa perlindungan yang jelas, data tersebut berisiko disalahgunakan—mulai dari spam hingga pencurian identitas.
+Setiap kali Anda mengisi formulir online, mendaftar aplikasi, atau bertransaksi digital, Anda meninggalkan jejak data. Data ini bisa berupa nama, alamat, nomor telepon, hingga riwayat pembelian. Tanpa perlindungan yang jelas, data tersebut berisiko disalahgunakan, mulai dari spam hingga pencurian identitas.
 
 UU PDP hadir untuk menjawab itu. Undang-undang ini mengatur bagaimana data pribadi harus dikelola, siapa yang bertanggung jawab, dan apa hak Anda sebagai pemilik data.
 
@@ -27,7 +27,7 @@ Data Pribadi adalah informasi yang dapat digunakan untuk mengidentifikasi seseor
 | Spesifik (Sensitif) | Data kesehatan, sidik jari, wajah (biometrik), data genetik, catatan kriminal, data keuangan pribadi | Sangat tinggi        |
 | Umum                | Nama lengkap, jenis kelamin, kewarganegaraan, agama, status perkawinan, nomor telepon, alamat IP     | Tinggi               |
 
-Mengapa dibedakan? Data spesifik memiliki dampak lebih besar jika bocor—misalnya, data biometrik tidak bisa diganti seperti kata sandi. Oleh karena itu, perlakuannya lebih ketat.
+Mengapa dibedakan? Data spesifik memiliki dampak lebih besar jika bocor. Misalnya, data biometrik tidak bisa diganti seperti kata sandi. Oleh karena itu, perlakuannya lebih ketat.
 
 ## 2. Hak Anda sebagai Pemilik Data
 

@@ -6,11 +6,11 @@ order: 4
 
 **Penulis: Risnanda Pascal** | **Update terakhir: November 2026**
 
-Ricaldocs adalah **Uncensored Tech Library** — catatan perjalanan dari error tengah malam menuju pemahaman. Setiap postingan adalah jejak ekspedisi kolektif memahami teknologi, tanpa sensor editorial, tanpa jargon yang tidak perlu.
+Ricaldocs adalah **Uncensored Tech Library**, catatan perjalanan dari error tengah malam menuju pemahaman. Setiap postingan adalah jejak ekspedisi kolektif memahami teknologi, tanpa sensor editorial, tanpa jargon yang tidak perlu.
 
 ## Misi
 
-Menyederhanakan pengetahuan teknis yang sering terkubur dalam jargon rumit — dan menyajikannya apa adanya.
+Menyederhanakan pengetahuan teknis yang sering terkubur dalam jargon rumit, dan menyajikannya apa adanya.
 
 | Prinsip                                              | Mengapa                                                           |
 | ---------------------------------------------------- | ----------------------------------------------------------------- |
@@ -43,13 +43,13 @@ Terbuka. Kolaboratif. Sumber terbuka bukan hanya untuk kode, tapi juga untuk pen
 
 > Temukan kesalahan? Laporkan atau ajukan perubahan langsung lewat [halaman Reporting](https://docs.ricalnet.my.id/posts/reporting).
 
-Mengapa filosofi ini penting? Karena pengetahuan yang terkunci di balik tembok berbayar atau jargon eksklusif hanya memperlebar kesenjangan digital. Ricaldocs percaya bahwa teknologi harus dapat diakses oleh semua orang yang ingin belajar — dan tidak boleh disensor oleh kepentingan pihak mana pun.
+Mengapa filosofi ini penting? Karena pengetahuan yang terkunci di balik tembok berbayar atau jargon eksklusif hanya memperlebar kesenjangan digital. Ricaldocs percaya bahwa teknologi harus dapat diakses oleh semua orang yang ingin belajar, dan tidak boleh disensor oleh kepentingan pihak mana pun.
 
 ## Hubungi
 
 | Kontak                                                                 | Tujuan                                     |
 | ---------------------------------------------------------------------- | ------------------------------------------ |
-| Email: contact@privoss.web.id                                               | Pertanyaan umum, saran, kritik             |
+| Email: contact@privoss.web.id                                          | Pertanyaan umum, saran, kritik             |
 | Forgejo: [rical/ricaldocs](https://git.privoss.web.id/rical/ricaldocs) | Kontribusi kode, laporan bug, pull request |
 
 Dibangun dengan [Chirpy](https://git.privoss.web.id/rical/ricaldocs/src/branch/main/README.md) | Terima kasih untuk seluruh kontributor dan komunitas sumber terbuka.

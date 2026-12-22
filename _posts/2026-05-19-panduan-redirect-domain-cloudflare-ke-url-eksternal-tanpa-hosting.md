@@ -14,7 +14,7 @@ Dokumentasi ini menjelaskan prosedur teknis untuk mengonfigurasi pengalihan (red
 Sebelum memulai proses konfigurasi, pastikan seluruh kondisi berikut telah terpenuhi:
 
 - Domain telah ditambahkan ke dalam akun Cloudflare Anda.
-- DNS dikelola sepenuhnya oleh Cloudflare — nameserver domain telah diarahkan ke Cloudflare dan berstatus aktif.
+- DNS dikelola sepenuhnya oleh Cloudflare: nameserver domain telah diarahkan ke Cloudflare dan berstatus aktif.
 - Domain tidak memiliki website atau hosting aktif; domain ini secara eksklusif difungsikan sebagai pengalih (redirect).
 
 Agar Cloudflare dapat memproses redirect, setiap DNS record yang terlibat harus dikonfigurasi dengan status Proxied (diidentifikasi dengan ikon awan oranye). Dengan konfigurasi ini, seluruh lalu lintas akan ditangani oleh edge network Cloudflare dan tidak diteruskan ke server asal.
@@ -63,9 +63,9 @@ Setelah DNS record berhasil dikonfigurasi, langkah selanjutnya adalah membuat at
    - Isi kolom **Request URL** dengan pola:  
      `http*://*sokanak.id/*`
    - **Dekonstruksi pola**:
-     - `http*` — mencocokkan seluruh protokol (HTTP dan HTTPS).
-     - `*sokanak.id` — mencakup domain utama beserta seluruh subdomain (contoh: `www.sokanak.id`, `blog.sokanak.id`).
-     - `/*` — menangkap seluruh path yang terdapat setelah domain.
+     - `http*`: mencocokkan seluruh protokol (HTTP dan HTTPS).
+     - `*sokanak.id`: mencakup domain utama beserta seluruh subdomain (contoh: `www.sokanak.id`, `blog.sokanak.id`).
+     - `/*`: menangkap seluruh path yang terdapat setelah domain.
 
 4. Pada seksi **Then…**, tentukan aksi pengalihan dengan parameter berikut:
    - **Target URL**: `https://sokanak.privoss.web.id/`
@@ -80,7 +80,7 @@ Setelah DNS record berhasil dikonfigurasi, langkah selanjutnya adalah membuat at
 Aturan redirect umumnya mulai berlaku dalam rentang waktu 1–2 menit, meskipun propagasi penuh dapat memerlukan waktu hingga 5–10 menit. Untuk memverifikasi keberhasilan konfigurasi, lakukan prosedur pengujian berikut:
 
 1. Buka peramban (browser), disarankan menggunakan mode Incognito/Private untuk menghindari interferensi cache.
-2. Akses `http://sokanak.id` — sistem seharusnya secara otomatis mengalihkan ke `https://sokanak.privoss.web.id/`.
+2. Akses `http://sokanak.id`. Sistem seharusnya secara otomatis mengalihkan ke `https://sokanak.privoss.web.id/`.
 3. Lakukan pengujian dengan subdomain dan path spesifik, contoh:  
    `https://www.sokanak.id/halaman` → harus diarahkan ke `https://sokanak.privoss.web.id/halaman`.
 4. Lakukan pengujian dengan parameter query:  

@@ -17,7 +17,7 @@ Pendekatan ini dipilih karena beberapa alasan teknis:
 
 - Podman berjalan rootless secara default sehingga mengurangi attack surface dibanding Docker daemon.
 - Caddy menangani TLS otomatis dan meneruskan header IP asli klien yang dibutuhkan Technitium untuk ACL.
-- Cloudflare Tunnel membuat koneksi outbound-only, sehingga server tidak perlu IP publik statis maupun port forwarding — cocok untuk lingkungan di balik NAT/CGNAT.
+- Cloudflare Tunnel membuat koneksi outbound-only, sehingga server tidak perlu IP publik statis maupun port forwarding, cocok untuk lingkungan di balik NAT/CGNAT.
 
 > Perlu dipahami sejak awal bahwa Cloudflare Tunnel melindungi kueri DNS Anda dari ISP, tetapi Cloudflare sebagai titik akhir TLS dapat melihat kueri tersebut. Jika privasi terhadap pihak ketiga menjadi prioritas mutlak, pertimbangkan VPS dengan IP publik dan TLS langsung, atau akses melalui VPN.
 {: .prompt-warning}
@@ -87,7 +87,7 @@ Akses panel admin awal melalui:
 http://<ip-address>:9053
 ```
 
-Saat pertama kali diakses, Technitium akan meminta penggantian password admin. Lakukan segera — panel admin tanpa password kuat adalah risiko serius karena dapat mengubah konfigurasi resolver.
+Saat pertama kali diakses, Technitium akan meminta penggantian password admin. Lakukan segera. Panel admin tanpa password kuat adalah risiko serius karena dapat mengubah konfigurasi resolver.
 
 ![alt text](<../assets/img/posts/2026-10-20-deploy-technitium-dns-server-sebagai-doh-privat-di-debian-dengan-podman-caddy-dan-cloudflare-tunnel/Screenshot From 2026-10-20 23-17-22.webp>)
 

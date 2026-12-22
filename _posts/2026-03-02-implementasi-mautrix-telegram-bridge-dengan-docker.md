@@ -379,7 +379,7 @@ docker compose up -d
 
 ## Kesimpulan
 
-Menerapkan mautrix-telegram bridge dengan Docker dan Synapse memberikan cara yang andal untuk mengintegrasikan Matrix dan Telegram. Panduan ini telah memandu Anda melalui seluruh proses—dari penyiapan jaringan dan konfigurasi hingga manajemen dan pemecahan masalah. Dengan jembatan ini, pengguna Matrix Anda dapat berkomunikasi dengan lancar dengan kontak, grup, dan saluran Telegram.
+Menerapkan mautrix-telegram bridge dengan Docker dan Synapse memberikan cara yang andal untuk mengintegrasikan Matrix dan Telegram. Panduan ini telah memandu Anda melalui seluruh proses, dari penyiapan jaringan dan konfigurasi hingga manajemen dan pemecahan masalah. Dengan jembatan ini, pengguna Matrix Anda dapat berkomunikasi dengan lancar dengan kontak, grup, dan saluran Telegram.
 
 Arsitektur yang digunakan memastikan pemisahan perhatian, kemudahan perawatan, dan skalabilitas. Dengan mengikuti rekomendasi keamanan dan pencadangan, Anda dapat mempertahankan jembatan yang stabil dan aman dalam jangka panjang.
 

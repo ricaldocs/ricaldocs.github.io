@@ -85,7 +85,7 @@ Shizuku bertindak seperti "jembatan" administratif tanpa root. Pilih salah satu 
 
 1. Buka aplikasi **Instagram** seperti biasa.
 2. Di halaman utama, tekan ikon **Search** (kaca pembesar) di bawah.
-   - **Maka akan muncul popup hitam "InstaEclipse"** — ini pertanda modul berhasil aktif.
+   - **Maka akan muncul popup hitam "InstaEclipse"**, ini pertanda modul berhasil aktif.
      ![alt text](../assets/img/posts/2026-04-05-cara-menjadi-hantu-di-instagram/Screenshot_20260405-120315_Instagram~2.webp)
 
 3. Anda sekarang bisa mengakses semua fitur ghost mode.

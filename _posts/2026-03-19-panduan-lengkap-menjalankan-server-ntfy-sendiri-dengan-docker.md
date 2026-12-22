@@ -94,8 +94,8 @@ Selanjutnya, pada bagian **User Configuration**, isikan detail berikut:
 
 **Provisioned users**: Buat dua akun pengguna atau sesuai kebutuhan:
 
-- **Username**: `ntfyadmin` — **Password**: `9ivXCF03HQEKK9DS` — **Role**: `admin`
-- **Username**: `ntfyuser` — **Password**: `byG0eInwguiLOHLC` — **Role**: `user`
+- **Username**: `ntfyadmin`, **Password**: `9ivXCF03HQEKK9DS`, **Role**: `admin`
+- **Username**: `ntfyuser`, **Password**: `byG0eInwguiLOHLC`, **Role**: `user`
 
 Peran `admin` memiliki hak akses penuh, sedangkan `user` hanya dapat mengirim/menerima notifikasi pada topik yang diizinkan.
 

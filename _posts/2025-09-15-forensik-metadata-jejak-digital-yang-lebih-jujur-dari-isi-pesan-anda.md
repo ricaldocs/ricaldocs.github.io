@@ -62,7 +62,7 @@ Kenyataannya? Definisi "perlu" sering kali diperluas hingga nyaris tak berbatas.
 Tidak ada yang akan menyelamatkan Anda kecuali diri sendiri. Berikut langkah yang bisa dilakukan warga digital yang masih memiliki harga diri:
 
 - **Pahami metadata apa yang mungkin terbawa.** Sebelum membagikan file, ingatlah bahwa ia mungkin mengandung informasi seperti lokasi, waktu, dan perangkat yang Anda gunakan. Perlakukan file seperti pakaian dalam, tidak semua perlu dipamerkan.
-- **Gunakan alat penghapus metadata.** Untuk gambar, ada tool penghapus EXIF dari Privoss. Untuk dokumen, gunakan fitur "inspect document" sebelum mengirim. Ini seperti menghapus sidik jari dari gelas kaca—setidaknya menyusahkan mereka yang ingin tahu Anda sedang minum apa.
+- **Gunakan alat penghapus metadata.** Untuk gambar, ada tool penghapus EXIF dari Privoss. Untuk dokumen, gunakan fitur "inspect document" sebelum mengirim. Ini seperti menghapus sidik jari dari gelas kaca, setidaknya menyusahkan mereka yang ingin tahu Anda sedang minum apa.
 - **Manfaatkan enkripsi end-to-end.** Aplikasi pesan yang mengenkripsi bukan hanya isi, tetapi juga meminimalkan metadata (seperti Signal dan Session) adalah teman Anda. Pesan Anda mungkin tetap dibaca oleh penerima, tapi setidaknya tidak oleh segerombolan pialang data di antaranya.
 
 Tentu saja, semua langkah ini tidak akan menyelamatkan Anda sepenuhnya, sebab infrastruktur digital kita dibangun di atas asumsi bahwa Anda rela diawasi. Setidaknya, Anda bisa membuat mereka sedikit lebih berkeringat.
@@ -85,7 +85,7 @@ Saya sudah menyiapkan dua gambar di cloud: [cloud.privoss.web.id](https://cloud.
 **Tugas Anda:**
 
 1. **Unduh kedua gambar** dari tautan tersebut.
-2. **Ekstrak metadatanya.** Bebas pakai tools apa saja—`exiftool`, `mediainfo`, `identify` (ImageMagick), `strings`, `hexdump`, `c2patool`, metadata viewer di OS, atau tool forensik favorit Anda.
+2. **Ekstrak metadatanya.** Bebas pakai tools apa saja: `exiftool`, `mediainfo`, `identify` (ImageMagick), `strings`, `hexdump`, `c2patool`, metadata viewer di OS, atau tool forensik favorit Anda.
 3. **Jawab pertanyaan berikut untuk masing-masing gambar:**
    - Siapa pembuat atau generator gambar ini?
    - Apakah gambar ini hasil AI generatif? Dari mana Anda tahu?

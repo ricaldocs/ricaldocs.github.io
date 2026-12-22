@@ -175,7 +175,7 @@ Redis adalah komponen kritis untuk mencapai performa tinggi di Nextcloud. Sebaga
 
 | Parameter              | Fungsi                                                | Mengapa Penting                                                           |
 | ---------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------- |
-| `memcache.distributed` | Cache terdistribusi untuk session dan data antar node | Memungkinkan horizontal scaling—beberapa instance Nextcloud berbagi cache |
+| `memcache.distributed` | Cache terdistribusi untuk session dan data antar node | Memungkinkan horizontal scaling, beberapa instance Nextcloud berbagi cache |
 | `memcache.local`       | Cache lokal untuk operasional satu instance           | Mengurangi round-trip ke jaringan, ideal untuk data yang sering diakses   |
 | `memcache.locking`     | Distributed locking untuk file operations             | Mencegah data corruption saat dua user mengedit file yang sama            |
 | `redis.host`           | Nama host Redis                                       | Menggunakan service discovery internal Podman network                     |
@@ -307,7 +307,7 @@ echo '✅ Redis connected: ' . \$redis->ping();
 Instalasi Nextcloud dengan Podman dan Redis menggunakan pendekatan Digital Independence memberikan Anda:
 
 ### 1. Infrastruktur Cloud Pribadi
-- Data tetap di infrastruktur Anda—kendali penuh
+- Data tetap di infrastruktur Anda, kendali penuh
 - Tidak ada biaya berlangganan bulanan
 - Privasi data terjamin
 

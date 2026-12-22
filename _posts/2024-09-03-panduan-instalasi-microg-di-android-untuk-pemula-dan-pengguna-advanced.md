@@ -8,7 +8,7 @@ last_modified_at: 2026-08-17
 ---
 ## Apa itu MicroG dan Mengapa Anda Membutuhkannya?
 
-MicroG adalah implementasi open-source yang menggantikan Google Play Services. Bayangkan Google Play Services sebagai "otak" yang mengatur hampir semua fungsi penting di Android—mulai dari notifikasi aplikasi, lokasi GPS, hingga login akun Google. Sayangnya, "otak" ini terus-menerus mengirimkan data aktivitas Anda ke server Google.
+MicroG adalah implementasi open-source yang menggantikan Google Play Services. Bayangkan Google Play Services sebagai "otak" yang mengatur hampir semua fungsi penting di Android, mulai dari notifikasi aplikasi, lokasi GPS, hingga login akun Google. Sayangnya, "otak" ini terus-menerus mengirimkan data aktivitas Anda ke server Google.
 
 MicroG hadir sebagai "otak alternatif" yang melakukan fungsi yang sama, tanpa mengirimkan data pribadi Anda ke Google. Ini adalah proyek yang sangat penting bagi Anda yang peduli dengan privasi, namun tetap ingin menggunakan aplikasi yang membutuhkan layanan Google.
 
@@ -32,7 +32,7 @@ Ada dua cara menginstal MicroG. Pilih berdasarkan tingkat kenyamanan Anda dengan
 Metode ini cocok untuk Anda yang tidak ingin memodifikasi sistem dan masih menggunakan Android standar dari pabrik. Instalasinya seperti memasang aplikasi biasa, hanya saja kita memasang 2-3 aplikasi sekaligus.
 
 ### Persiapan Sebelum Mulai
-Backup data penting—walaupun metode ini aman, beberapa aplikasi mungkin mengalami masalah dan perlu diinstal ulang.
+Backup data penting. Walaupun metode ini aman, beberapa aplikasi mungkin mengalami masalah dan perlu diinstal ulang.
 
 ### Langkah 1: Aktifkan "Sumber Tidak Dikenal"
 Android secara default hanya mengizinkan instalasi dari Google Play Store. Kita perlu mengizinkan instalasi dari sumber lain:
@@ -111,7 +111,7 @@ Setelah semua konfigurasi selesai:
 
 ## Metode 2: Integrasi Sistem via Custom ROM (Untuk Pengguna Lanjut)
 
-Metode ini memberikan hasil terbaik—MicroG terintegrasi penuh ke dalam sistem seperti layaknya Google Play Services bawaan. Namun, ini adalah jalur yang berisiko dan kompleks.
+Metode ini memberikan hasil terbaik: MicroG terintegrasi penuh ke dalam sistem seperti layaknya Google Play Services bawaan. Namun, ini adalah jalur yang berisiko dan kompleks.
 
 > PERINGATAN: Proses ini akan:  
 > - Menghapus SEMUA data di HP Anda (foto, kontak, file)  

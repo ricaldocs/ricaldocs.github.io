@@ -1,5 +1,5 @@
 ---
-title: Deploy MQTT Broker dengan Podman — Panduan Teknis Eclipse Mosquitto
+title: "Deploy MQTT Broker dengan Podman: Panduan Teknis Eclipse Mosquitto"
 description: Panduan teknis lengkap untuk deploy Eclipse Mosquitto MQTT Broker menggunakan Podman. Mencakup konfigurasi ACL, manajemen password, pengujian publish-subscribe, dan hardening keamanan untuk infrastruktur IoT.
 categories: [Digital Independence, Telecommunications]
 tags: [internet of things, mqtt, podman]
@@ -9,9 +9,9 @@ last_modified_at: 2026-09-15
 
 ## Ringkasan
 
-Dokumen ini menjelaskan prosedur deployment Eclipse Mosquitto MQTT Broker menggunakan Podman dalam lingkungan terisolasi. Mosquitto berfungsi sebagai message broker yang menerapkan protokol MQTT (Message Queuing Telemetry Transport) — protokol ringan berbasis publish-subscribe yang dirancang untuk perangkat dengan sumber daya terbatas dan jaringan tidak stabil.
+Dokumen ini menjelaskan prosedur deployment Eclipse Mosquitto MQTT Broker menggunakan Podman dalam lingkungan terisolasi. Mosquitto berfungsi sebagai message broker yang menerapkan protokol MQTT (Message Queuing Telemetry Transport), protokol ringan berbasis publish-subscribe yang dirancang untuk perangkat dengan sumber daya terbatas dan jaringan tidak stabil.
 
-Mengapa Mosquitto? Mosquitto mendukung MQTT yang menyediakan fitur persistence, bridge, TLS, dan WebSocket — menjadikannya pilihan ideal untuk infrastruktur IoT skala kecil hingga menengah.
+Mengapa Mosquitto? Mosquitto mendukung MQTT yang menyediakan fitur persistence, bridge, TLS, dan WebSocket, menjadikannya pilihan ideal untuk infrastruktur IoT skala kecil hingga menengah.
 
 Mengapa Podman? Podman berjalan tanpa daemon (daemonless) dan mendukung rootless container, mengurangi permukaan serangan dibandingkan Docker daemon yang berjalan sebagai root.
 
@@ -24,7 +24,7 @@ Mengapa Podman? Podman berjalan tanpa daemon (daemonless) dan mendukung rootless
 | Akses `sudo`                      | Konfigurasi port dan kepemilikan file |
 | Repositori `digital-independence` | Sumber konfigurasi dan skrip          |
 
-Mengapa perlu `sudo`? Operasi `ipc enable` memodifikasi aturan firewall kernel-level, dan `chown` mengubah kepemilikan file yang dimiliki UID container — keduanya memerlukan privilege elevated.
+Mengapa perlu `sudo`? Operasi `ipc enable` memodifikasi aturan firewall kernel-level, dan `chown` mengubah kepemilikan file yang dimiliki UID container, keduanya memerlukan privilege elevated.
 
 ## 2. Kloning Repositori
 
@@ -35,9 +35,9 @@ dipen cd mqtt
 ```
 
 Penjelasan:
-- `git clone` — mengambil repositori ke direktori home pengguna.
-- `install-podman.sh` — skrip instalasi Podman untuk Debian; memastikan dependensi terpasang sebelum deployment.
-- `dipen cd mqtt` — berpindah ke direktori kerja yang berisi `compose.yaml` dan folder `config/`.
+- `git clone`: mengambil repositori ke direktori home pengguna.
+- `install-podman.sh`: skrip instalasi Podman untuk Debian; memastikan dependensi terpasang sebelum deployment.
+- `dipen cd mqtt`: berpindah ke direktori kerja yang berisi `compose.yaml` dan folder `config/`.
 
 ## 3. Membuka Port yang Dibutuhkan
 
@@ -57,7 +57,7 @@ Port yang dibuka:
 
 Mengapa TCP dan UDP? MQTT standar menggunakan TCP untuk koneksi persisten. UDP diaktifkan untuk skenario MQTT-SN (Sensor Network) atau fallback. Parameter `both both` berarti kedua protokol dan kedua arah (inbound/outbound).
 
-> `ipc status` memastikan aturan firewall aktif sebelum container dijalankan — mencegah kegagalan koneksi yang sulit didiagnosis.
+> `ipc status` memastikan aturan firewall aktif sebelum container dijalankan, mencegah kegagalan koneksi yang sulit didiagnosis.
 {: .prompt-info}
 
 ## 4. Menjalankan dan Menghentikan Stack
@@ -82,8 +82,8 @@ cat ~/.local/share/containers/storage/volumes/mosquitto_config/_data/mosquitto.c
 Mengapa volume, bukan bind mount? Podman volume dikelola penuh oleh runtime, memberikan isolasi lebih baik dan portabilitas antar sistem. Path `_data` adalah direktori fisik tempat volume menyimpan data.
 
 File konfigurasi:
-- `mosquitto.conf` — konfigurasi utama: listener, autentikasi, persistence, logging.
-- `acl` — Access Control List: mendefinisikan hak akses per-user per-topik.
+- `mosquitto.conf`: konfigurasi utama: listener, autentikasi, persistence, logging.
+- `acl`: Access Control List: mendefinisikan hak akses per-user per-topik.
 
 > `cat` memastikan file tersalin utuh dan tidak terpotong.
 {: .prompt-info}
@@ -102,10 +102,10 @@ podman run --rm -it \
 ```
 
 Parameter kunci:
-- `--rm` — hapus container setelah eksekusi (one-shot).
-- `-v` — mount volume yang sama dengan container utama.
-- `-c` — buat file password baru (overwrite jika ada).
-- `-b` — mode batch: password diberikan via argumen, bukan prompt interaktif.
+- `--rm`: hapus container setelah eksekusi (one-shot).
+- `-v`: mount volume yang sama dengan container utama.
+- `-c`: buat file password baru (overwrite jika ada).
+- `-b`: mode batch: password diberikan via argumen, bukan prompt interaktif.
 
 ### 6.2 Menambahkan User `mqtt_user`
 
@@ -141,8 +141,8 @@ ls -la ~/.local/share/containers/storage/volumes/mosquitto_config/_data
 Mengapa UID 101882? Container Mosquitto berjalan sebagai user `mosquitto` dengan UID/GID spesifik di dalam image. File di host harus dimiliki UID yang sama agar container dapat membacanya.
 
 Mengapa permission ketat?
-- `0700` pada `acl` — hanya owner dapat read/write/execute; mencegah eskalasi privilege.
-- `600` pada `passwd` — hanya owner dapat read/write; melindungi hash password.
+- `0700` pada `acl`: hanya owner dapat read/write/execute; mencegah eskalasi privilege.
+- `600` pada `passwd`: hanya owner dapat read/write; melindungi hash password.
 
 ## 7. Restart dan Monitoring
 
@@ -154,10 +154,10 @@ dipen logs mqtt
 ```
 
 Penjelasan:
-- `fresh` — recreate container dari image (bukan sekadar restart), memastikan konfigurasi baru dimuat.
-- `sleep 10` — memberi waktu inisialisasi sebelum verifikasi.
-- `ps` — menampilkan status container.
-- `logs` — menampilkan stdout container.
+- `fresh`: recreate container dari image (bukan sekadar restart), memastikan konfigurasi baru dimuat.
+- `sleep 10`: memberi waktu inisialisasi sebelum verifikasi.
+- `ps`: menampilkan status container.
+- `logs`: menampilkan stdout container.
 
 Output yang diharapkan:
 
@@ -185,10 +185,10 @@ Output yang diharapkan:
 ```
 
 Interpretasi log:
-- `Restored 0 ...` — tidak ada state yang dipulihkan (fresh start).
-- `Plugin builtin-security` — modul autentikasi dan ACL aktif.
-- `Opening ipv4 listen socket` — listener berhasil bind ke port 1883 dan 9001.
-- `mosquitto version 2.1.2 running` — broker siap menerima koneksi.
+- `Restored 0 ...`: tidak ada state yang dipulihkan (fresh start).
+- `Plugin builtin-security`: modul autentikasi dan ACL aktif.
+- `Opening ipv4 listen socket`: listener berhasil bind ke port 1883 dan 9001.
+- `mosquitto version 2.1.2 running`: broker siap menerima koneksi.
 
 ## 8. Pengujian MQTT
 
@@ -208,10 +208,10 @@ podman exec mosquitto-local mosquitto_sub \
 ```
 
 Parameter:
-- `-t "#"` — wildcard multi-level; berlangganan semua topik.
-- `-i` — client ID unik; mencegah konflik sesi.
-- `-v` — verbose; menampilkan topik bersama payload.
-- `-W 10` — timeout 10 detik; keluar otomatis.
+- `-t "#"`: wildcard multi-level; berlangganan semua topik.
+- `-i`: client ID unik; mencegah konflik sesi.
+- `-v`: verbose; menampilkan topik bersama payload.
+- `-W 10`: timeout 10 detik; keluar otomatis.
 
 #### Publish ke Berbagai Topik
 
@@ -238,7 +238,7 @@ podman exec mosquitto-local mosquitto_pub \
   -u admin -P changeme
 ```
 
-Tujuan pengujian adalah memvalidasi bahwa `admin` memiliki akses publish ke topik sensor, command, dan status — sesuai ACL.
+Tujuan pengujian adalah memvalidasi bahwa `admin` memiliki akses publish ke topik sensor, command, dan status, sesuai ACL.
 
 Output yang diharapkan:
 
@@ -258,10 +258,10 @@ Output yang diharapkan:
 ```
 
 Interpretasi kode:
-- `p4` — MQTT protocol level 4 (v3.1.1).
-- `c1` — clean session aktif.
-- `k60` — keepalive 60 detik.
-- `u'admin'` — user terautentikasi.
+- `p4`: MQTT protocol level 4 (v3.1.1).
+- `c1`: clean session aktif.
+- `k60`: keepalive 60 detik.
+- `u'admin'`: user terautentikasi.
 
 ### 8.2 Menggunakan User `mqtt_user`
 
@@ -301,7 +301,7 @@ podman exec mosquitto-local mosquitto_pub \
   -u mqtt_user -P changeme
 ```
 
-Tujuannya adalah memvalidasi bahwa `mqtt_user` memiliki hak akses terbatas sesuai ACL — kemungkinan hanya dapat publish ke topik tertentu, bukan semua.
+Tujuannya adalah memvalidasi bahwa `mqtt_user` memiliki hak akses terbatas sesuai ACL, kemungkinan hanya dapat publish ke topik tertentu, bukan semua.
 
 ## 9. Catatan Keamanan
 

@@ -15,7 +15,7 @@ Dalam ekosistem self-hosting, ada kesalahpahaman yang persisten: menempatkan Rev
 
 Ini adalah sebuah mitos. MFA hanyalah pengamanan pintu depan (front door). Zero Trust yang sesungguhnya berlandaskan pada satu asumsi arsitektural: pintu depan pada akhirnya akan ditembus, dan sistem harus dirancang untuk membatasi radius kerusakan (blast radius) ketika hal itu terjadi.
 
-Artikel ini menguraikan mengapa MFA saja gagal melindungi infrastruktur modern, dan bagaimana menerapkan isolasi nyata di level kernel Linux dan runtime kontainer — berdasarkan arsitektur yang saya operasikan sehari-hari di Privoss.
+Artikel ini menguraikan mengapa MFA saja gagal melindungi infrastruktur modern, dan bagaimana menerapkan isolasi nyata di level kernel Linux dan runtime kontainer, berdasarkan arsitektur yang saya operasikan sehari-hari di Privoss.
 
 ## 1. Mengapa MFA Tidak Cukup?
 

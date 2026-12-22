@@ -9,7 +9,7 @@ last_modified_at: 2026-06-01
 
 ## Pendahuluan
 
-Dunia digital semakin dipenuhi oleh awan—cloud computing, tepatnya. Platform seperti Amazon Web Services (AWS), Microsoft Azure, dan Google Cloud Platform (GCP) menjadi tulang punggung transformasi digital perusahaan. Permintaan akan talenta cloud yang mumpuni pun melonjak, memicu minat banyak profesional dan calon teknisi untuk mempelajarinya.
+Dunia digital semakin dipenuhi oleh awan, tepatnya cloud computing. Platform seperti Amazon Web Services (AWS), Microsoft Azure, dan Google Cloud Platform (GCP) menjadi tulang punggung transformasi digital perusahaan. Permintaan akan talenta cloud yang mumpuni pun melonjak, memicu minat banyak profesional dan calon teknisi untuk mempelajarinya.
 
 Namun, sebuah kesalahan umum sering terjadi: banyak pemula langsung menyelam ke dalam konsol AWS atau Azure tanpa fondasi yang memadai. Alih-alih cepat paham, mereka justru tenggelam dalam lautan konsep yang membingungkan. Lantas, apa saja prasyarat yang benar-benar harus dikuasai sebelum memulai petualangan di dunia cloud?
 

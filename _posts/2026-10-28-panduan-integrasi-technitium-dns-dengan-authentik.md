@@ -102,15 +102,15 @@ Langkah:
    ![alt text](<../assets/img/posts/2026-10-28-panduan-integrasi-technitium-dns-dengan-authentik/Screenshot From 2026-10-28 22-54-34.webp>)
 
 3. Isi:
-   - Issuer: `https://authentik.domain.com/application/o/<application_slug>/` — gunakan slug aplikasi (`technitium`) pada URL issuer. URL ini harus dapat di-resolve oleh server Technitium untuk mengambil metadata OIDC (`.well-known/openid-configuration`).
+   - Issuer: `https://authentik.domain.com/application/o/<application_slug>/`. Gunakan slug aplikasi (`technitium`) pada URL issuer. URL ini harus dapat di-resolve oleh server Technitium untuk mengambil metadata OIDC (`.well-known/openid-configuration`).
    - Scopes: tambahkan `openid` dan `profile`.
 
-4. Centang Allow new user sign up — memungkinkan pembuatan user lokal otomatis saat login pertama via SSO.
-5. Centang Allow sign up only for mapped users — membatasi pembuatan akun hanya untuk pengguna yang klaim `roles`-nya cocok dengan pemetaan grup. Ini mencegah siapa pun yang berhasil autentikasi di Authentik membuat akun Technitium secara sembarangan.
+4. Centang Allow new user sign up, memungkinkan pembuatan user lokal otomatis saat login pertama via SSO.
+5. Centang Allow sign up only for mapped users, membatasi pembuatan akun hanya untuk pengguna yang klaim `roles`-nya cocok dengan pemetaan grup. Ini mencegah siapa pun yang berhasil autentikasi di Authentik membuat akun Technitium secara sembarangan.
 6. Group map: atur remote group ke `Technitium Admins` dan local group sesuai kebutuhan (misalnya grup admin lokal Technitium).
 7. Save Config.
 
-Mengapa langkah ini penting? Parameter `Issuer` menjadi acuan discovery endpoint OIDC. Kombinasi dua opsi sign-up di atas menerapkan kontrol otorisasi berlapis: autentikasi berhasil belum tentu berhak membuat akun — kecuali perannya terpetakan.
+Mengapa langkah ini penting? Parameter `Issuer` menjadi acuan discovery endpoint OIDC. Kombinasi dua opsi sign-up di atas menerapkan kontrol otorisasi berlapis: autentikasi berhasil belum tentu berhak membuat akun, kecuali perannya terpetakan.
 
 ## 5. Verifikasi
 
@@ -121,4 +121,4 @@ Mengapa langkah ini penting? Parameter `Issuer` menjadi acuan discovery endpoint
 3. Anda akan diarahkan ke Authentik untuk autentikasi, kemudian kembali ke Technitium.
 4. Pastikan pengguna dengan entitlement `Technitium Admins` mendapatkan grup lokal yang benar.
 
-Dengan konfigurasi ini, Technitium DNS menggunakan Authentik sebagai IdP tunggal, sementara otorisasi peran dikelola secara terpusat melalui entitlement — memisahkan autentikasi dari otorisasi dan menyederhanakan manajemen akses.
+Dengan konfigurasi ini, Technitium DNS menggunakan Authentik sebagai IdP tunggal, sementara otorisasi peran dikelola secara terpusat melalui entitlement, memisahkan autentikasi dari otorisasi dan menyederhanakan manajemen akses.

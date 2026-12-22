@@ -40,7 +40,7 @@ Saya rasa penting bagi kita untuk memahami apa yang **bukan** kedaulatan digital
 
 ## Bagian 2: Fondasi yang Sering Dilewatkan
 
-Kesalahan paling umum yang saya lihat—dan kadang masih saya lakukan sendiri—adalah langsung melompat ke solusi teknis. Beli server, ganti sistem operasi, pasang firewall. Semua itu penting, tapi tanpa fondasi tata kelola, hasilnya hanya menambah biaya tanpa mengurangi kerentanan.
+Kesalahan paling umum yang saya lihat, dan kadang masih saya lakukan sendiri, adalah langsung melompat ke solusi teknis. Beli server, ganti sistem operasi, pasang firewall. Semua itu penting, tapi tanpa fondasi tata kelola, hasilnya hanya menambah biaya tanpa mengurangi kerentanan.
 
 Fondasi yang benar dimulai dari tiga hal.
 

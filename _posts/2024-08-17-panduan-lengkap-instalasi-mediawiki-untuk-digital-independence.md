@@ -9,7 +9,7 @@ last_modified_at: 2026-10-11
 
 ## Mengapa MediaWiki? Membangun Basis Pengetahuan yang Anda Kendalikan
 
-Wikipedia adalah salah satu pencapaian terbesar internet — sebuah ensiklopedia yang dibangun oleh jutaan kontributor, bebas diakses siapa saja, dan tidak dimiliki oleh korporasi mana pun. Di baliknya ada MediaWiki, mesin wiki open-source yang telah terbukti skalabilitasnya selama lebih dari dua dekade.
+Wikipedia adalah salah satu pencapaian terbesar internet, sebuah ensiklopedia yang dibangun oleh jutaan kontributor, bebas diakses siapa saja, dan tidak dimiliki oleh korporasi mana pun. Di baliknya ada MediaWiki, mesin wiki open-source yang telah terbukti skalabilitasnya selama lebih dari dua dekade.
 
 Namun MediaWiki bukan hanya untuk Wikipedia. Ini adalah alat yang sempurna untuk:
 
@@ -20,10 +20,10 @@ Namun MediaWiki bukan hanya untuk Wikipedia. Ini adalah alat yang sempurna untuk
 
 Dengan self-hosting MediaWiki, Anda mendapatkan:
 
-- Kendali penuh atas data — tidak ada pihak ketiga yang membaca atau menghapus konten Anda
-- Tanpa biaya berulang — bayar sekali untuk perangkat keras, gratis selamanya
-- Kustomisasi tak terbatas — instal ekstensi, ubah tampilan, atur hak akses
-- Pembelajaran DevOps nyata — kelola database, web server, dan container sendiri
+- Kendali penuh atas data: tidak ada pihak ketiga yang membaca atau menghapus konten Anda
+- Tanpa biaya berulang: bayar sekali untuk perangkat keras, gratis selamanya
+- Kustomisasi tak terbatas: instal ekstensi, ubah tampilan, atur hak akses
+- Pembelajaran DevOps nyata: kelola database, web server, dan container sendiri
 
 Dalam ekosistem Digital Independence, MediaWiki melengkapi layanan seperti Nextcloud (produktivitas), Immich (foto), dan Forgejo (kode) dengan kemampuan manajemen pengetahuan yang terstruktur.
 
@@ -31,7 +31,7 @@ Dalam ekosistem Digital Independence, MediaWiki melengkapi layanan seperti Nextc
 
 MediaWiki bukan aplikasi monolitik. Ia terdiri dari beberapa komponen yang bekerja sama:
 
-### 1. MediaWiki (PHP/Apache) — Antarmuka Pengguna
+### 1. MediaWiki (PHP/Apache): Antarmuka Pengguna
 
 Container `mediawiki` menjalankan aplikasi PHP di atas web server Apache. Ini menangani:
 
@@ -59,7 +59,7 @@ mediawiki:
     # - ./LocalSettings.php:/var/www/html/LocalSettings.php:ro
 ```
 
-### 2. MariaDB — Penyimpanan Data
+### 2. MariaDB: Penyimpanan Data
 
 Semua konten wiki, riwayat revisi, akun pengguna, dan pengaturan disimpan dalam database MariaDB. Konfigurasi ini menggunakan MariaDB 10.11 dengan:
 
@@ -67,7 +67,7 @@ Semua konten wiki, riwayat revisi, akun pengguna, dan pengaturan disimpan dalam 
 - Volume persisten `db_data` untuk mencegah kehilangan data
 - Resource limits (384MB memory) untuk efisiensi
 
-### 3. LocalSettings.php — Jantung Konfigurasi
+### 3. LocalSettings.php: Jantung Konfigurasi
 
 File `LocalSettings.php` adalah file konfigurasi utama MediaWiki. Ia berisi:
 
@@ -77,7 +77,7 @@ File `LocalSettings.php` adalah file konfigurasi utama MediaWiki. Ia berisi:
 - Pengaturan ekstensi
 - Hak akses pengguna
 
-Mengapa file ini penting? Tanpa `LocalSettings.php`, MediaWiki akan selalu masuk ke mode instalasi. File ini tidak dibuat otomatis — Anda harus mengunduhnya dari wizard instalasi dan menempatkannya di direktori yang benar.
+Mengapa file ini penting? Tanpa `LocalSettings.php`, MediaWiki akan selalu masuk ke mode instalasi. File ini tidak dibuat otomatis. Anda harus mengunduhnya dari wizard instalasi dan menempatkannya di direktori yang benar.
 
 ### Diagram Arsitektur
 
@@ -280,11 +280,11 @@ dipen ps mediawiki
 dipen logs mediawiki
 ```
 
-Sekarang akses kembali `http://localhost:9522` — Anda akan melihat halaman utama wiki, bukan wizard instalasi.
+Sekarang akses kembali `http://localhost:9522`. Anda akan melihat halaman utama wiki, bukan wizard instalasi.
 
 ## Konfigurasi Firewall dengan IPC: Keamanan Berlapis
 
-Digital Independence menyertakan IPC (Iptables Port Controller) — alat manajemen firewall yang menerapkan kebijakan default-deny. Ini berarti semua koneksi masuk ditolak kecuali port yang secara eksplisit dibuka.
+Digital Independence menyertakan IPC (Iptables Port Controller), alat manajemen firewall yang menerapkan kebijakan default-deny. Ini berarti semua koneksi masuk ditolak kecuali port yang secara eksplisit dibuka.
 
 ### Mengapa Default-Deny?
 
@@ -378,12 +378,12 @@ $wgMemCachedServers = [];
 
 ## Kesimpulan
 
-MediaWiki adalah lebih dari sekadar perangkat lunak wiki — ini adalah fondasi untuk membangun basis pengetahuan yang Anda kendalikan sepenuhnya. Dengan self-hosting MediaWiki:
+MediaWiki adalah lebih dari sekadar perangkat lunak wiki. Ini adalah fondasi untuk membangun basis pengetahuan yang Anda kendalikan sepenuhnya. Dengan self-hosting MediaWiki:
 
-- Anda memiliki data — tidak ada pihak ketiga yang bisa menghapus atau membaca konten Anda
-- Anda mengontrol akses — atur siapa yang bisa membaca, menulis, dan mengelola
-- Anda membangun warisan — dokumentasi yang akan bertahan selama perangkat keras Anda berfungsi
-- Anda belajar DevOps — kelola database, web server, dan container sendiri
+- Anda memiliki data: tidak ada pihak ketiga yang bisa menghapus atau membaca konten Anda
+- Anda mengontrol akses: atur siapa yang bisa membaca, menulis, dan mengelola
+- Anda membangun warisan: dokumentasi yang akan bertahan selama perangkat keras Anda berfungsi
+- Anda belajar DevOps: kelola database, web server, dan container sendiri
 
 Dalam ekosistem Digital Independence yang lebih luas, MediaWiki adalah tempat di mana pengetahuan terstruktur disimpan dan dibagikan. Dikombinasikan dengan Podman rootless, firewall IPC, backup terenkripsi Chantik, dan otomatisasi cron, Anda memiliki infrastruktur pengetahuan yang sepenuhnya mandiri, aman, dan dapat diandalkan.
 
@@ -394,7 +394,7 @@ Langkah selanjutnya:
 4. Setup backup rutin dengan Chantik
 5. Pantau dengan Uptime Kuma
 
-Pengetahuan adalah kekuatan — dan dengan MediaWiki self-hosted, kekuatan itu ada di tangan Anda.
+Pengetahuan adalah kekuatan, dan dengan MediaWiki self-hosted, kekuatan itu ada di tangan Anda.
 
 ## Referensi
 

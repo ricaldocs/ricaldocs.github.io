@@ -14,7 +14,7 @@ image:
 
 Melindungi data pribadi sering dicap sebagai upaya menyembunyikan sesuatu. Logikanya absurd: menutup tirai kamar bukan berarti Anda kriminal, sama seperti mengenkripsi pesan bukan berarti Anda teroris.
 
-Privasi adalah kontrol, bukan persembunyian. Ini hak Anda untuk menentukan siapa yang tahu apa tentang diri Anda—lokasi, riwayat pencarian, catatan kesehatan. Bukan karena ada yang disembunyikan, tapi karena informasi pribadi adalah milik Anda.
+Privasi adalah kontrol, bukan persembunyian. Ini hak Anda untuk menentukan siapa yang tahu apa tentang diri Anda: lokasi, riwayat pencarian, catatan kesehatan. Bukan karena ada yang disembunyikan, tapi karena informasi pribadi adalah milik Anda.
 
 ## Tiga Dalang Stigma "Privasi = Mencurigakan"
 
@@ -29,7 +29,7 @@ Privasi adalah kontrol, bukan persembunyian. Ini hak Anda untuk menentukan siapa
 Deklarasi Universal HAM Pasal 12 (1948):
 > "Tidak seorang pun boleh menjadi obyek campur tangan sewenang-wenang dalam kehidupan pribadinya."
 
-Privasi adalah hak melekat pada setiap manusia—sama seperti hak untuk tidak disiksa atau kebebasan berpendapat.
+Privasi adalah hak melekat pada setiap manusia, sama seperti hak untuk tidak disiksa atau kebebasan berpendapat.
 
 Regulasi Kunci:
 - GDPR (Uni Eropa) → prinsip *onsent, pembatasan tujuan, right to be forgotten. Beban bukti ada pada korporasi, bukan pengguna.
@@ -40,12 +40,12 @@ Regulasi Kunci:
 ### 1. Diskriminasi Algoritmik
 Sistem otomatis menolak kredit atau asuransi karena AI menganggap Anda "berisiko" berdasarkan pola belanja atau unggahan galau tahun 2012.
 
-Mengapa ini terjadi? Algoritma tidak peduli konteks. Mereka hanya melihat pola dan menarik kesimpulan—sering kali salah, tapi keputusannya mengikat.
+Mengapa ini terjadi? Algoritma tidak peduli konteks. Mereka hanya melihat pola dan menarik kesimpulan, sering kali salah, tapi keputusannya mengikat.
 
 ### 2. Represi Politik
 Data lokasi atau komunikasi bisa menjadi alat membungkam kritik dan memburu oposisi, atas nama "ketertiban".
 
-Mengapa ini mengerikan? Di banyak negara, Anda tidak perlu melakukan kejahatan untuk dihukum—cukup berada di tempat yang "salah" pada waktu yang "salah".
+Mengapa ini mengerikan? Di banyak negara, Anda tidak perlu melakukan kejahatan untuk dihukum. Cukup berada di tempat yang "salah" pada waktu yang "salah".
 
 ### 3. Eksploitasi Komersial
 Iklan mikro-target mampu menggiring opini dan perilaku tanpa Anda sadari.
@@ -53,7 +53,7 @@ Iklan mikro-target mampu menggiring opini dan perilaku tanpa Anda sadari.
 ### 4. Phishing yang Semakin Canggih
 Laporan Kaspersky (2024): 63% pelanggaran data di Asia Tenggara berasal dari phishing yang memanfaatkan informasi pribadi korban.
 
-Mengapa phishing efektif? Manusia lebih percaya pada informasi yang tampak akurat—dan penjahat tahu tombol mana yang harus ditekan.
+Mengapa phishing efektif? Manusia lebih percaya pada informasi yang tampak akurat, dan penjahat tahu tombol mana yang harus ditekan.
 
 ## Strategi Bertahan
 
@@ -88,7 +88,7 @@ Kita sebagai Pengguna
 
 Menutup data pribadi bukanlah kejahatan. Ia adalah fondasi demokrasi digital yang bermartabat.
 
-Tirai jendela ada bukan karena Anda pelaku kriminal—tapi karena Anda berhak untuk tidak menjadi tontonan.
+Tirai jendela ada bukan karena Anda pelaku kriminal, tapi karena Anda berhak untuk tidak menjadi tontonan.
 
 Mari berhenti memaklumi pengawasan digital massal yang dibungkus retorika keamanan, dan mulai memperjuangkan hak-hak fundamental dengan kesadaran dan enkripsi.
 

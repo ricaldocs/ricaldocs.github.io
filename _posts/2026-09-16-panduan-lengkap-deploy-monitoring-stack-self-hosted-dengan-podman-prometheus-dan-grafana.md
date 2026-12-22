@@ -12,13 +12,13 @@ last_modified_at: 2026-10-12
 
 Monitoring adalah fondasi dari infrastruktur self-hosted yang sehat. Tanpa observability, Anda tidak akan tahu kapan disk penuh, container OOM-kill, atau service down hingga user melapor. Artikel ini memandu Anda membangun monitoring stack production-grade di Raspberry Pi menggunakan Podman rootless, dengan fokus pada:
 
-- Prometheus — time-series database & scraper
-- Grafana — visualisasi & dashboard
-- Node Exporter — host metrics (CPU, RAM, disk, network)
-- Podman Exporter — container metrics (44 container Anda)
-- Alertmanager — routing alert ke Ntfy
-- Ntfy — push notification
-- Ntfy-Alertmanager Bridge — jembatan webhook Alertmanager → Ntfy
+- Prometheus: time-series database & scraper
+- Grafana: visualisasi & dashboard
+- Node Exporter: host metrics (CPU, RAM, disk, network)
+- Podman Exporter: container metrics (44 container Anda)
+- Alertmanager: routing alert ke Ntfy
+- Ntfy: push notification
+- Ntfy-Alertmanager Bridge: jembatan webhook Alertmanager → Ntfy
 
 ## Prasyarat
 
@@ -38,7 +38,7 @@ cd ~/digital-independence
 ./install-podman.sh
 ```
 
-Repository `digital-independence` adalah single source of truth untuk seluruh stack self-hosted Anda. Script `install-podman.sh` mengotomasi instalasi Podman, Podman Compose, dan konfigurasi awal (termasuk enable `podman.socket` untuk rootless mode). Rootless Podman dipilih karena berjalan sebagai user biasa — tanpa daemon root — sehingga mengurangi attack surface secara signifikan.
+Repository `digital-independence` adalah single source of truth untuk seluruh stack self-hosted Anda. Script `install-podman.sh` mengotomasi instalasi Podman, Podman Compose, dan konfigurasi awal (termasuk enable `podman.socket` untuk rootless mode). Rootless Podman dipilih karena berjalan sebagai user biasa (tanpa daemon root) sehingga mengurangi attack surface secara signifikan.
 
 ## Langkah 2: Buat Network Monitoring
 
@@ -47,7 +47,7 @@ podman network create monitoring_network
 podman network ls | grep monitoring
 ```
 
-Mengapa network terpisah? Container monitoring (Prometheus, Grafana, dll) dan container aplikasi (Authentik, Immich, dll) harus berada di network yang sama agar Prometheus bisa scrape exporter. Network `monitoring_network` juga memungkinkan Ntfy diakses Alertmanager tanpa expose port ke host. Ini adalah isolasi network — prinsip keamanan dasar dalam container orchestration.
+Mengapa network terpisah? Container monitoring (Prometheus, Grafana, dll) dan container aplikasi (Authentik, Immich, dll) harus berada di network yang sama agar Prometheus bisa scrape exporter. Network `monitoring_network` juga memungkinkan Ntfy diakses Alertmanager tanpa expose port ke host. Ini adalah isolasi network, prinsip keamanan dasar dalam container orchestration.
 
 ## Langkah 3: Sesuaikan Konfigurasi Environment
 
@@ -188,7 +188,7 @@ name="authentik_postgresql"
 name="pod_authentik"
 ```
 
-Mengapa label `name` penting? Metric Prometheus tanpa label `name` hanya menyediakan container ID — tidak human-readable. Dengan flag `--collector.store-labels` dan `--collector.enhance-metrics`, Podman Exporter menambahkan label seperti `name`, `image`, `pod_name` ke setiap metric. Ini memungkinkan query seperti `topk(5, rate(podman_container_cpu_seconds_total[5m]))` menghasilkan output yang bisa dibaca.
+Mengapa label `name` penting? Metric Prometheus tanpa label `name` hanya menyediakan container ID, tidak human-readable. Dengan flag `--collector.store-labels` dan `--collector.enhance-metrics`, Podman Exporter menambahkan label seperti `name`, `image`, `pod_name` ke setiap metric. Ini memungkinkan query seperti `topk(5, rate(podman_container_cpu_seconds_total[5m]))` menghasilkan output yang bisa dibaca.
 
 > Jika label `name` tidak muncul, tambahkan flag berikut di `compose.yaml`:
 ```yaml
@@ -221,9 +221,9 @@ Output yang diharapkan:
 ```
 
 Mengapa rule grouping? Alert rules dikelompokkan berdasarkan kategori (`host`, `container`, `database`, `service`). Ini memudahkan: 
-1. Maintenance — tambah rule di file terpisah 
-2. Troubleshooting — lihat rule mana yang gagal evaluasi (3) 
-3. Dokumentasi — struktur jelas. Setiap group punya `interval` evaluasi independen (30 detik di sini)
+1. Maintenance: tambah rule di file terpisah 
+2. Troubleshooting: lihat rule mana yang gagal evaluasi (3) 
+3. Dokumentasi: struktur jelas. Setiap group punya `interval` evaluasi independen (30 detik di sini)
 
 ## Langkah 9: Verifikasi Alertmanager
 
@@ -232,7 +232,7 @@ curl -s http://localhost:8504/api/v2/status | python3 -m json.tool
 curl -s http://localhost:8504/api/v2/alerts | python3 -m json.tool
 ```
 
-Mengapa cek Alertmanager? Alertmanager menerima alert dari Prometheus, melakukan deduplication, grouping, inhibition, dan routing ke receiver (Ntfy). Verifikasi status memastikan cluster ready dan config valid. Output `[]` untuk alerts berarti tidak ada alert aktif — sistem sehat.
+Mengapa cek Alertmanager? Alertmanager menerima alert dari Prometheus, melakukan deduplication, grouping, inhibition, dan routing ke receiver (Ntfy). Verifikasi status memastikan cluster ready dan config valid. Output `[]` untuk alerts berarti tidak ada alert aktif, sistem sehat.
 
 ## Langkah 10: Verifikasi Ntfy Network
 
@@ -249,7 +249,7 @@ monitoring_network ntfy_network
 
 Mengapa Ntfy di dua network? Ntfy harus terhubung ke `monitoring_network` agar Alertmanager bisa POST webhook ke `http://ntfy-server:80/critical-alerts`. Tapi Ntfy juga tetap di `ntfy_network` (internal) untuk komunikasi antar-container Ntfy sendiri. Dual-homing ini adalah pattern umum di Docker/Podman untuk expose service ke multiple network tanpa membuka port ke host.
 
-Warning `/var/run` tidak berbahaya — hanya Podman memberi tahu bahwa ada volume mount yang tidak ditemukan. Ntfy tetap berfungsi normal.
+Warning `/var/run` tidak berbahaya. Podman hanya memberi tahu bahwa ada volume mount yang tidak ditemukan. Ntfy tetap berfungsi normal.
 
 ## Langkah 11: Test Query Prometheus
 
@@ -309,7 +309,7 @@ alertmanager {
 > `http-address` harus `:8080` atau `0.0.0.0:8080`, bukan `127.0.0.1:8080`. Jika menggunakan `127.0.0.1`, container Alertmanager tidak akan bisa menjangkau bridge.
 {: .prompt-warning}
 
-> `topic` harus berupa URL lengkap ke topik Ntfy, bukan hanya nama topik. Gunakan `http://ntfy-server:80/alertmanager` (sesuaikan port dengan konfigurasi Ntfy Anda). Jangan gunakan `https://` jika Ntfy Anda tidak melayani TLS — ini akan menyebabkan error `connection refused` ke port 443.
+> `topic` harus berupa URL lengkap ke topik Ntfy, bukan hanya nama topik. Gunakan `http://ntfy-server:80/alertmanager` (sesuaikan port dengan konfigurasi Ntfy Anda). Jangan gunakan `https://` jika Ntfy Anda tidak melayani TLS. Ini akan menyebabkan error `connection refused` ke port 443.
 {: .prompt-tip}
 
 > `token` adalah token akses Ntfy yang bisa dibuat di halaman akun Ntfy.
@@ -335,7 +335,7 @@ Output yang diharapkan (baris untuk topik `alertmanager`):
 * alertmanager write-only
 ```
 
-Mengapa `write-only`? Bridge hanya perlu mengirim notifikasi, tidak perlu membaca. Prinsip least privilege — batasi hak akses seminimal mungkin. Jika token bocor, penyerang tidak bisa membaca topik Anda.
+Mengapa `write-only`? Bridge hanya perlu mengirim notifikasi, tidak perlu membaca. Prinsip least privilege: batasi hak akses seminimal mungkin. Jika token bocor, penyerang tidak bisa membaca topik Anda.
 
 ## Langkah 13: Kirim Alert Uji End-to-End
 
@@ -363,7 +363,7 @@ curl -X POST http://localhost:8504/api/v2/alerts \
 
 ### Alert Uji Kedua (Fingerprint Berbeda)
 
-Alertmanager melakukan deduplikasi berdasarkan fingerprint (kombinasi label). Jika Anda mengirim alert dengan label identik, alert kedua tidak akan memicu notifikasi baru — ini fitur anti-spam. Untuk memicu notifikasi baru, gunakan label yang berbeda:
+Alertmanager melakukan deduplikasi berdasarkan fingerprint (kombinasi label). Jika Anda mengirim alert dengan label identik, alert kedua tidak akan memicu notifikasi baru, ini fitur anti-spam. Untuk memicu notifikasi baru, gunakan label yang berbeda:
 
 ```bash
 curl -X POST http://localhost:8504/api/v2/alerts \
@@ -463,10 +463,10 @@ Dashboard yang direkomendasikan:
 ![alt text](<../assets/img/posts/2026-09-16-panduan-lengkap-deploy-monitoring-stack-self-hosted-dengan-podman-prometheus-dan-grafana/Screenshot From 2026-09-16 18-29-01.webp>)
 
 Mengapa 4 dashboard ini:
-- `1860` — dashboard paling komprehensif untuk host metrics, mendukung Raspberry Pi
-- `9578` — visibility ke alert routing
-- 19105 — versi terbaru, kompatibel dengan Prometheus 3.x (3662 sudah outdated)
-- `21559` — dashboard resmi untuk Podman Exporter, menampilkan CPU/memory/network per container
+- `1860`: dashboard paling komprehensif untuk host metrics, mendukung Raspberry Pi
+- `9578`: visibility ke alert routing
+- 19105: versi terbaru, kompatibel dengan Prometheus 3.x (3662 sudah outdated)
+- `21559`: dashboard resmi untuk Podman Exporter, menampilkan CPU/memory/network per container
 
 ### Tampilan Dashboard
 
@@ -480,7 +480,7 @@ Node Exporter Full:
 
 ![alt text](<../assets/img/posts/2026-09-16-panduan-lengkap-deploy-monitoring-stack-self-hosted-dengan-podman-prometheus-dan-grafana/Screenshot From 2026-09-16 12-15-40.webp>)
 
-Dashboard paling kaya — CPU per core, memory breakdown, disk I/O, network traffic, uptime, dll. Cocok untuk monitoring host harian.
+Dashboard paling kaya: CPU per core, memory breakdown, disk I/O, network traffic, uptime, dll. Cocok untuk monitoring host harian.
 
 Podman Exporter Dashboard:
 
@@ -514,7 +514,7 @@ Yang perlu diingat:
 - Token Ntfy butuh ACL `write-only` ke topik `alertmanager`
 - Deduplikasi Alertmanager mencegah notifikasi duplikat dalam `repeat_interval`
 
-Monitoring stack ini akan menjadi mata dan telinga infrastruktur Anda — mendeteksi masalah sebelum user melapor, dan memberikan data historis untuk capacity planning.
+Monitoring stack ini akan menjadi mata dan telinga infrastruktur Anda, mendeteksi masalah sebelum user melapor, dan memberikan data historis untuk capacity planning.
 
 ## Referensi
 

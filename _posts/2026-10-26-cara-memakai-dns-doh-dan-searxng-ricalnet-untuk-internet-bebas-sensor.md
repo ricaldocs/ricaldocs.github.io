@@ -1,7 +1,7 @@
 ---
 title: Cara Memakai DNS DoH & SearXNG Privoss untuk Internet Bebas Sensor
 description: Tutorial teknis mengonfigurasi DNS-over-HTTPS dan SearXNG Privoss di Chrome, Firefox, dan Android. Tanpa log, memblokir iklan, phishing, malware, dan scam.
-categories: [Digital Independence]
+categories: [Privoss]
 tags: [searxng, dns, privacy]
 author: rical
 last_modified_at: 2026-10-26
@@ -87,7 +87,7 @@ Langkah:
 
 Mengapa "Max Protection"? Mode ini mencegah Firefox diam-diam kembali ke DNS sistem jika DoH gagal, sehingga Anda tidak tanpa sadar bocor ke resolver ISP. Trade-off-nya, jika endpoint DoH tidak dapat dijangkau, resolusi DNS akan gagal. Untuk pengguna yang memprioritaskan privasi, ini pilihan yang tepat.
 
-#### Android — Aplikasi Intra
+#### Android: Aplikasi Intra
 
 Android (versi 9 ke atas) mendukung Private DNS native, tetapi hanya untuk DoT (DNS-over-TLS), bukan DoH. Karena Privoss hanya menyediakan DoH, Anda perlu aplikasi pihak ketiga, seperti Intra.
 

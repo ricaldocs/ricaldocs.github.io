@@ -79,7 +79,7 @@ DASHBOARD_PASSWORD=CHANGE_ME_API_PASSWORD
 
 Mengapa dipisahkan dalam `.env`? Pemisahan kredensial dari definisi `compose.yaml` mencegah kebocoran rahasia ke version control. File `.env` seharusnya masuk `.gitignore` dan dikelola melalui secret manager pada lingkungan produksi.
 
-> Nilai `127.0.0.1` membatasi akses Dashboard hanya dari loopback. Untuk akses eksternal, ubah ke `0.0.0.0` setelah menempatkan reverse proxy dengan TLS termination di depannya — jangan ekspos Dashboard langsung ke jaringan publik.
+> Nilai `127.0.0.1` membatasi akses Dashboard hanya dari loopback. Untuk akses eksternal, ubah ke `0.0.0.0` setelah menempatkan reverse proxy dengan TLS termination di depannya. Jangan ekspos Dashboard langsung ke jaringan publik.
 {: .prompt-tip}
 
 ### 5. Konfigurasi Dashboard Wazuh
@@ -123,7 +123,7 @@ Script `hash.sh` menggunakan algoritma BCrypt dengan salt generation untuk mengh
 $2y$12$S9XQ5XQ5XQ5XQ5XQ5XQ5XQ5XQ5XQ5XQ5XQ5XQ
 ```
 
-OpenSearch Security plugin tidak menerima password plaintext. Hash ini disimpan di `internal_users.yml` dan digunakan untuk autentikasi saat service startup. Setiap user (`admin`, `kibanaserver`, `kibanaro`, `logstash`) memerlukan hash yang berbeda — jangan gunakan hash yang sama untuk beberapa akun, karena akan melanggar prinsip least privilege dan menyulitkan rotasi kredensial.
+OpenSearch Security plugin tidak menerima password plaintext. Hash ini disimpan di `internal_users.yml` dan digunakan untuk autentikasi saat service startup. Setiap user (`admin`, `kibanaserver`, `kibanaro`, `logstash`) memerlukan hash yang berbeda. Jangan gunakan hash yang sama untuk beberapa akun, karena akan melanggar prinsip least privilege dan menyulitkan rotasi kredensial.
 
 Update file `config/wazuh_indexer/internal_users.yml`:
 
@@ -161,7 +161,7 @@ sleep 60
 dipen logs wazuh
 ```
 
-`dipen` adalah wrapper internal atas `podman-compose`. Jeda 60 detik diberikan agar layer filesystem selesai di-mount sebelum pengecekan log. Perhatikan urutan startup — Indexer harus `green` terlebih dahulu sebelum Manager dan Dashboard dapat terhubung.
+`dipen` adalah wrapper internal atas `podman-compose`. Jeda 60 detik diberikan agar layer filesystem selesai di-mount sebelum pengecekan log. Perhatikan urutan startup. Indexer harus `green` terlebih dahulu sebelum Manager dan Dashboard dapat terhubung.
 
 ### 8. Verifikasi dan Akses
 
@@ -183,7 +183,7 @@ dipen logs wazuh
 
 ## Deployment Wazuh Agent
 
-Wazuh Agent bertugas mengumpulkan data keamanan dari endpoint — log sistem, file integrity monitoring (FIM), vulnerability detection, dan active response — lalu mengirimkannya ke Wazuh Server melalui kanal terenkripsi. Berikut dua metode deployment yang umum digunakan.
+Wazuh Agent bertugas mengumpulkan data keamanan dari endpoint (log sistem, file integrity monitoring (FIM), vulnerability detection, dan active response) lalu mengirimkannya ke Wazuh Server melalui kanal terenkripsi. Berikut dua metode deployment yang umum digunakan.
 
 ### Metode 1: Deployment Menggunakan Docker
 

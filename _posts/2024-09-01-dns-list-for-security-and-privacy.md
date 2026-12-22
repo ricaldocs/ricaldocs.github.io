@@ -13,7 +13,7 @@ DNS (Domain Name System) sering menjadi titik lemah kebocoran privasi. ISP atau 
 
 Dokumen ini menyajikan daftar layanan DNS yang dapat diandalkan, lengkap dengan parameter konfigurasi untuk berbagai platform. Selain itu, juga menyertakan opsi self-hosted menggunakan Pi-hole bagi Anda yang menginginkan kendali penuh atas infrastruktur DNS di jaringan lokal.
 
-## 1. LibreDNS — Privasi Tanpa Kompromi
+## 1. LibreDNS: Privasi Tanpa Kompromi
 
 > **Situs Resmi**: [https://libredns.gr/](https://libredns.gr/)  
 > **Fitur unggulan**: Blokir iklan & pelacak secara default (noads), berbasis di Eropa dengan kebijakan privasi ketat.
@@ -28,39 +28,39 @@ Dokumen ini menyajikan daftar layanan DNS yang dapat diandalkan, lengkap dengan 
 > - **DNS over TLS (DoT)** ideal untuk diterapkan di sistem operasi (Windows, Linux, macOS) karena lebih ringan dan terintegrasi.  
 {: .prompt-info}
 
-## 2. Quad9 — Proteksi Ancaman Siber Global
+## 2. Quad9: Proteksi Ancaman Siber Global
 
 > **Situs Resmi**: [https://quad9.net/](https://quad9.net/)  
 > **Fitur unggulan**: Memanfaatkan intelijen ancaman dari lebih dari 19 vendor keamanan, memblokir domain berbahaya, malware, dan phishing.
 
-### Quad9 — Desktop
+### Quad9: Desktop
 
 | IPv4            | IPv6        |
 | :-------------- | :---------- |
 | 9.9.9.9         | 2620:fe::fe |
 | 149.112.112.112 | 2620:fe::9  |
 
-### Quad9 — Android  
+### Quad9: Android  
 Aktifkan **Private DNS** (atau DNS Pribadi) di pengaturan jaringan, lalu masukkan hostname:  
 `dns.quad9.net`
 
-## 3. Cloudflare 1.1.1.1 — Kecepatan & Privasi
+## 3. Cloudflare 1.1.1.1: Kecepatan & Privasi
 
 > **Situs Resmi**: [https://developers.cloudflare.com/1.1.1.1/encryption/](https://developers.cloudflare.com/1.1.1.1/encryption/)  
 > **Fitur unggulan**: Resolver tercepat dengan komitmen tidak mencatat log (audit tahunan oleh KPMG). Mendukung WARP untuk privasi tambahan.
 
-### Cloudflare — Desktop
+### Cloudflare: Desktop
 
 | IPv4    | IPv6                 |
 | :------ | :------------------- |
 | 1.1.1.1 | 2606:4700:4700::1111 |
 | 1.0.0.1 | 2606:4700:4700::1001 |
 
-### Cloudflare — Android  
+### Cloudflare: Android  
 Hostname untuk Private DNS:  
 `security.cloudflare-dns.com` (versi dengan proteksi malware)
 
-## 4. OpenDNS — Kontrol Keluarga & Filter Konten
+## 4. OpenDNS: Kontrol Keluarga & Filter Konten
 
 > **Situs Resmi**: [https://www.opendns.com/](https://www.opendns.com/)  
 > **Fitur unggulan**: Kustomisasi filter konten dewasa, phishing, dan botnet. Cocok untuk lingkungan keluarga atau pendidikan.
@@ -73,51 +73,51 @@ Hostname untuk Private DNS:
 > Untuk konfigurasi lanjutan (parental control), daftar akun di situs OpenDNS dan atur preferensi jaringan Anda.
 {: .prompt-info}
 
-## 5. AdGuard DNS — Blokir Iklan & Pelacak di Level Jaringan
+## 5. AdGuard DNS: Blokir Iklan & Pelacak di Level Jaringan
 
 > **Situs Resmi**: [https://adguard-dns.io/](https://adguard-dns.io/)  
 > **Fitur unggulan**: Basis data filter iklan dan pelacak yang terus diperbarui, tanpa perlu memasang ekstensi di perangkat.
 
-### AdGuard — Desktop
+### AdGuard: Desktop
 
 | IPv4         | IPv6              |
 | :----------- | :---------------- |
 | 94.140.14.14 | 2a10:50c0:8000::1 |
 | 94.140.15.15 | 2a10:50c0:8001::1 |
 
-### AdGuard — Android  
+### AdGuard: Android  
 Hostname untuk Private DNS:  
 `dns.adguard.com`
 
-## 6. NextDNS — Kendali Penuh & Analitik Real-Time
+## 6. NextDNS: Kendali Penuh & Analitik Real-Time
 
 > **Situs Resmi**: [https://nextdns.io/](https://nextdns.io/)  
 > **Fitur unggulan**: Dashboard analitik, pilih sendiri blokir dari berbagai kategori, dukungan DoH/DoT/DoQ, dan enkripsi DNSCrypt.
 
-### NextDNS — Desktop
+### NextDNS: Desktop
 
 | IPv4       | IPv6               |
 | :--------- | :----------------- |
 | 45.90.28.0 | 2a07:a8c0::e2:4ddc |
 | 45.90.30.0 | 2a07:a8c1::e2:4ddc |
 
-### NextDNS — Android  
+### NextDNS: Android  
 Hostname untuk Private DNS: `e24ddc.dns.nextdns.io`  
 
 > Ganti `e24ddc` dengan ID konfigurasi pribadi Anda setelah mendaftar
 {: .prompt-tip}
 
-## 7. Pi-hole — Solusi Self-Hosted untuk Kedaulatan DNS
+## 7. Pi-hole: Solusi Self-Hosted untuk Kedaulatan DNS
 
 > **Dokumentasi Resmi**: [https://pi-hole.net/](https://pi-hole.net/)  
 > **Fitur unggulan**: Blokir iklan dan pelacak di seluruh jaringan tanpa perlu klien tambahan, dashboard analitik real-time, dan kemampuan memilih sendiri daftar blokir.
 
 Pi-hole adalah DNS sinkhole yang berjalan di server lokal (Raspberry Pi, VPS, atau Docker). Dengan menjadi administrator DNS Anda sendiri, data penelusuran tidak pernah meninggalkan jaringan kecuali untuk resolusi yang sah. Keuntungan utama:
 
-- **Privasi maksimal** — Semua kueri DNS diproses di dalam jaringan Anda.
-- **Kontrol penuh** — Anda dapat menambahkan daftar blokir kustom, wildcard, dan aturan sendiri.
-- **Efisiensi bandwidth** — Iklan dan pelacak diblokir sebelum diunduh.
-- **Integrasi dengan enkripsi** — Pi-hole dapat dikonfigurasi menggunakan forwarder DoH/DoT seperti Cloudflared untuk mengenkripsi lalu lintas keluar.
+- **Privasi maksimal**: Semua kueri DNS diproses di dalam jaringan Anda.
+- **Kontrol penuh**: Anda dapat menambahkan daftar blokir kustom, wildcard, dan aturan sendiri.
+- **Efisiensi bandwidth**: Iklan dan pelacak diblokir sebelum diunduh.
+- **Integrasi dengan enkripsi**: Pi-hole dapat dikonfigurasi menggunakan forwarder DoH/DoT seperti Cloudflared untuk mengenkripsi lalu lintas keluar.
 
 ### Implementasi dengan Docker
 

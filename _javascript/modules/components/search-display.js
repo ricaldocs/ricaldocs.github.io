@@ -5,7 +5,9 @@
 const btnSbTrigger = document.getElementById('sidebar-trigger');
 const btnSearchTrigger = document.getElementById('search-trigger');
 const btnCancel = document.getElementById('search-cancel');
-const content = document.querySelectorAll('#main-wrapper>.container>.row');
+const content = document.querySelectorAll(
+  '#main-content, #tail-wrapper, #panel-wrapper > :not(#panel-search)'
+);
 const topbarTitle = document.getElementById('topbar-title');
 const search = document.getElementById('search');
 const resultWrapper = document.getElementById('search-result-wrapper');

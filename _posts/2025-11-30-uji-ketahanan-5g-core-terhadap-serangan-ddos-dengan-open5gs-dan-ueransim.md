@@ -25,11 +25,11 @@ Tanpa menyelesaikan artikel sebelumnya, panduan ini TIDAK akan berfungsi karena:
 
 ## Pendahuluan
 
-Di jaringan 5G Standalone (SA), AMF (Access and Mobility Management Function) adalah komponen paling kritis. AMF menangani registrasi, autentikasi, dan mobilitas semua perangkat. Jika AMF mati, seluruh jaringan mati. Ini seperti pintu masuk utama—kalau macet, semua orang tidak bisa masuk.
+Di jaringan 5G Standalone (SA), AMF (Access and Mobility Management Function) adalah komponen paling kritis. AMF menangani registrasi, autentikasi, dan mobilitas semua perangkat. Jika AMF mati, seluruh jaringan mati. Ini seperti pintu masuk utama: kalau macet, semua orang tidak bisa masuk.
 
 Dokumen ini menunjukkan cara mensimulasikan serangan DDoS (Distributed Denial of Service) pada 5G core menggunakan Open5GS dan UERANSIM. Tujuannya: menemukan titik lemah sebelum penjahat siber menemukannya.
 
-Mengapa AMF menjadi target utama DDoS? AMF adalah pintu gerbang semua UE (perangkat pengguna). Setiap UE harus registrasi ke AMF sebelum bisa menggunakan jaringan. Jika penyerang mengirim ribuan permintaan registrasi palsu, AMF kewalahan—CPU/ memory habis, dan UE legitimate tidak bisa masuk.
+Mengapa AMF menjadi target utama DDoS? AMF adalah pintu gerbang semua UE (perangkat pengguna). Setiap UE harus registrasi ke AMF sebelum bisa menggunakan jaringan. Jika penyerang mengirim ribuan permintaan registrasi palsu, AMF kewalahan, CPU/ memory habis, dan UE legitimate tidak bisa masuk.
 
 ## Konfigurasi Awal dan Persiapan Pengujian
 
@@ -149,7 +149,7 @@ Simulasi menunjukkan pola khas autentikasi 5G-AKA:
 [999700000000008|nas] [debug] Security Mode Command received
 ```
 
-SQN (Sequence Number) adalah counter untuk mencegah replay attack. Saat UE baru pertama kali konek, SQN di UE dan di UDM tidak sinkron. Proses resynchronization memperbaiki ini—tapi butuh resource ekstra di AMF dan UDM. Inilah yang dieksploitasi oleh DDoS: memaksa AMF melakukan resynchronization untuk ribuan UE palsu, menghabiskan CPU.
+SQN (Sequence Number) adalah counter untuk mencegah replay attack. Saat UE baru pertama kali konek, SQN di UE dan di UDM tidak sinkron. Proses resynchronization memperbaiki ini, tapi butuh resource ekstra di AMF dan UDM. Inilah yang dieksploitasi oleh DDoS: memaksa AMF melakukan resynchronization untuk ribuan UE palsu, menghabiskan CPU.
 
 ## Eskalasi Serangan DDoS
 
@@ -168,7 +168,7 @@ Pantau htop. CPU usage akan melonjak, memory terpakai meningkat. Jika AMF tidak 
 
 ### Automated Load Testing dengan Script
 
-Buat script untuk serangan berulang—simulasi serangan DDoS yang terus-menerus:
+Buat script untuk serangan berulang: simulasi serangan DDoS yang terus-menerus:
 
 ```bash
 nano loop.sh
@@ -370,7 +370,7 @@ Mengapa SQN resynchronization menjadi masalah? Setiap UE baru memicu resynchroni
 
 Apa yang kita pelajari?
 1. AMF adalah single point of failure di 5G core. Jika AMF crash, seluruh jaringan tidak bisa melayani UE baru.
-2. SQN resynchronization adalah mekanisme yang bisa dieksploitasi—setiap UE baru memicu proses kriptografi berat.
+2. SQN resynchronization adalah mekanisme yang bisa dieksploitasi: setiap UE baru memicu proses kriptografi berat.
 3. Kapasitas AMF terbatas dan crash terjadi jauh sebelum batas teoritis karena memory leak dan overhead protokol.
 4. Mitigasi butuh pendekatan berlapis: rate limiting, pre-validation, load balancing, dan monitoring.
 

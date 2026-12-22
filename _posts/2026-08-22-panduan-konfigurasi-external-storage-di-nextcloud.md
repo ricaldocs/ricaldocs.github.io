@@ -17,11 +17,11 @@ External storage di Nextcloud memungkinkan integrasi dengan sistem penyimpanan e
 
 | Alasan            | Penjelasan                                                                           |
 | ----------------- | ------------------------------------------------------------------------------------ |
-| Pemisahan Data    | Data terpisah dari aplikasi core—mudah backup dan restore tanpa mengganggu container |
+| Pemisahan Data    | Data terpisah dari aplikasi core, mudah backup dan restore tanpa mengganggu container |
 | Skalabilitas      | Tambah kapasitas storage tanpa harus rebuild atau resize container                   |
 | Performance       | Dedicated storage volume dengan filesystem yang dioptimasi untuk media tertentu      |
 | Flexibilitas      | Gunakan berbagai jenis storage (NAS, NFS, SMB, local disk) sesuai kebutuhan          |
-| Disaster Recovery | Backup storage terpisah dari container—recovery lebih cepat                          |
+| Disaster Recovery | Backup storage terpisah dari container, recovery lebih cepat                          |
 
 ### Arsitektur External Storage
 

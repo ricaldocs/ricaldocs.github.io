@@ -12,7 +12,7 @@ last_modified_at: 2026-08-17
 
 ## 1. Latar Belakang Teknis
 
-Google Dorking adalah teknik eksploitasi terhadap indeksasi mesin pencari. Setiap halaman yang di-crawl oleh Googlebot akan diparsing dan disimpan dalam indeks terstruktur. Operator pencarian memungkinkan kita mengakses metadata dan konten spesifik dari indeks ini—tanpa harus mengakses server target secara langsung.
+Google Dorking adalah teknik eksploitasi terhadap indeksasi mesin pencari. Setiap halaman yang di-crawl oleh Googlebot akan diparsing dan disimpan dalam indeks terstruktur. Operator pencarian memungkinkan kita mengakses metadata dan konten spesifik dari indeks ini, tanpa harus mengakses server target secara langsung.
 
 Dorking adalah bagian dari fase reconnaissance pasif dalam siklus penetrasi testing. Informasi yang terkumpul bisa digunakan untuk:
 
@@ -92,7 +92,7 @@ filetype:env "DB_HOST" OR "APP_ENV" -github -gitlab
 intitle:"Index of /" "Parent Directory" -apache -nginx
 ```
 - Mengapa: Direktori listing memungkinkan enumerasi file tanpa otentikasi.  
-- Risiko: Menyebabkan informasi struktural terekspos—berguna untuk path traversal.
+- Risiko: Menyebabkan informasi struktural terekspos, berguna untuk path traversal.
 
 #### c. Panel Admin dengan Pola URL Umum
 ```
@@ -223,7 +223,7 @@ inurl:.git/config site:net.id
 
 ## 9. Kesimpulan dan Rekomendasi
 
-Google Dorking adalah alat reconnaissance yang sangat kuat—baik untuk red team maupun blue team. Memahami dorking bukan hanya tentang bagaimana mencari, tetapi juga:
+Google Dorking adalah alat reconnaissance yang sangat kuat, baik untuk red team maupun blue team. Memahami dorking bukan hanya tentang bagaimana mencari, tetapi juga:
 
 - Mengapa informasi tertentu bisa terindeks.
 - Apa dampak dari eksposur tersebut.

@@ -11,15 +11,15 @@ image:
   lqip: data:image/webp;base64,UklGRpoAAABXRUJQVlA4WAoAAAAQAAAADwAABwAAQUxQSDIAAAARL0AmbZurmr57yyIiqE8oiG0bejIYEQTgqiDA9vqnsUSI6H+oAERp2HZ65qP/VIAWAFZQOCBCAAAA8AEAnQEqEAAIAAVAfCWkAALp8sF8rgRgAP7o9FDvMCkMde9PK7euH5M1m6VWoDXf2FkP3BqV0ZYbO6NA/VFIAAAA
 ---
 
-Setiap kali internet dibuka, jejak digital ditinggalkan dan dilacak secara sistematis. Kalimat itu tetap benar hingga hari ini. Yang berubah adalah konteksnya. Pekan ini, Indonesia dihebohkan oleh penangkapan tiga perwira tinggi, termasuk Listyo Sigit Prabowo, mantan Kapolri yang baru beralih ke posisi Kepala Staf Kepresidenan. Tuduhannya, penyadapan ilegal terhadap telepon Presiden Prabowo Subianto sepanjang 2025–2026, sekaligus terhadap menteri, politikus, tokoh media, aktivis, dan pengusaha. Sistem LIMS (Lawful Interception Management System) yang seharusnya "legal" dipakai dengan melewati seluruh prosedur verifikasi—tanpa surat perintah, tanpa dasar penegakan hukum, dan bahkan dengan upaya menghapus jejak.
+Setiap kali internet dibuka, jejak digital ditinggalkan dan dilacak secara sistematis. Kalimat itu tetap benar hingga hari ini. Yang berubah adalah konteksnya. Pekan ini, Indonesia dihebohkan oleh penangkapan tiga perwira tinggi, termasuk Listyo Sigit Prabowo, mantan Kapolri yang baru beralih ke posisi Kepala Staf Kepresidenan. Tuduhannya, penyadapan ilegal terhadap telepon Presiden Prabowo Subianto sepanjang 2025–2026, sekaligus terhadap menteri, politikus, tokoh media, aktivis, dan pengusaha. Sistem LIMS (Lawful Interception Management System) yang seharusnya "legal" dipakai dengan melewati seluruh prosedur verifikasi, tanpa surat perintah, tanpa dasar penegakan hukum, dan bahkan dengan upaya menghapus jejak.
 
 Artikel ini menggabungkan dua hal yang selama ini sering dibahas terpisah, yaitu bagaimana pelacakan digital bekerja dan mengapa ia kini menjadi persoalan bertahan hidup, bukan sekadar kenyamanan. Kasus penyadapan presiden membuktikan satu hal yang sudah lama diketahui tetapi sering diabaikan. Ketika kemampuan teknis bertemu kekuasaan, target pelacakan bisa merangkak naik sampai ke level tertinggi negara. Dan jika level tertinggi bisa menjadi target, asumsi "bukan siapa-siapa, jadi aman" adalah ilusi.
 
 ## Mengapa Data Begitu Berharga?
 
-Data adalah komoditas paling berharga di abad ke-21. Setiap klik, durasi menonton, lokasi, bahkan gerakan kursor bisa diubah menjadi profil perilaku yang akurat. Profil ini dijual ke pengiklan, digunakan untuk memprediksi keputusan, atau menentukan kelayakan pinjaman bank. Pemerintah pun menginginkan akses yang sama—karena informasi adalah kekuatan.
+Data adalah komoditas paling berharga di abad ke-21. Setiap klik, durasi menonton, lokasi, bahkan gerakan kursor bisa diubah menjadi profil perilaku yang akurat. Profil ini dijual ke pengiklan, digunakan untuk memprediksi keputusan, atau menentukan kelayakan pinjaman bank. Pemerintah pun menginginkan akses yang sama, karena informasi adalah kekuatan.
 
-Bukan karena perusahaan jahat. Mereka hanya sangat kreatif dalam menyedot informasi karena data menghasilkan uang. Iklan yang ditargetkan menghasilkan pendapatan 5–10 kali lipat dibanding iklan acak. Tetapi logika yang sama—kumpulkan sebanyak mungkin, ekstrak nilainya—juga bekerja di ranah negara. Perusahaan memakainya untuk menjual iklan. Pemerintah, atau lebih tepatnya orang-orang di dalamnya, memakainya untuk mengendalikan arus informasi atau setidaknya mengetahui ke mana informasi itu mengalir.
+Bukan karena perusahaan jahat. Mereka hanya sangat kreatif dalam menyedot informasi karena data menghasilkan uang. Iklan yang ditargetkan menghasilkan pendapatan 5–10 kali lipat dibanding iklan acak. Tetapi logika yang sama (kumpulkan sebanyak mungkin, ekstrak nilainya) juga bekerja di ranah negara. Perusahaan memakainya untuk menjual iklan. Pemerintah, atau lebih tepatnya orang-orang di dalamnya, memakainya untuk mengendalikan arus informasi atau setidaknya mengetahui ke mana informasi itu mengalir.
 
 ## Bagaimana Pelacakan Bekerja
 
@@ -35,23 +35,23 @@ Cookie menempel di browser begitu situs disentuh. Facebook Pixel dan Google Anal
 ![Digital Fingerprint Cookie Cleanup](<../assets/img/posts/2025-03-28-pelacakan-digital-oleh-perusahaan-teknologi-besar-dan-pemerintah/Digital Fingerprint Cookie Cleanup.webp>)
 _Digital Fingerprint Cookie Cleanup_
 
-Setiap perangkat punya "sidik jari" unik—kombinasi OS, resolusi layar, jenis font, preferensi bahasa. Bekerja tanpa menyimpan file di perangkat. Cookie bisa dihapus. Sidik jari tidak. Pengguna tidak tahu sedang dilacak. Platform bisa mengenali meski sudah ganti browser atau menghapus cookie.
+Setiap perangkat punya "sidik jari" unik: kombinasi OS, resolusi layar, jenis font, preferensi bahasa. Bekerja tanpa menyimpan file di perangkat. Cookie bisa dihapus. Sidik jari tidak. Pengguna tidak tahu sedang dilacak. Platform bisa mengenali meski sudah ganti browser atau menghapus cookie.
 
 ### Metadata
 
 ![Metadata Leakage Infographic](<../assets/img/posts/2025-03-28-pelacakan-digital-oleh-perusahaan-teknologi-besar-dan-pemerintah/Metadata Leakage Infographic.webp>)
 _Metadata Leakage Infographic_
 
-Metadata adalah "data tentang data"—siapa yang ditelepon, jam berapa, durasi, dari lokasi mana. Bukan isi percakapan. Metadata lebih mudah dikumpulkan secara massal dan tetap sangat mengungkapkan. Seperti analogi klasik: tidak perlu tahu isi percakapan dengan rumah sakit jika catatan menunjukkan panggilan ke klinik onkologi sepuluh kali seminggu pada jam 3 pagi.
+Metadata adalah "data tentang data": siapa yang ditelepon, jam berapa, durasi, dari lokasi mana. Bukan isi percakapan. Metadata lebih mudah dikumpulkan secara massal dan tetap sangat mengungkapkan. Seperti analogi klasik: tidak perlu tahu isi percakapan dengan rumah sakit jika catatan menunjukkan panggilan ke klinik onkologi sepuluh kali seminggu pada jam 3 pagi.
 
-Di sinilah kasus penyadapan presiden menjadi sangat relevan. Sistem LIMS yang dipakai para tersangka bekerja justru di level metadata dan akses sistem—bukan dengan meretas enkripsi, tetapi dengan masuk ke sistem yang seharusnya hanya bisa diakses dengan prosedur ketat. Ketika prosedur itu dilewati, metadata berubah dari alat analisis menjadi senjata.
+Di sinilah kasus penyadapan presiden menjadi sangat relevan. Sistem LIMS yang dipakai para tersangka bekerja justru di level metadata dan akses sistem, bukan dengan meretas enkripsi, tetapi dengan masuk ke sistem yang seharusnya hanya bisa diakses dengan prosedur ketat. Ketika prosedur itu dilewati, metadata berubah dari alat analisis menjadi senjata.
 
 ### AI dan Pola
 
 ![AI Data Prediction Flow](<../assets/img/posts/2025-03-28-pelacakan-digital-oleh-perusahaan-teknologi-besar-dan-pemerintah/AI Data Prediction Flow.webp>)
 _AI Data Prediction Flow_
 
-AI dilatih dengan miliaran titik data untuk mengenali pola yang tidak kasatmata oleh manusia. AI tidak hanya melihat apa yang sudah terjadi, tetapi meramalkan apa yang akan dilakukan. Prediksi sering kali lebih bernilai daripada fakta. Dalam konteks pengawasan negara, prediksi berarti kemampuan mengidentifikasi "siapa yang mungkin melakukan sesuatu" sebelum sesuatu itu terjadi—dan itu adalah kekuatan yang sangat mudah disalahgunakan.
+AI dilatih dengan miliaran titik data untuk mengenali pola yang tidak kasatmata oleh manusia. AI tidak hanya melihat apa yang sudah terjadi, tetapi meramalkan apa yang akan dilakukan. Prediksi sering kali lebih bernilai daripada fakta. Dalam konteks pengawasan negara, prediksi berarti kemampuan mengidentifikasi "siapa yang mungkin melakukan sesuatu" sebelum sesuatu itu terjadi, dan itu adalah kekuatan yang sangat mudah disalahgunakan.
 
 ## Dari Mana Data Berasal?
 
@@ -73,7 +73,7 @@ Pemerintah bilang butuh akses data untuk menangkal terorisme. Perusahaan mengang
 - National Security Letters (AS) → permintaan data tanpa pengawasan pengadilan. Perusahaan dilarang memberi tahu pengguna.
 - Program PRISM (Snowden) → NSA mendapat akses langsung ke server Google, Apple, dan Facebook. Pemerintah bisa mengambil data jutaan pengguna sekaligus.
 
-Mengapa ini skandal? Bukan sekadar kerja sama biasa. Pemerintah tidak perlu surat perintah satu per satu. Dalam kasus Indonesia, LIMS menunjukkan bahwa sistem yang dibangun untuk "legal interception" bisa dipakai tanpa prosedur—bahkan terhadap presiden sendiri.
+Mengapa ini skandal? Bukan sekadar kerja sama biasa. Pemerintah tidak perlu surat perintah satu per satu. Dalam kasus Indonesia, LIMS menunjukkan bahwa sistem yang dibangun untuk "legal interception" bisa dipakai tanpa prosedur, bahkan terhadap presiden sendiri.
 
 ## Skandal yang Membuka Mata
 
@@ -84,7 +84,7 @@ Mengapa ini skandal? Bukan sekadar kerja sama biasa. Pemerintah tidak perlu sura
 Pemerintah menilai warganya berdasarkan perilaku digital. Terlambat bayar tagihan, mengkritik partai, atau membeli terlalu banyak video game bisa menurunkan skor. Bukan hanya penjahat yang dihukum; warga biasa kehilangan hak bepergian atau akses pinjaman.
 
 ### Spyware Pegasus
-Perangkat lunak yang bisa masuk ke ponsel tanpa klik, membaca pesan terenkripsi, mengaktifkan kamera, merekam suara. Dibuat oleh perusahaan swasta (NSO Group) dan dijual ke pemerintah—termasuk rezim otoriter untuk mengintai lawan politik dan jurnalis.
+Perangkat lunak yang bisa masuk ke ponsel tanpa klik, membaca pesan terenkripsi, mengaktifkan kamera, merekam suara. Dibuat oleh perusahaan swasta (NSO Group) dan dijual ke pemerintah, termasuk rezim otoriter untuk mengintai lawan politik dan jurnalis.
 
 Pegasus adalah jembatan antara pelacakan komersial dan penyadapan negara. Ia tidak membobol enkripsi; ia langsung tinggal di dalam ponsel. Begitu perangkat dikuasai, Signal pun tidak menyelamatkan isi percakapan yang sudah terbaca di layar. Inilah mengapa panduan privasi di bawah ini tidak berhenti pada "pakai aplikasi enkripsi", tetapi dimulai dari perangkat itu sendiri.
 
@@ -99,7 +99,7 @@ Memaksa perusahaan meminta persetujuan eksplisit sebelum mengumpulkan data. Meng
 ### UU PDP (Indonesia)
 Landasan hukum untuk menuntut perusahaan yang lalai atau menyalahgunakan data warga. Mengapa belum bisa bertepuk tangan? Implementasi masih harus diawasi ketat. Tanpa pengadilan yang kompeten dan aparat yang paham teknologi, UU ini bisa menjadi macan kertas.
 
-Kasus LIMS membuktikan titik lemah ini. Peraturan Kapolri tentang penyadapan masih mengacu pada aturan 2010 yang, menurut Kompolnas, tidak memungkinkan pengawasan eksternal—bahkan pengawasan internal pun sulit masuk. Pemerintah sudah menyatakan akan meninjau ulang regulasi penyadapan. Tetapi masalah yang dibuka kasus ini jauh lebih dalam daripada "merevisi satu aturan": ketika kemampuan teknis berlari lebih cepat daripada institusi, penyalahgunaan hanyalah soal waktu.
+Kasus LIMS membuktikan titik lemah ini. Peraturan Kapolri tentang penyadapan masih mengacu pada aturan 2010 yang, menurut Kompolnas, tidak memungkinkan pengawasan eksternal, bahkan pengawasan internal pun sulit masuk. Pemerintah sudah menyatakan akan meninjau ulang regulasi penyadapan. Tetapi masalah yang dibuka kasus ini jauh lebih dalam daripada "merevisi satu aturan": ketika kemampuan teknis berlari lebih cepat daripada institusi, penyalahgunaan hanyalah soal waktu.
 
 ## Panduan Privasi Digital yang Benar-Benar Bekerja
 
@@ -107,7 +107,7 @@ Kasus penyadapan presiden mengubah pertanyaan dari "apakah mereka melacak?" menj
 
 ### 1. Mulai dari Perangkat: Ponsel adalah Titik Terlemah
 
-Penyadapan modern tidak selalu membobol enkripsi. Spyware kelas Pegasus bekerja dengan masuk ke perangkat itu sendiri—membaca pesan setelah didekripsi di layar, mengaktifkan mikrofon, melacak lokasi secara real-time.
+Penyadapan modern tidak selalu membobol enkripsi. Spyware kelas Pegasus bekerja dengan masuk ke perangkat itu sendiri, membaca pesan setelah didekripsi di layar, mengaktifkan mikrofon, melacak lokasi secara real-time.
 
 - Perbarui sistem operasi dan aplikasi secara otomatis. Perangkat usang adalah target termudah.
 - Aktifkan notifikasi keamanan. Apple (sejak iOS 16) dan Android versi terbaru mengirim peringatan jika mendeteksi aktivitas spyware.
@@ -117,7 +117,7 @@ Penyadapan modern tidak selalu membobol enkripsi. Spyware kelas Pegasus bekerja 
 ### 2. Komunikasi: Enkripsi Bukan Solusi Tunggal, tetapi Awal yang Wajib
 
 - Gunakan Signal atau Session untuk komunikasi sensitif. Signal adalah standar emas saat ini: open-source, E2EE secara default, dan meminimalkan metadata. Panduan keamanan jurnalis Indonesia secara eksplisit merekomendasikan Signal dan Session.
-- Hindari Facebook Messenger, WhatsApp, atau SMS untuk hal yang benar-benar sensitif. WhatsApp memiliki E2EE, tetapi dimiliki Meta—perusahaan yang model bisnisnya bergantung pada pengumpulan data. SMS sama sekali tidak terenkripsi.
+- Hindari Facebook Messenger, WhatsApp, atau SMS untuk hal yang benar-benar sensitif. WhatsApp memiliki E2EE, tetapi dimiliki Meta, perusahaan yang model bisnisnya bergantung pada pengumpulan data. SMS sama sekali tidak terenkripsi.
 - Aktifkan pesan menghilang. Ini membatasi berapa lama pesan sensitif tersimpan di perangkat lawan bicara. Jika perangkat mereka disita atau disusupi, jendela paparan menjadi lebih kecil.
 - Verifikasi kontak. Pastikan lawan bicara adalah orang yang benar, bukan akun yang disusupi. Signal memiliki fitur "safety number" untuk memverifikasi identitas.
 
@@ -133,23 +133,23 @@ Penyadapan modern tidak selalu membobol enkripsi. Spyware kelas Pegasus bekerja 
 - Matikan location tracking saat bertemu sumber sensitif. Jika perangkat melacak lokasi, pertemuan dengan narasumber bisa direkonstruksi dari data lokasi. Matikan GPS dan location history sebelum pertemuan.
 - Pilah informasi yang dibagikan ke kontak. Jurnalis bisa menjadi rentan bukan hanya karena perangkatnya, tetapi karena kontaknya. Jika narasumber tidak menerapkan keamanan yang sama, rantai komunikasi tetap terbuka.
 - Simpan salinan aman, lalu hapus dari perangkat. Informasi sensitif yang tidak perlu ada di ponsel sebaiknya disimpan di penyimpanan terenkripsi terpisah, dan dihapus dari perangkat utama.
-- Gunakan perangkat terpisah untuk peliputan berisiko tinggi. Jika analisis risiko menunjukkan peliputan sangat berbahaya, pertimbangkan untuk tidak membawa ponsel cerdas sama sekali—gunakan ponsel basic dengan SIM prabayar.
+- Gunakan perangkat terpisah untuk peliputan berisiko tinggi. Jika analisis risiko menunjukkan peliputan sangat berbahaya, pertimbangkan untuk tidak membawa ponsel cerdas sama sekali: gunakan ponsel basic dengan SIM prabayar.
 
-### 5. Regulasi Tidak Akan Menyelamatkan Sendiri—Tetapi Tetap Penting
+### 5. Regulasi Tidak Akan Menyelamatkan Sendiri, Tetapi Tetap Penting
 
 - Dukung dan awasi implementasi UU PDP.
-- Jika bekerja di organisasi atau media, dorong adanya penilaian risiko digital sebagai bagian dari prosedur standar—bukan hanya untuk peliputan investigatif, tetapi untuk semua pekerjaan yang menyentuh isu sensitif.
+- Jika bekerja di organisasi atau media, dorong adanya penilaian risiko digital sebagai bagian dari prosedur standar, bukan hanya untuk peliputan investigatif, tetapi untuk semua pekerjaan yang menyentuh isu sensitif.
 - Untuk jurnalis, AJI menyediakan Perangkat Penilaian Risiko yang mencakup sesi Keamanan Digital dengan pertanyaan konkret tentang kesiapan perangkat dan praktik komunikasi.
 
 ## Intinya
 
-Pelacakan digital adalah pisau bermata dua. Keamanan dan personalisasi menuntut data, sementara privasi menuntut batasan. Kasus penyadapan Presiden Prabowo bukan sekadar skandal politik yang akan berlalu—ia adalah demonstrasi publik tentang bagaimana infrastruktur pengawasan yang dibangun untuk "keamanan" bisa berbalik menjadi alat penekanan ketika kontrolnya longgar.
+Pelacakan digital adalah pisau bermata dua. Keamanan dan personalisasi menuntut data, sementara privasi menuntut batasan. Kasus penyadapan Presiden Prabowo bukan sekadar skandal politik yang akan berlalu. Ia adalah demonstrasi publik tentang bagaimana infrastruktur pengawasan yang dibangun untuk "keamanan" bisa berbalik menjadi alat penekanan ketika kontrolnya longgar.
 
-Pertanyaan bukan lagi "apakah mereka melacak?" —jawabannya pasti ya.
+Pertanyaan bukan lagi "apakah mereka melacak?" Jawabannya pasti ya.
 
 Pertanyaannya: Apakah data digunakan untuk apa, apakah ada persetujuan, dan apakah ada kendali atas apa yang dibagikan?
 
-Panduan di atas tidak akan membuat siapa pun kebal. Tidak ada yang kebal. Tetapi mengurangi permukaan serangan, mengenkripsi komunikasi yang memang sensitif, dan memahami di mana data berada—itu adalah perbedaan antara menjadi target yang mudah dan target yang setidaknya membutuhkan usaha. Privasi bukan tentang menyembunyikan sesuatu. Privasi adalah tentang memiliki kendali atas apa yang dibagikan, kepada siapa, dan untuk apa. Dalam dunia di mana pelacakan adalah default, mengambil kembali kendali itu membutuhkan usaha sadar—dan itu dimulai dari langkah-langkah kecil yang diambil hari ini.
+Panduan di atas tidak akan membuat siapa pun kebal. Tidak ada yang kebal. Tetapi mengurangi permukaan serangan, mengenkripsi komunikasi yang memang sensitif, dan memahami di mana data berada: itu adalah perbedaan antara menjadi target yang mudah dan target yang setidaknya membutuhkan usaha. Privasi bukan tentang menyembunyikan sesuatu. Privasi adalah tentang memiliki kendali atas apa yang dibagikan, kepada siapa, dan untuk apa. Dalam dunia di mana pelacakan adalah default, mengambil kembali kendali itu membutuhkan usaha sadar, dan itu dimulai dari langkah-langkah kecil yang diambil hari ini.
 
 ## Referensi
 

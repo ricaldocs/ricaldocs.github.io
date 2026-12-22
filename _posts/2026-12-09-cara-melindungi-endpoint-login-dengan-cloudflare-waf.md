@@ -32,7 +32,7 @@ Langkah:
 3. Deploy ruleset yang tersedia pada paket Anda. Paket Free menyediakan Free Managed Ruleset; paket berbayar memiliki opsi tambahan.
 4. Mulai dengan konfigurasi bawaan, lalu pantau event sebelum membuat pengecualian.
 
-Mengapa? Managed rules memberi perlindungan umum terhadap pola serangan yang dikenal tanpa perlu menulis aturan sendiri. Memulai dengan bawaan dan memantau event mengurangi risiko pengecualian yang terlalu luas. Perlu dicatat: managed rules tidak menggantikan perlindungan di sisi aplikasi—alur login tetap memerlukan kontrol aplikasi sendiri.
+Mengapa? Managed rules memberi perlindungan umum terhadap pola serangan yang dikenal tanpa perlu menulis aturan sendiri. Memulai dengan bawaan dan memantau event mengurangi risiko pengecualian yang terlalu luas. Perlu dicatat: managed rules tidak menggantikan perlindungan di sisi aplikasi. Alur login tetap memerlukan kontrol aplikasi sendiri.
 
 ## 3. Buat custom rule khusus hostname login
 
@@ -103,7 +103,7 @@ Langkah:
      http.host eq "subdomain3.your-domain.com"))
    ```
 
-   Bila tiap monitor hanya perlu mengakses health-check tertentu, batasi ekspresi dengan path juga. Contoh—ganti path sesuai konfigurasi Kuma:
+   Bila tiap monitor hanya perlu mengakses health-check tertentu, batasi ekspresi dengan path juga. Contoh (ganti path sesuai konfigurasi Kuma):
 
    ```text
    (ip.src eq ip-public-kuma and
@@ -117,7 +117,7 @@ Langkah:
    ```
    {: .prompt-tip}
 
-5. Pilih Skip secara terbatas. Pada Choose action, pilih Skip. Centang hanya fitur yang terbukti memblokir Kuma—misalnya All rate limiting rules atau All managed rules.
+5. Pilih Skip secara terbatas. Pada Choose action, pilih Skip. Centang hanya fitur yang terbukti memblokir Kuma, misalnya All rate limiting rules atau All managed rules.
    ![alt text](<../assets/img/posts/2026-12-09-cara-melindungi-endpoint-login-dengan-cloudflare-waf/Screenshot From 2026-12-09 21-11-35.webp>)
 
    > Jangan memilih All remaining custom rules kecuali memang diperlukan, karena itu melewati aturan custom lain yang tersisa. Beberapa fitur, termasuk Bot Fight Mode pada paket Free, tidak bisa dilewati dengan Skip rule.

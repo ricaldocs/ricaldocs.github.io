@@ -9,7 +9,7 @@ last_modified_at: 2026-08-21
 
 ## Mengapa Perlu Automount?
 
-Sistem operasi Linux memperlakukan perangkat penyimpanan (hard disk, SSD, USB) sebagai file blok, bukan sebagai drive letter seperti di Windows. Agar dapat mengakses data di dalam partisi, kita harus melakukan mount—proses menghubungkan perangkat blok ke direktori tertentu (mount point) di pohon sistem file.
+Sistem operasi Linux memperlakukan perangkat penyimpanan (hard disk, SSD, USB) sebagai file blok, bukan sebagai drive letter seperti di Windows. Agar dapat mengakses data di dalam partisi, kita harus melakukan mount, proses menghubungkan perangkat blok ke direktori tertentu (mount point) di pohon sistem file.
 
 Mount secara manual dengan perintah `mount /dev/sda1 /media/data` memang efektif, tetapi hanya bertahan hingga sistem di-reboot. Untuk kebutuhan server, Raspberry Pi, atau PC yang selalu menggunakan partisi data tertentu, kita memerlukan automount agar partisi terpasang secara otomatis saat boot.
 
@@ -191,4 +191,4 @@ Mengapa `defaults` mencakup `auto`? Karena `auto` memungkinkan mount saat boot d
 
 Mengkonfigurasi automount melalui `/etc/fstab` adalah fondasi administrasi penyimpanan di Linux. Dengan memahami setiap kolom dan opsi, Anda dapat mengelola partisi internal maupun eksternal secara andal. Langkah kunci: dapatkan UUID dengan `blkid`, buat mount point, tambahkan entri fstab dengan opsi yang tepat, lalu uji dengan `mount -a` sebelum reboot. Pendekatan ini menjamin ketersediaan data dan menghindari kegagalan boot.
 
-Dengan panduan ini, Anda tidak hanya mengikuti perintah, tetapi juga mengerti alasan di baliknya—kemampuan yang membedakan administrator sistem yang kompeten.
+Dengan panduan ini, Anda tidak hanya mengikuti perintah, tetapi juga mengerti alasan di baliknya, kemampuan yang membedakan administrator sistem yang kompeten.

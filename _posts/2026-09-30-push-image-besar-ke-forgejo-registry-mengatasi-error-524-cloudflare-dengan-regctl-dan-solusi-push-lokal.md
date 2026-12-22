@@ -33,7 +33,7 @@ Mengapa langkah ini:
 - `podman tag` hanya membuat referensi tambahan ke image yang sama di storage lokal. Tidak ada layer baru, tidak ada rebuild, dan tidak ada konsumsi disk space signifikan.
 - Kedua nama (`localhost/globaleaks-arm64:latest` dan `git.privoss.web.id/rical/globaleaks-arm64:latest`) akan menunjuk ke image ID yang identik.
 - Format penamaan `{registry}/{owner}/{image}:{tag}` mengikuti spesifikasi OCI Distribution, sehingga `regctl` dapat mengetahui ke registry mana image harus di-push.
-- Verifikasi dengan `podman images | grep globaleaks` — harusnya ada dua baris dengan image ID yang sama.
+- Verifikasi dengan `podman images | grep globaleaks`. Harusnya ada dua baris dengan image ID yang sama.
 
 ### 1. Instalasi Binary regctl
 
@@ -48,7 +48,7 @@ regctl version
 
 Mengapa langkah ini:
 - `regctl` didistribusikan sebagai single static binary tanpa dependency runtime, sehingga instalasi cukup unduh dan beri izin eksekusi.
-- `chmod 755` memberikan izin `rwxr-xr-x` — owner bisa eksekusi, group dan others bisa baca+eksekusi.
+- `chmod 755` memberikan izin `rwxr-xr-x`, owner bisa eksekusi, group dan others bisa baca+eksekusi.
 - `sudo mv` ke `/usr/local/bin` menempatkannya di PATH standar Linux, sehingga bisa dipanggil dari direktori mana pun.
 - Sesuaikan `linux-arm64` dengan arsitektur server (gunakan `linux-amd64` untuk x86_64).
 - Verifikasi wajib: `regctl version` memastikan binary yang terpasang benar (`regctl`, bukan `regbot` atau `regsync` yang memiliki subcommand berbeda).
@@ -72,7 +72,7 @@ Set konfigurasi chunk (cukup sekali, tersimpan di `~/.regctl/config.json`):
 regctl registry set --blob-chunk 20971520 --blob-max 104857600 git.privoss.web.id
 ```
 
-Mengapa langkah ini — bagian paling krusial:
+Mengapa langkah ini bagian paling krusial:
 - `--blob-chunk 20971520` = 20MB per potongan upload. Layer akan dipecah menjadi chunk sebesar ini.
 - `--blob-max 104857600` = 100MB. Layer di bawah ukuran ini dikirim utuh; layer di atasnya otomatis di-chunk.
 - Perhitungan: 125 detik timeout ÷ 20MB chunk ≈ 6.25 MB/s throughput minimum yang dibutuhkan. Selama koneksi di atas kecepatan ini, push akan selesai sebelum timeout.
@@ -90,7 +90,7 @@ Mengapa langkah ini:
 - `regctl` tidak bisa membaca storage internal Podman (overlayfs). Perlu export ke format netral.
 - Format `oci-dir` menghasilkan OCI Image Layout standar: `index.json`, `oci-layout`, dan folder `blobs/`. Ini format yang dipahami `regctl` via prefiks `ocidir://`.
 - Jangan gunakan `--format oci-archive` (tar) karena GNU tar menambahkan prefix `./` yang menyebabkan `regctl` gagal parsing dengan error `unable to export all files from tar: not found`.
-- Jangan gunakan perintah `tar` manual untuk mengemas ulang — akan menghasilkan masalah yang sama.
+- Jangan gunakan perintah `tar` manual untuk mengemas ulang, akan menghasilkan masalah yang sama.
 
 ### 5. Push dengan regctl image copy
 
@@ -158,7 +158,7 @@ Untuk keluar dari registry, gunakan `regctl registry logout git.privoss.web.id`.
 
 Cukup `sudo rm /usr/local/bin/regctl` dan `rm -rf ~/.regctl/` jika ingin menghapus `regctl`. Tidak ada systemd service, cron, atau dependency yang tertinggal.
 
-Jika push masih timeout, turunkan `--blob-chunk` (misalnya 10MB). Jika koneksi stabil dan ingin lebih cepat, naikkan ke 30-50MB — tetapi jangan terlalu besar agar tidak kembali menyentuh batas 125 detik.
+Jika push masih timeout, turunkan `--blob-chunk` (misalnya 10MB). Jika koneksi stabil dan ingin lebih cepat, naikkan ke 30-50MB, tetapi jangan terlalu besar agar tidak kembali menyentuh batas 125 detik.
 
 Error 524 bukan masalah Forgejo. Error ini murni dari edge Cloudflare yang memutus koneksi karena origin tidak merespons dalam 125 detik. Forgejo menerima request dengan normal; yang gagal adalah siklus HTTP-nya.
 

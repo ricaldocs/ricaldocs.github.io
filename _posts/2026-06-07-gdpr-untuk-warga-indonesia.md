@@ -20,7 +20,7 @@ Pernahkah Anda berbelanja di situs web berbasis di Eropa, mendaftar layanan clou
 
 Bagi warga Indonesia, GDPR menjadi penting karena dua alasan utama:
 1. **Sebagai konsumen** yang menggunakan layanan perusahaan Eropa, GDPR memberikan hak-hak kuat yang dapat Anda klaim.
-2. **Sebagai pembanding**, GDPR menjadi tolok ukur global yang mempengaruhi bagaimana negara-negara lain—termasuk Indonesia dengan [UU PDP No. 27 Tahun 2022](https://docs.ricalnet.my.id/posts/panduan-lengkap-undang-undang-perlindungan-data-pribadi/)—merancang regulasi perlindungan data mereka.
+2. **Sebagai pembanding**, GDPR menjadi tolok ukur global yang mempengaruhi bagaimana negara-negara lain, termasuk Indonesia dengan [UU PDP No. 27 Tahun 2022](https://docs.ricalnet.my.id/posts/panduan-lengkap-undang-undang-perlindungan-data-pribadi/), merancang regulasi perlindungan data mereka.
 
 ## Bagian 1: Apa dan Siapa yang Terkena?
 
@@ -57,7 +57,7 @@ GDPR dibangun di atas tujuh prinsip utama yang sangat mirip dengan prinsip dalam
 
 ## Bagian 2: Hak-Hak Anda di Bawah GDPR (Jika Data Anda Diproses oleh Perusahaan Eropa)
 
-Sebagai **subjek data** (pemilik data pribadi), GDPR memberikan hak-hak yang sangat kuat—bahkan lebih terperinci dibandingkan UU PDP Indonesia dalam beberapa aspek.
+Sebagai **subjek data** (pemilik data pribadi), GDPR memberikan hak-hak yang sangat kuat, bahkan lebih terperinci dibandingkan UU PDP Indonesia dalam beberapa aspek.
 
 ### Ringkasan Hak-Hak Utama GDPR
 
@@ -78,7 +78,7 @@ GDPR memiliki keunggulan dalam hal **mekanisme teknis** yang belum sepenuhnya di
 
 - Kerangka hukum internal yang mengikat seluruh entitas dalam satu korporasi multinasional untuk mematuhi GDPR, bahkan ketika data dipindahkan ke negara tanpa status "adekuat".
 - Lembaga independen dapat mensertifikasi kepatuhan perusahaan terhadap standar perlindungan data, dengan masa berlaku maksimal 3 tahun.
-- Berbeda dengan UU PDP yang hanya mewajibkan DPO dalam kondisi tertentu, GDPR mewajibkan **semua badan publik**—termasuk kementerian di luar UE yang memproses data warga UE—untuk memiliki Data Protection Officer.
+- Berbeda dengan UU PDP yang hanya mewajibkan DPO dalam kondisi tertentu, GDPR mewajibkan **semua badan publik**, termasuk kementerian di luar UE yang memproses data warga UE, untuk memiliki Data Protection Officer.
 
 ## Bagian 3: Perbandingan GDPR dengan UU PDP Indonesia
 
@@ -107,11 +107,11 @@ Setelah Indonesia mengesahkan [UU No. 27 Tahun 2022 tentang Pelindungan Data Pri
 
 1. **Jika Anda berurusan dengan perusahaan Eropa**: Hak Anda lebih terlindungi oleh GDPR, terutama dalam hal ganti rugi dan kemudahan pengaduan melalui otoritas perlindungan data independen di setiap negara UE.
 
-2. **Jika perusahaan Indonesia melayani pelanggan Eropa**: Perusahaan Anda menghadapi risiko denda global yang sangat besar (hingga 4% pendapatan tahunan global)—jauh lebih besar dari denda maksimal 2% di UU PDP.
+2. **Jika perusahaan Indonesia melayani pelanggan Eropa**: Perusahaan Anda menghadapi risiko denda global yang sangat besar (hingga 4% pendapatan tahunan global), jauh lebih besar dari denda maksimal 2% di UU PDP.
 
 3. **Jika data Anda disalahgunakan di luar negeri**: UU PDP Indonesia masih kesulitan melindungi data warga Indonesia yang disalahgunakan di luar wilayah Indonesia karena belum menerapkan prinsip ekstra-teritorial secara tegas.
 
-## Bagian 4: Kasus Nyata—Cambridge Analytica dan Pelajaran bagi Indonesia
+## Bagian 4: Kasus Nyata Cambridge Analytica dan Pelajaran bagi Indonesia
 
 Skandal **Cambridge Analytica** adalah kasus penyalahgunaan data pribadi terbesar dalam sejarah media sosial, dan menjadi pendorong utama lahirnya GDPR.
 
@@ -119,7 +119,7 @@ Skandal **Cambridge Analytica** adalah kasus penyalahgunaan data pribadi terbesa
 
 Cambridge Analytica, perusahaan analisis data yang berbasis di Inggris, berhasil mengumpulkan data profil **87 juta pengguna Facebook** tanpa izin mereka. Data ini diperoleh melalui aplikasi kuis kepribadian yang tampaknya tidak berbahaya, tetapi celah pada Graph API Facebook versi 1 memungkinkan pengembang mengakses tidak hanya data pengguna aplikasi, tetapi juga data **semua teman** pengguna tersebut.
 
-Data profil yang dikumpulkan—termasuk preferensi politik, kepribadian berdasarkan model **OCEAN** (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism), dan "likes"—kemudian digunakan untuk kepentingan kampanye politik, termasuk dalam Pemilihan Presiden Amerika Serikat 2016.
+Data profil yang dikumpulkan, termasuk preferensi politik, kepribadian berdasarkan model **OCEAN** (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism), dan "likes", kemudian digunakan untuk kepentingan kampanye politik, termasuk dalam Pemilihan Presiden Amerika Serikat 2016.
 
 ### Dampak terhadap Regulasi Global
 
@@ -182,7 +182,7 @@ Meskipun GDPR adalah hukum Uni Eropa, keberadaannya telah mendorong perubahan po
 
 | Jika Anda...                                      | Yang Perlu Dilakukan                                                                                                                                                                                                |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Warga Indonesia pengguna layanan Eropa**        | Ketahui hak Anda: akses, perbaikan, hapus, pindahkan data. Jangan ragu mengklaim hak-hak tersebut—GDPR mewajibkan perusahaan Eropa untuk mematuhinya.                                                               |
+| **Warga Indonesia pengguna layanan Eropa**        | Ketahui hak Anda: akses, perbaikan, hapus, pindahkan data. Jangan ragu mengklaim hak-hak tersebut. GDPR mewajibkan perusahaan Eropa untuk mematuhinya.                                                               |
 | **Pelaku usaha Indonesia dengan pelanggan Eropa** | Pastikan kepatuhan GDPR: tunjuk perwakilan di UE (jika perlu), dokumentasikan pemrosesan data, dan siapkan prosedur respons permintaan subjek data. Risiko denda sangat besar (€20 juta atau 4% pendapatan global). |
 | **Pemerintah Indonesia**                          | Segera bentuk lembaga pengawas independen, terbitkan peraturan pelaksana UU PDP, dan tingkatkan literasi digital masyarakat. Pertimbangkan untuk memperkuat prinsip ekstra-teritorial dalam peraturan turunan.      |
 

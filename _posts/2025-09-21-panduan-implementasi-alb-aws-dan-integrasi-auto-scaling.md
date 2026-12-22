@@ -203,7 +203,7 @@ Dalam tugas ini, Anda pertama akan membuat target group dan kemudian membuat loa
 6.  Di panel navigasi kiri, pilih **Load Balancers**.
 7.  Di bagian atas layar, pilih **Create load balancer**.
     
-    > Beberapa jenis load balancer ditampilkan. Anda akan menggunakan Application Load Balancer yang beroperasi pada tingkat permintaan (layer 7), mengarahkan lalu lintas ke target — instance EC2, container, alamat IP, dan fungsi Lambda — berdasarkan konten permintaan.
+    > Beberapa jenis load balancer ditampilkan. Anda akan menggunakan Application Load Balancer yang beroperasi pada tingkat permintaan (layer 7), mengarahkan lalu lintas ke target (instance EC2, container, alamat IP, dan fungsi Lambda) berdasarkan konten permintaan.
     {: .prompt-info}
 
     ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 19-04-24.webp>)
@@ -390,7 +390,7 @@ Anda membuat grup Auto Scaling dengan minimum dua instance dan maksimum enam ins
 
 1.  Kembali ke Konsol Manajemen AWS.
   
-    > Jangan tutup tab aplikasi — Anda akan kembali segera.
+    > Jangan tutup tab aplikasi, Anda akan kembali segera.
     {: .prompt-tip}
 
 2.  Pada kotak pencarian di samping **Layanan**, cari dan pilih **CloudWatch**.
