@@ -1,4 +1,5 @@
 ---
+render_with_liquid: false
 title: Panduan Integrasi Synapse dengan Authentik untuk Autentikasi SSO
 description: Panduan teknis lengkap integrasi server Matrix Synapse dengan Authentik sebagai penyedia OIDC untuk implementasi Single Sign-On (SSO) yang aman dan terpusat pada infrastruktur self-hosted.
 categories: [Digital Independence, SSO, Communications]

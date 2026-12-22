@@ -18,17 +18,17 @@ id: "privoss-onboarding-status"
 type: "info"
 
 # Label pill badge di samping judul (opsional, contoh: "Update", "Pemberitahuan", "Penting")
-badge: "Early Access"
+badge: "AKSES AWAL TERBATAS"
 
 # Ikon FontAwesome (opsional)
 # Contoh ikon: "fas fa-bullhorn", "fas fa-bell", "fas fa-circle-info", "fas fa-sparkles"
 icon: "fas fa-server"
 
 # Judul pengumuman
-title: "Onboarding Early Adopter Sedang Berjalan"
+title: "Perlindungan Kerja Rahasia All-in-One Segera Hadir"
 
 # Isi pesan pengumuman (mendukung Markdown seperti teks tebal, link, code inline, dll.)
-content: "Infrastruktur terkelola Privoss saat ini membuka akses bertahap. Bergabung dalam daftar tunggu untuk mengamankan slot dan mendapatkan prioritas akses ke layanan *managed cybersecurity workspace*."
+content: "Privoss membuka akses secara bertahap. Amankan slot Anda lebih awal untuk mendapatkan prioritas perlindungan menyeluruh: chat terenkripsi, file aman, dan password vault cukup dalam satu login."
 
 # Tautan / tombol aksi (opsional, kosongkan 'url' jika tidak diperlukan)
 link:

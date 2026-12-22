@@ -1,25 +1,38 @@
 #  The contact options.
+#  They are listed in the dropdown that opens from the profile picture in the sidebar.
+#  `label` is the text shown next to the icon.
 
 - type: website
+  label: Situs web
   icon: "fas fa-globe"
   url: "https://me.ricalnet.my.id"
   noblank: true
 
 - type: website
+  label: Privoss
+  icon: "fas fa-shield-halved"
+  url: "https://privoss.web.id"
+  noblank: true
+
+- type: website
+  label: Status layanan
   icon: "fas fa-heart-pulse"
   url: "https://status.privoss.web.id"
   noblank: true # open link in current tab
 
 - type: website
+  label: Repositori Git
   icon: "fas fa-code-fork"
   url: "https://git.privoss.web.id/rical/ricaldocs"
 
 - type: rss
+  label: RSS feed
   icon: "fas fa-rss"
   noblank: true
 # Uncomment and complete the url below to enable more contact options
 #
 # - type: mastodon
+#   label: Mastodon
 #   icon: 'fab fa-mastodon'   # icons powered by <https://fontawesome.com/>
 #   url:  ''                  # Fill with your Mastodon account page, rel="me" will be applied for verification
 #

@@ -34,12 +34,12 @@ twitter:
 social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
-  name: Privoss
-  email: contact@privoss.web.id # change to your email address
+  name: Risnanda Pascal
+  email: rical@privoss.web.id # change to your email address
   fediverse_handle: # fill in your fediverse handle. E.g. "@username@domain.com"
   links:
     # The first element serves as the copyright owner's link
-    - https://privoss.web.id/
+    - https://me.ricalnet.my.id/
     - https://github.com/ricaldocs
     # Uncomment below to add more social links
     # - https://www.facebook.com/username
@@ -143,7 +143,8 @@ comments:
 # Self-hosted static assets, optional › https://github.com/cotes2020/chirpy-static-assets
 assets:
   self_host:
-    enabled: true
+    # false = library di assets/css dan assets/js (ikut ter-commit, tanpa git submodule)
+    enabled: false
 
 pwa:
   enabled: true # The option for PWA feature (installable)

@@ -5,6 +5,10 @@
     id="topbar"
     class="d-flex align-items-center justify-content-between px-lg-3 h-100"
   >
+    <button type="button" id="sidebar-collapse" class="btn btn-link" aria-controls="sidebar" aria-expanded="true" aria-label="Ciutkan sidebar">
+      <i class="fas fa-chevron-left fa-fw" aria-hidden="true"></i>
+    </button>
+
     <nav id="breadcrumb" aria-label="Breadcrumb">
       {% assign paths = page.url | split: '/' %}
 
@@ -39,11 +43,6 @@
       {% endif %}
     </nav>
     <!-- endof #breadcrumb -->
-
-    <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="Sidebar">
-      <i class="fas fa-bars fa-fw"></i>
-    </button>
-
     <div id="topbar-title">
       {% if page.layout == 'home' %}
         {{- site.data.locales[include.lang].title | default: site.title -}}

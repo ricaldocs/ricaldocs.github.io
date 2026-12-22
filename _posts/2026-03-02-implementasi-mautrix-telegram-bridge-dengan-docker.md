@@ -50,7 +50,7 @@ Diagram berikut menggambarkan interaksi antar komponen:
 
 Sebelum memulai, pastikan Anda memiliki:
 
-- Synapse yang berjalan di Docker (lihat [artikel sebelumnya](https://docs.ricalnet.my.id/posts/matrix-protocol-with-synapse-and-element/) jika perlu).
+- Synapse yang berjalan di Docker (lihat [artikel sebelumnya](https://docs.ricalnet.my.id/posts/cara-instal-matrix-synapse-dengan-docker-untuk-komunikasi-yang-aman-dan-privat/) jika perlu).
 - Docker dan Docker Compose terinstal di host.
 - Nama domain untuk server Matrix Anda (misalnya `matrix.domain.my.id`).
 - Kredensial API Telegram:

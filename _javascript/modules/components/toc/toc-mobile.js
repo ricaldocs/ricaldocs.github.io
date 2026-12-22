@@ -13,7 +13,6 @@ const CLOSING = 'closing';
 
 export class TocMobile {
   static #invisible = true;
-  static #barHeight = 16 * 3; // 3rem
 
   static options = {
     tocSelector: '#toc-popup-content',
@@ -23,7 +22,7 @@ export class TocMobile {
     orderedList: false,
     scrollSmooth: false,
     collapseDepth: 4,
-    headingsOffset: this.#barHeight
+    headingsOffset: 144 // top bar + bar daftar isi
   };
 
   static initBar() {
@@ -33,7 +32,7 @@ export class TocMobile {
           $tocBar.classList.toggle('invisible', entry.isIntersecting);
         });
       },
-      { rootMargin: `-${this.#barHeight}px 0px 0px 0px` }
+      { rootMargin: '-64px 0px 0px 0px' }
     );
 
     observer.observe($soloTrigger);
@@ -64,7 +63,7 @@ export class TocMobile {
     $popup.showModal();
     $btnClose.blur();
     const activeItem = $popup.querySelector('li.is-active-li');
-    activeItem.scrollIntoView({ block: 'center' });
+    activeItem?.scrollIntoView({ block: 'center' });
   }
 
   static hidePopup() {

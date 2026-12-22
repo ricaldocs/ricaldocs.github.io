@@ -22,10 +22,13 @@ layout: page
     {% endif %}
 
     <li>
-      {% assign ts = post.date | date: '%s' %}
-      <span class="date day" data-ts="{{ ts }}" data-df="DD">{{ post.date | date: '%d' }}</span>
-      <span class="date month small text-muted ms-1" data-ts="{{ ts }}" data-df="{{ df_dayjs_m }}">
-        {{ post.date | date: df_strftime_m }}
+      <span class="date day">{{ post.date | date: '%d' }}</span>
+      <span class="date month small text-muted ms-1">
+        {% assign month_text = post.date | date: df_strftime_m %}
+        {% if lang == 'id-ID' %}
+          {% assign month_text = month_text | replace: 'May', 'Mei' | replace: 'Aug', 'Agu' | replace: 'Oct', 'Okt' | replace: 'Dec', 'Des' %}
+        {% endif %}
+        {{ month_text }}
       </span>
       <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
     </li>

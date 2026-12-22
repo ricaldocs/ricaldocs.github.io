@@ -108,7 +108,7 @@
 
 .pagination {
   color: var(--text-color);
-  font-family: Lato, sans-serif;
+  font-family: inherit;
   justify-content: space-evenly;
 
   @include bp.lg {

@@ -277,7 +277,7 @@ docker exec -it synapse register_new_matrix_user \
 
 ### Verifikasi Pendaftaran
 
-Setelah mengaktifkan pendaftaran, uji melalui [klien Matrix](https://docs.ricalnet.my.id/posts/matrix-protocol-with-synapse-and-element/#opsi-1-menggunakan-element-web-rekomendasi).
+Setelah mengaktifkan pendaftaran, uji melalui [klien Matrix](https://docs.ricalnet.my.id/posts/instalasi-element-web-client-dengan-docker-untuk-self-hosted-matrix/).
 
 ## Troubleshooting
 

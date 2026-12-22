@@ -1,0 +1,162 @@
+/* Menu profil sebagai bubble chat yang menunjuk ke ikon profil, dengan latar blur */
+@use '../abstracts/breakpoints' as bp;
+
+$tail: 1rem;
+
+/* ---------- Desktop: dropdown di bawah avatar ---------- */
+@include bp.lg {
+
+  html #sidebar .profile-menu .dropdown-menu {
+    margin-top: 0.875rem;
+    border-top-left-radius: 0.5rem !important;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: calc(#{$tail} / -2 - 1px);
+      left: calc(1.5rem - 1px); /* tengah avatar 4rem */
+      width: $tail;
+      height: $tail;
+      background: inherit;
+      border: solid var(--md-outline-variant);
+      border-width: 1px 0 0 1px;
+      rotate: 45deg;
+    }
+
+    &.show {
+      animation: bubble-in 0.2s ease-out;
+    }
+  }
+
+  /* rail: avatar 2.5rem */
+  :root[data-sidebar='collapsed'] #sidebar .profile-menu .dropdown-menu::before {
+    left: calc(0.75rem - 1px);
+  }
+
+  /* lapisan blur di bawah sidebar; klik di sini menutup menu */
+  body:has(#sidebar .profile-menu .dropdown-menu.show)::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background: var(--md-scrim);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  /* isi sidebar selain avatar ikut blur */
+  #sidebar:has(.profile-menu .dropdown-menu.show) {
+    > nav,
+    .site-title,
+    .site-subtitle {
+      filter: blur(5px);
+      pointer-events: none;
+    }
+  }
+}
+
+/* ---------- Mobile: bubble di atas navigasi bawah ---------- */
+@include bp.lt(bp.get(lg)) {
+  $gap: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  /* tinggi navigasi (3.75rem + border) + jarak 0.75rem */
+  $bubble-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.25rem + 2px);
+
+  html #sidebar {
+    bottom: $bubble-bottom;
+    width: min(100% - 1rem, 22rem);
+    max-height: calc(100dvh - 7rem - env(safe-area-inset-bottom, 0px));
+    border-bottom-right-radius: 1.25rem;
+    transform: scale(0.85);
+    transform-origin: calc(100% - 2rem) 100%;
+    opacity: 0;
+    transition:
+      transform var(--md-dur-medium) var(--md-ease-decel),
+      opacity var(--md-dur-medium),
+      visibility var(--md-dur-medium);
+  }
+
+  html [sidebar-display] #sidebar,
+  html body[sidebar-display] #sidebar {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* enam tombol tetap satu baris, juga di layar 320px */
+  html #sidebar .sidebar-bottom {
+    padding-inline: 0.5rem;
+    gap: 0.25rem;
+
+    > a,
+    #mode-toggle {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
+
+  html #mask {
+    background: var(--md-scrim);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  /* navigasi naik di atas lapisan blur agar ikon profil tetap tajam */
+  body[sidebar-display] #bottom-nav {
+    z-index: 1041;
+
+    > a {
+      filter: blur(3px);
+      pointer-events: none;
+    }
+  }
+
+  #bottom-nav #sidebar-trigger {
+    position: relative;
+  }
+
+  /* ekor bubble: menempel pada tombol, jadi selalu tepat di atas ikon profil */
+  body[sidebar-display] #bottom-nav #sidebar-trigger::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - #{$tail} / 2);
+    bottom: calc(4.125rem + 1px - #{$tail} / 2);
+    width: $tail;
+    height: $tail;
+    background: var(--md-surface-container-low);
+    border: solid var(--md-outline-variant);
+    border-width: 0 1px 1px 0;
+    rotate: 45deg;
+    animation: bubble-fade 0.3s ease-in;
+  }
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes bubble-fade {
+  0%,
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Denyut halus penanda bahwa foto profil bisa diklik ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  #sidebar #avatar:not(:hover, :focus-visible, [aria-expanded='true']),
+  #bottom-nav #sidebar-trigger:not([aria-expanded='true']) .nav-avatar img {
+    animation: avatar-pulse 3s ease-out infinite;
+  }
+}
+
+@keyframes avatar-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--md-primary) 55%, transparent);
+  }
+
+  60%,
+  100% {
+    box-shadow: 0 0 0 0.5rem transparent;
+  }
+}

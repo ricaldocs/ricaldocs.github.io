@@ -2,10 +2,12 @@
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fdfbfe">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141218">
-  <meta
-    name="viewport"
-    content="width=device-width, user-scalable=no, initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
-  >
+  <meta name="color-scheme" content="light dark">
+  <!-- Pinch-zoom stays enabled (accessibility + Lighthouse) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% unless page.sitemap == false or page.layout == '404' %}
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  {% endunless %}
 
   {%- capture seo_tags -%}
     {% seo title=false %}
@@ -87,8 +89,12 @@
   <!-- Theme style -->
   <link rel="stylesheet" href="{{ '/assets/css/:THEME.css' | replace: ':THEME', site.theme | relative_url }}">
 
-  <!-- Web Font -->
-  <link rel="stylesheet" href="{{ site.data.origin[type].webfonts | relative_url }}">
+  <!-- Web font: Roboto is self-hosted (no third-party font requests) -->
+  <link rel="preload" href="{{ '/assets/fonts/roboto-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/roboto-latin-500-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+
+  <!-- Feed -->
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="{{ site.data.origin[type].fontawesome.css | relative_url }}">
@@ -132,6 +138,48 @@
       {% endif %}
     {% endfor %}
   {% endif %}
+
+  <!-- Sidebar collapse (desktop): restore state before first paint, then handle the toggle -->
+  <script>
+    (function () {
+      var d = document.documentElement, k = 'sidebar-collapsed';
+      try { if (localStorage.getItem(k) === '1') d.setAttribute('data-sidebar', 'collapsed'); } catch (e) {}
+      function label(b) {
+        var c = d.getAttribute('data-sidebar') === 'collapsed';
+        b.setAttribute('aria-expanded', String(!c));
+        b.setAttribute('aria-label', c ? 'Perluas sidebar' : 'Ciutkan sidebar');
+      }
+      /* Drawer mobile: Escape menutup, status terbaca oleh pembaca layar */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && document.body.hasAttribute('sidebar-display')) {
+          document.getElementById('mask').click();
+          document.getElementById('sidebar-trigger').focus();
+        }
+      });
+      document.addEventListener('DOMContentLoaded', function () {
+        var t = document.getElementById('sidebar-trigger');
+        if (t) {
+          var sync = function () {
+            t.setAttribute('aria-expanded', String(document.body.hasAttribute('sidebar-display')));
+          };
+          sync();
+          new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['sidebar-display'] });
+        }
+        var b = document.getElementById('sidebar-collapse');
+        if (b) label(b);
+      });
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('#sidebar-collapse');
+        if (!b) return;
+        var c = d.getAttribute('data-sidebar') === 'collapsed';
+        if (c) d.removeAttribute('data-sidebar'); else d.setAttribute('data-sidebar', 'collapsed');
+        try { localStorage.setItem(k, c ? '0' : '1'); } catch (err) {}
+        label(b);
+      });
+    })();
+  </script>
+
+  {% include breadcrumb-ld.html %}
 
   {% include metadata-hook.html %}
 </head>

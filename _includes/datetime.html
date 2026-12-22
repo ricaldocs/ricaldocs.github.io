@@ -16,5 +16,9 @@
     data-bs-toggle="tooltip" data-bs-placement="bottom"
   {% endif %}
 >
-  {{ include.date | date: df_strftime }}
+  {% assign date_text = include.date | date: df_strftime %}
+  {% if include.lang == 'id-ID' %}
+    {% assign date_text = date_text | replace: 'May', 'Mei' | replace: 'Aug', 'Agu' | replace: 'Oct', 'Okt' | replace: 'Dec', 'Des' %}
+  {% endif %}
+  {{ date_text }}
 </time>

@@ -1,4 +1,5 @@
 ---
+render_with_liquid: false
 title: Panduan Lengkap Deploy Monitoring Stack Self-Hosted dengan Podman, Prometheus, dan Grafana
 description: Panduan teknis langkah demi langkah membangun monitoring stack self-hosted menggunakan Podman, Prometheus, Grafana, Node Exporter, Podman Exporter, dan Alertmanager di Raspberry Pi. Lengkap dengan verifikasi end-to-end, integrasi Ntfy untuk notifikasi, dan import dashboard siap pakai.
 categories: [Digital Independence, Monitoring]

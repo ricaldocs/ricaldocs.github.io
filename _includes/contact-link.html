@@ -1,0 +1,64 @@
+{%- comment -%}
+  Renders one entry of `_data/contact.yml`.
+
+  Parameters:
+    - entry:   the contact entry
+    - variant: 'icon' (round icon button, mobile sidebar) or 'tile' (grid item in the avatar dropdown, desktop)
+{%- endcomment -%}
+{%- assign entry = include.entry -%}
+{%- assign url = null -%}
+
+{%- case entry.type -%}
+  {%- when 'github', 'twitter' -%}
+    {%- if site[entry.type].username -%}
+      {%- capture url -%}
+        https://{{ entry.type }}.com/{{ site[entry.type].username }}
+      {%- endcapture -%}
+    {%- endif -%}
+  {%- when 'email' -%}
+    {%- if site.social.email -%}
+      {%- assign email = site.social.email | split: '@' -%}
+      {%- capture url -%}
+        javascript:void(location.href = 'mailto:' + ['{{ email[0] }}','{{ email[1] }}'].join('@'))
+      {%- endcapture -%}
+    {%- endif -%}
+  {%- when 'rss' -%}
+    {%- assign url = '/feed.xml' | relative_url -%}
+  {%- else -%}
+    {%- assign url = entry.url -%}
+{%- endcase -%}
+
+{%- if url -%}
+  {%- assign link_types = '' -%}
+
+  {%- unless entry.noblank -%}
+    {%- assign link_types = 'noopener noreferrer' -%}
+  {%- endunless -%}
+
+  {%- if entry.type == 'mastodon' -%}
+    {%- assign link_types = link_types | append: ' me' | strip -%}
+  {%- endif -%}
+
+  {%- assign label = entry.label | default: entry.type | capitalize -%}
+
+  {%- if include.variant == 'tile' -%}
+    <a
+      class="dropdown-item"
+      href="{{ url }}"
+      {% unless entry.noblank %}target="_blank"{% endunless %}
+      {% unless link_types == empty %}rel="{{ link_types }}"{% endunless %}
+    >
+      <span class="tile-icon"><i class="{{ entry.icon }}" aria-hidden="true"></i></span>
+      <span class="tile-label">{{ label }}</span>
+    </a>
+  {%- else -%}
+    <a
+      href="{{ url }}"
+      aria-label="{{ label }}"
+      {% unless entry.noblank %}target="_blank"{% endunless %}
+      {% unless link_types == empty %}rel="{{ link_types }}"{% endunless %}
+    >
+      <i class="{{ entry.icon }}"></i>
+    </a>
+  {%- endif -%}
+{%- endif -%}

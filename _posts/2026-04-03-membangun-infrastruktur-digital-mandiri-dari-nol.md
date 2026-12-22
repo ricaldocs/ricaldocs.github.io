@@ -433,7 +433,7 @@ Untuk membangun lapisan ketiga, mulai dari [Integrasi Wazuh ke Grafana — Unifi
 
 - [Panduan Lengkap Instalasi dan Konfigurasi Wazuh](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-dan-konfigurasi-wazuh/)
 
-- [Konfigurasi Wazuh Agent untuk Keamanan Host — FIM, Rootcheck, dan SCA](https://docs.ricalnet.my.id/posts/konfiguras-wazuh-agent-untuk-keamanan-host-fim-rootcheck-dan-sca)
+- [Konfigurasi Wazuh Agent untuk Keamanan Host — FIM, Rootcheck, dan SCA](https://docs.ricalnet.my.id/posts/konfigurasi-wazuh-agent-untuk-keamanan-host-fim-rootcheck-dan-sca)
 
 - [Integrasi Wazuh ke Grafana — Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/)
 

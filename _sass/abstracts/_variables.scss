@@ -1,20 +1,23 @@
 /* sidebar */
 
-$sidebar-width: 260px !default; /* the basic width */
-$sidebar-width-large: 300px !default; /* screen width: >= 1650px */
+$sidebar-width: 232px !default; /* the basic width */
+$sidebar-width-large: 248px !default; /* screen width: >= 1650px */
 $sb-btn-gap: 0.8rem !default;
 $sb-btn-gap-lg: 1rem !default;
 
 /* other framework sizes */
 
-$topbar-height: 3rem !default;
-$search-max-width: 200px !default;
+$topbar-height: 4rem !default;
+$search-max-width: 280px !default;
 $footer-height: 5rem !default;
 $footer-height-large: 6rem !default; /* screen width: < 850px */
 $main-content-max-width: 1250px !default;
+$radius-xs: 4px !default;
 $radius-sm: 8px !default;
+$radius-md: 12px !default;
 $radius-lg: 16px !default;
-$back2top-size: 2.75rem !default;
+$radius-xl: 28px !default;
+$back2top-size: 3.5rem !default;
 
 /* syntax highlight */
 
@@ -26,8 +29,8 @@ $code-icon-width: 1.75rem !default;
 
 /* fonts */
 
-$font-family-base: 'Source Sans Pro', 'Microsoft Yahei', sans-serif !default;
-$font-family-heading: Lato, 'Microsoft Yahei', sans-serif !default;
+$font-family-base: Roboto, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'Noto Sans', 'Microsoft Yahei', Arial, sans-serif !default;
+$font-family-heading: $font-family-base !default;
 
 /* Theme mode settings */
 

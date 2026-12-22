@@ -1,4 +1,5 @@
 ---
+render_with_liquid: false
 title: Integrasi Wazuh ke Grafana — Unified SOC Dashboard dengan Plugin Data Source
 description: Panduan teknis mengintegrasikan Wazuh ke Grafana via plugin armanfeyzi-wazuh-datasource. Konfigurasi data source, UID wazuh, service account token, dan visualisasi alert, CVE, FIM, SCA dalam satu dashboard.
 categories: [Digital Independence, Monitoring]

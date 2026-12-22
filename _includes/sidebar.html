@@ -2,37 +2,94 @@
 
 <aside aria-label="Sidebar" id="sidebar" class="d-flex flex-column align-items-end">
   <header class="profile-wrapper">
-    <a href="{{ '/' | relative_url }}" id="avatar" class="rounded-circle">
+    <!-- mobile: the avatar is a plain link to the home page -->
+    <a href="{{ '/' | relative_url }}" id="avatar-home" class="rounded-circle" aria-label="Beranda">
       {%- if site.avatar != empty and site.avatar -%}
-        {%- capture avatar_url -%}
-          {% include media-url.html src=site.avatar %}
-        {%- endcapture -%}
-        <img src="{{- avatar_url -}}" width="112" height="112" alt="avatar" onerror="this.style.display='none'">
-      {%- endif -%}
+          {%- capture avatar_url -%}
+            {% include media-url.html src=site.avatar %}
+          {%- endcapture -%}
+          <img src="{{- avatar_url -}}" width="112" height="112" alt="Logo {{ site.title | escape }}" decoding="async" onerror="this.style.display='none'">
+        {%- endif -%}
     </a>
 
+    <!-- desktop: the avatar opens a grid dropdown with the theme mode and contact links -->
+    <div class="profile-menu dropdown">
+      <button
+        type="button"
+        id="avatar"
+        class="rounded-circle"
+        data-bs-toggle="dropdown"
+        data-bs-popper-config='{"strategy":"fixed"}'
+        aria-expanded="false"
+        aria-haspopup="true"
+        aria-controls="profile-dropdown"
+        aria-label="Menu profil"
+      >
+        {%- if site.avatar != empty and site.avatar -%}
+          {%- capture avatar_url -%}
+            {% include media-url.html src=site.avatar %}
+          {%- endcapture -%}
+          <img src="{{- avatar_url -}}" width="112" height="112" alt="Logo {{ site.title | escape }}" decoding="async" onerror="this.style.display='none'">
+        {%- endif -%}
+      </button>
+
+      <div id="profile-dropdown" class="dropdown-menu" aria-labelledby="avatar">
+        {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
+          <div class="grid-section">
+            <p class="grid-heading">Tampilan</p>
+            <div class="grid">
+              <button class="dropdown-item" type="button" data-theme-mode="light">
+                <span class="tile-icon"><i class="fa-regular fa-sun" aria-hidden="true"></i></span>
+                <span class="tile-label">{{- site.data.locales[lang].theme.light -}}</span>
+              </button>
+              <button class="dropdown-item" type="button" data-theme-mode="dark">
+                <span class="tile-icon"><i class="fa-regular fa-moon" aria-hidden="true"></i></span>
+                <span class="tile-label">{{- site.data.locales[lang].theme.dark -}}</span>
+              </button>
+              <button class="dropdown-item" type="button" data-theme-mode="system">
+                <span class="tile-icon"><i class="fa-solid fa-display" aria-hidden="true"></i></span>
+                <span class="tile-label">{{- site.data.locales[lang].theme.system -}}</span>
+              </button>
+            </div>
+          </div>
+        {% endunless %}
+
+        {% if site.data.contact.size > 0 %}
+          <div class="grid-section">
+            <p class="grid-heading">Tautan</p>
+            <div class="grid">
+              {% for entry in site.data.contact %}
+                {% include contact-link.html entry=entry variant='tile' %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+      <!-- #profile-dropdown -->
+    </div>
+
     <a class="site-title d-block" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
+    <p class="site-subtitle mb-0">{{ site.tagline }}</p>
   </header>
   <!-- .profile-wrapper -->
 
-  <nav class="flex-column flex-grow-1 w-100 ps-0">
+  <nav class="flex-column flex-grow-1 w-100 ps-0" aria-label="Navigasi utama">
     <ul class="nav">
       <!-- home -->
       <li class="nav-item{% if page.layout == 'home' %}{{ " active" }}{% endif %}">
-        <a href="{{ '/' | relative_url }}" class="nav-link">
-          <i class="fa-fw fas fa-home"></i>
-          <span>{{ site.data.locales[include.lang].tabs.home | upcase }}</span>
+        <a href="{{ '/' | relative_url }}" class="nav-link" title="{{ site.data.locales[include.lang].tabs.home }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>
+          <i class="fa-fw fas fa-home" aria-hidden="true"></i>
+          <span>{{ site.data.locales[include.lang].tabs.home }}</span>
         </a>
       </li>
       <!-- the real tabs -->
       {% for tab in site.tabs %}
         <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
-          <a href="{{ tab.url | relative_url }}" class="nav-link">
-            <i class="fa-fw {{ tab.icon }}"></i>
-            {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
+          {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
+          <a href="{{ tab.url | relative_url }}" class="nav-link" title="{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>
+            <i class="fa-fw {{ tab.icon }}" aria-hidden="true"></i>
 
-            <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
+            <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title }}</span>
           </a>
         </li>
         <!-- .nav-item -->
@@ -88,58 +145,10 @@
         </ul>
       </div>
 
-      {% if site.data.contact.size > 0 %}
-        <span class="icon-border"></span>
-      {% endif %}
     {% endunless %}
 
     {% for entry in site.data.contact %}
-      {%- assign url = null -%}
-
-      {% case entry.type %}
-        {% when 'github', 'twitter' %}
-          {%- unless site[entry.type].username -%}
-            {%- continue -%}
-          {%- endunless -%}
-          {%- capture url -%}
-            https://{{ entry.type }}.com/{{ site[entry.type].username }}
-          {%- endcapture -%}
-        {% when 'email' %}
-          {%- unless site.social.email -%}
-            {%- continue -%}
-          {%- endunless -%}
-          {%- assign email = site.social.email | split: '@' -%}
-          {%- capture url -%}
-            javascript:void(location.href = 'mailto:' + ['{{ email[0] }}','{{ email[1] }}'].join('@'))
-          {%- endcapture -%}
-        {% when 'rss' %}
-          {% assign url = '/feed.xml' | relative_url %}
-        {% else %}
-          {% assign url = entry.url %}
-      {% endcase %}
-
-      {% if url %}
-        <a
-          href="{{ url }}"
-          aria-label="{{ entry.type }}"
-          {% assign link_types = '' %}
-
-          {% unless entry.noblank %}
-            target="_blank"
-            {% assign link_types = 'noopener noreferrer' %}
-          {% endunless %}
-
-          {% if entry.type == 'mastodon' %}
-            {% assign link_types = link_types | append: ' me' | strip %}
-          {% endif %}
-
-          {% unless link_types == empty %}
-            rel="{{ link_types }}"
-          {% endunless %}
-        >
-          <i class="{{ entry.icon }}"></i>
-        </a>
-      {% endif %}
+      {% include contact-link.html entry=entry variant='icon' %}
     {% endfor %}
   </div>
   <!-- .sidebar-bottom -->

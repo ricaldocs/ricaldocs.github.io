@@ -241,14 +241,7 @@ main {
 
   ::marker {
     color: var(--text-muted-color);
-  }
-
-  .table-wrapper > table {
-    @include bp.lg {
-      min-width: 70%;
-    }
-  }
-} /* .content */
+  }} /* .content */
 
 .tag:hover {
   @extend %tag-hover;
@@ -455,10 +448,6 @@ mjx-container {
 
   @include mx.pl-pr(0);
 
-  @include bp.lt(bp.get(lg)) {
-    @include mx.slide;
-  }
-
   @include bp.lg {
     margin-left: v.$sidebar-width;
   }
@@ -516,5 +505,21 @@ mjx-container {
 
   > :not(script) {
     margin-top: 3rem;
+  }
+}
+
+/* Konten tidak boleh melebar melewati layar */
+#main-content {
+  overflow-wrap: break-word;
+
+  img,
+  video,
+  iframe,
+  mjx-container {
+    max-width: 100%;
+  }
+
+  mjx-container {
+    overflow-x: auto;
   }
 }

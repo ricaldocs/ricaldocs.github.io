@@ -2,6 +2,31 @@
   color-scheme: dark;
 
   /* Material You (M3) Dark - Clean 2D Flat */
+  /* Material 3 color roles (dark) */
+  --md-primary: #d0bcff;
+  --md-on-primary: #381e72;
+  --md-primary-container: #4f378b;
+  --md-on-primary-container: #eaddff;
+  --md-secondary-container: #4a4458;
+  --md-on-secondary-container: #e8def8;
+  --md-tertiary-container: #633b48;
+  --md-on-tertiary-container: #ffd8e4;
+  --md-surface: #141218;
+  --md-on-surface: #e6e0e9;
+  --md-on-surface-variant: #cac4d0;
+  --md-surface-container-lowest: #0f0d13;
+  --md-surface-container-low: #1d1b20;
+  --md-surface-container: #211f26;
+  --md-surface-container-high: #2b2930;
+  --md-surface-container-highest: #36343b;
+  --md-outline: #938f99;
+  --md-outline-variant: #49454f;
+  --md-error: #f2b8b5;
+  --md-error-container: #8c1d18;
+  --md-hover: rgb(230 224 233 / 8%);
+  --md-pressed: rgb(230 224 233 / 12%);
+  --md-scrim: rgb(0 0 0 / 52%);
+
   /* Framework color */
   --main-bg: #141218;
   --mask-bg: #2b2930;

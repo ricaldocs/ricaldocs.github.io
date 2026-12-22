@@ -81,7 +81,7 @@ post:
 # Referensi: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
-    strftime: "%b %e, %Y"
+    strftime: "%-d %b %Y"
     dayjs: "ll"
   archives:
     strftime: "%b"

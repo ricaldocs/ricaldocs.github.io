@@ -5,7 +5,6 @@
 
 $btn-border-width: 3px;
 $btn-mb: 0.5rem;
-$sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
 
 #sidebar {
   @include mx.pl-pr(0);
@@ -28,17 +27,6 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     display: none;
   }
 
-  @include bp.lt(bp.get(lg)) {
-    @include mx.slide;
-
-    transform: translateX(-#{v.$sidebar-width}); /* hide */
-    -webkit-transform: translateX(-#{v.$sidebar-width});
-
-    [#{$sidebar-display}] & {
-      transform: translateX(0);
-    }
-  }
-
   @include bp.xxxl {
     width: v.$sidebar-width-large;
   }
@@ -53,14 +41,23 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     @extend %sidebar-links;
   }
 
-  #avatar {
+  #avatar,
+  #avatar-home {
     display: block;
     width: 6.5rem;
     height: 6.5rem;
+    padding: 0;
     overflow: hidden;
+    cursor: pointer;
+    background: none;
     border: 2px solid var(--avatar-border-color);
     box-shadow: none;
     transform: translateZ(0); /* fixed the zoom in Safari */
+
+    &:focus-visible {
+      outline: 2px solid var(--sidebar-active-color);
+      outline-offset: 2px;
+    }
 
     @include bp.sm {
       width: 7rem;
@@ -180,6 +177,30 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
     }
   }
 
+  @-webkit-keyframes menu-pop {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes menu-pop {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
   .sidebar-bottom {
     padding-left: 2rem;
     padding-right: 1rem;
@@ -254,30 +275,6 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
         }
       }
 
-      @-webkit-keyframes menu-pop {
-        from {
-          opacity: 0;
-          translate: 0 0.5rem;
-        }
-
-        to {
-          opacity: 1;
-          translate: 0 0;
-        }
-      }
-
-      @keyframes menu-pop {
-        from {
-          opacity: 0;
-          translate: 0 0.5rem;
-        }
-
-        to {
-          opacity: 1;
-          translate: 0 0;
-        }
-      }
-
       + .dropdown-menu {
         background-color: var(--menu-bg);
         border: 1px solid var(--menu-border-color);
@@ -328,24 +325,149 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
       }
     }
 
-    .icon-border {
-      @extend %no-cursor;
-      @include mx.ml-mr(0.6rem);
-
-      background-color: var(--sidebar-btn-color);
-      content: '';
-      width: $btn-border-width;
-      height: $btn-border-width;
-      border-radius: 50%;
-      margin-bottom: $btn-mb;
-    }
   } /* .sidebar-bottom */
-} /* #sidebar */
 
-[#{$sidebar-display}] {
-  #main-wrapper {
-    @include bp.lt(bp.get(lg)) {
-      transform: translateX(v.$sidebar-width);
+  /*
+   * Dropdown opened from the avatar (desktop only): a grid of tiles for the
+   * theme mode and the contact links, like an app launcher.
+   * On mobile the original avatar link + `.sidebar-bottom` row are used instead.
+   */
+  .profile-menu {
+    position: relative;
+    width: -webkit-fit-content;
+    width: -moz-fit-content;
+    width: fit-content;
+
+    .dropdown-menu {
+      width: 18rem;
+      max-width: calc(100vw - 1rem);
+      margin: 0.5rem 0 0;
+      padding: 0.75rem;
+      background-color: var(--menu-bg);
+      border: 1px solid var(--menu-border-color);
+      box-shadow: none;
+      border-radius: v.$radius-lg;
+
+      &.show {
+        display: block;
+        -webkit-animation: menu-pop 0.2s ease-out;
+        animation: menu-pop 0.2s ease-out;
+      }
+
+      .grid-section + .grid-section {
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--menu-border-color);
+      }
+
+      .grid-heading {
+        margin: 0.25rem 0.5rem 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--sidebar-muted-color);
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.25rem;
+      }
+
+      .dropdown-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 0.25rem;
+        border-radius: v.$radius-md;
+        color: var(--sidebar-muted-color);
+        font-size: 0.75rem;
+        line-height: 1.25;
+        text-align: center;
+        white-space: normal;
+
+        .tile-icon {
+          position: relative;
+          display: grid;
+          place-items: center;
+          flex: none;
+          width: 3rem;
+          height: 3rem;
+          font-size: 1.15rem;
+          border-radius: 50%;
+          background-color: var(--sidebar-btn-bg);
+          transition: background-color 0.2s ease-in-out;
+
+          i {
+            line-height: 1;
+          }
+        }
+
+        .tile-label {
+          display: -webkit-box;
+          max-width: 100%;
+          overflow: hidden;
+          overflow-wrap: anywhere;
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+          -webkit-box-orient: vertical;
+        }
+
+        &.active {
+          font-weight: 600;
+          color: var(--menu-active-color);
+          background-color: transparent; /* beats Bootstrap's blue .dropdown-item.active */
+
+          .tile-icon {
+            background-color: var(--menu-highlight-bg);
+            color: var(--menu-active-color);
+
+            &::after {
+              content: '\f00c';
+              font: var(--fa-font-solid);
+              font-size: 0.5rem;
+              position: absolute;
+              right: -0.1rem;
+              bottom: -0.1rem;
+              display: grid;
+              place-items: center;
+              width: 1rem;
+              height: 1rem;
+              border-radius: 50%;
+              color: var(--menu-bg);
+              background-color: var(--menu-active-color);
+            }
+          }
+        }
+
+        &:active,
+        &:hover,
+        &:focus-visible {
+          background-color: var(--menu-highlight-bg);
+          color: var(--menu-active-color);
+        }
+      }
+    }
+  } /* .profile-menu */
+
+  /* desktop: avatar dropdown; mobile: avatar link + bottom row */
+  .profile-menu {
+    display: none;
+  }
+
+  @include bp.lg {
+    #avatar-home,
+    .sidebar-bottom {
+      display: none !important; /* beats Bootstrap's .d-flex */
+    }
+
+    .profile-menu {
+      display: block;
     }
   }
-}
+} /* #sidebar */

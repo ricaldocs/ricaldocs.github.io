@@ -1,0 +1,23 @@
+<!-- Navigasi bawah mengambang (mobile) -->
+<nav id="bottom-nav" aria-label="Navigasi bawah">
+  <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>
+    <i class="fas fa-home fa-fw" aria-hidden="true"></i><span>{{ site.data.locales[include.lang].tabs.home }}</span>
+  </a>
+  {% for tab in site.tabs %}
+    {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
+    <a href="{{ tab.url | relative_url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>
+      <i class="{{ tab.icon }} fa-fw" aria-hidden="true"></i><span>{{ site.data.locales[include.lang].tabs[tab_name] | default: tab.title }}</span>
+    </a>
+  {% endfor %}
+  <button type="button" id="sidebar-trigger" aria-controls="sidebar" aria-expanded="false">
+    {%- if site.avatar != empty and site.avatar -%}
+      {%- capture avatar_url -%}
+        {% include media-url.html src=site.avatar %}
+      {%- endcapture -%}
+      <i class="nav-avatar" aria-hidden="true"><img src="{{- avatar_url -}}" width="72" height="72" alt="" decoding="async" onerror="this.style.display='none'"></i>
+    {%- else -%}
+      <i class="fas fa-ellipsis fa-fw" aria-hidden="true"></i>
+    {%- endif -%}
+    <span>Menu</span>
+  </button>
+</nav>
