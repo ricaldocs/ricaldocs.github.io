@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: 文章
   category: 分类
   tag: 标签
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: 首页
   categories: 分类
   tags: 标签
   archives: 归档
   about: 关于
 
-# the text displayed in the search bar & search results
 search:
   hint: 搜索
   cancel: 取消
@@ -28,13 +21,11 @@ panel:
   toc: 文章内容
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: 本文由作者按照 :LICENSE_NAME 进行授权
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: 保留部分权利。
   verbose: >-
     除非另有说明，本网站上的博客文章均由作者按照知识共享署名 4.0 国际 (CC BY 4.0) 许可协议进行授权。
@@ -52,8 +43,6 @@ theme:
   light: 浅色
   dark: 深色
   system: 跟随系统
-
-# ----- Posts related labels -----
 
 post:
   written_by: 作者
@@ -76,14 +65,11 @@ post:
       title: 分享链接
       succeed: 链接已复制！
 
-# Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%Y/%m/%d"
     dayjs: "YYYY/MM/DD"
 
-# categories page
 categories:
   category_measure: 个分类
   post_measure: 篇文章

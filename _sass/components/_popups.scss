@@ -1,8 +1,6 @@
 @use '../abstracts/variables' as v;
 @use '../abstracts/breakpoints' as bp;
 @use '../abstracts/placeholders';
-
-/* PWA update popup */
 #notification {
   @-webkit-keyframes popup {
     from {

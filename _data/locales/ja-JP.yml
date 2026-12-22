@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: 投稿
   category: カテゴリー
   tag: タグ
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: ホーム
   categories: カテゴリー
   tags: タグ
   archives: アーカイブ
   about: このサイトについて
 
-# the text displayed in the search bar & search results
 search:
   hint: 検索
   cancel: キャンセル
@@ -28,13 +21,11 @@ panel:
   toc: コンテンツ
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: この投稿は投稿者によって :LICENSE_NAME の下でライセンスされています。
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: Some rights reserved.
   verbose: >-
     Except where otherwise noted, the blog posts on this site are licensed
@@ -53,8 +44,6 @@ theme:
   light: ライト
   dark: ダーク
   system: システム
-
-# ----- Posts related labels -----
 
 post:
   written_by: 投稿者
@@ -77,14 +66,11 @@ post:
       title: リンクをコピー
       succeed: リンクをコピーしました
 
-# Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%Y/%m/%d"
     dayjs: "YYYY/MM/DD"
 
-# categories page
 categories:
   category_measure: カテゴリー
   post_measure: 投稿

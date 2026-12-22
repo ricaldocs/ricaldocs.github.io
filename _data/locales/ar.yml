@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: منشور
   category: فئة
   tag: وسم
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: الرئيسية
   categories: الفئات
   tags: الوسوم
   archives: الأرشيف
   about: حول
 
-# the text displayed in the search bar & search results
 search:
   hint: بحث
   cancel: إلغاء
@@ -28,13 +21,11 @@ panel:
   toc: محتويات
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: هذا المنشور تحت ترخيص :LICENSE_NAME بواسطة المؤلف.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: بعض الحقوق محفوظة.
   verbose: >-
     ما لم يذكر خلاف ذلك ، يتم ترخيص منشورات المدونة على هذا الموقع
@@ -53,8 +44,6 @@ theme:
   light: فاتح
   dark: داكن
   system: النظام
-
-# ----- Posts related labels -----
 
 post:
   written_by: بواسطة
@@ -77,8 +66,6 @@ post:
       title: أنسخ الرابط
       succeed: تم نسخ الرابط بنجاح!
 
-# Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%b %e, %Y"
@@ -87,7 +74,6 @@ df:
     strftime: "%b"
     dayjs: "MMM"
 
-# categories page
 categories:
   category_measure:
     singular: فئة

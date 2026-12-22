@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: Δημοσίευση
   category: Κατηγορία
   tag: Ετικέτα
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: Home
   categories: Κατηγορίες
   tags: Ετικέτες
   archives: Αρχεία
   about: Σχετικά
 
-# the text displayed in the search bar & search results
 search:
   hint: αναζήτηση
   cancel: Ακύρωση
@@ -28,13 +21,11 @@ panel:
   toc: Περιεχόμενα
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: Η δημοσίευση αυτή βρίσκεται υπο την άδεια :LICENSE_NAME Greekforce1821.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: Ορισμένα δικαιώματα reserved.
   verbose: >-
     Εκτός αλλού ή οπουδήποτε αλλού, τα blog posts σε αυτήν την σελίδα βρίσκονται υπο την άδεια
@@ -53,8 +44,6 @@ theme:
   light: Φωτεινό
   dark: Σκοτεινό
   system: Σύστημα
-
-# ----- Posts related labels -----
 
 post:
   written_by: Από
@@ -77,8 +66,6 @@ post:
       title: Αντιγραφή συνδέσμου
       succeed: Η διεύθυνση αντιγράφθηκε με επιτυχία!
 
-# Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%b %e, %Y"
@@ -87,7 +74,6 @@ df:
     strftime: "%b"
     dayjs: "MMM"
 
-# categories page
 categories:
   category_measure:
     singular: Κατηγορία

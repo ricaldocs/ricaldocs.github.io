@@ -1,7 +1,3 @@
-/**
- * TOC button, topbar and popup for mobile devices
- */
-
 const $tocBar = document.getElementById('toc-bar');
 const $soloTrigger = document.getElementById('toc-solo-trigger');
 const $triggers = document.getElementsByClassName('toc-trigger');
@@ -22,7 +18,7 @@ export class TocMobile {
     orderedList: false,
     scrollSmooth: false,
     collapseDepth: 4,
-    headingsOffset: 144 // top bar + bar daftar isi
+    headingsOffset: 144
   };
 
   static initBar() {

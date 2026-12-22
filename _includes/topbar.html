@@ -1,5 +1,3 @@
-<!-- The Top Bar -->
-
 <header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar">
   <div
     id="topbar"
@@ -19,7 +17,6 @@
     <nav id="breadcrumb" aria-label="Breadcrumb">
       {% assign paths = page.url | split: '/' %} {% if paths.size == 0 or
       page.layout == 'home' %}
-      <!-- index page -->
       <span>{{ site.data.locales[include.lang].tabs.home | capitalize }}</span>
 
       {% else %} {% for item in paths %} {% if forloop.first %}
@@ -45,7 +42,6 @@
       </span>
       {% endif %} {% endfor %} {% endif %}
     </nav>
-    <!-- endof #breadcrumb -->
     <div id="topbar-title">
       {% if page.layout == 'home' %} {{- site.data.locales[include.lang].title |
       default: site.title -}} {% elsif page.collection == 'tabs' or page.layout

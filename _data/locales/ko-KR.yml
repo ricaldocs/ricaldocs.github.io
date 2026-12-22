@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: 포스트
   category: 카테고리
   tag: 태그
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: 홈
   categories: 카테고리
   tags: 태그
   archives: 아카이브
   about: 정보
 
-# the text displayed in the search bar & search results
 search:
   hint: 검색
   cancel: 취소
@@ -28,13 +21,11 @@ panel:
   toc: 바로가기
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: 이 기사는 저작권자의 :LICENSE_NAME 라이센스를 따릅니다.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: 일부 권리 보유
   verbose: >-
     명시되지 않는 한 이 사이트의 블로그 게시물은 작성자의
@@ -53,8 +44,6 @@ theme:
   light: 라이트
   dark: 다크
   system: 시스템
-
-# ----- Posts related labels -----
 
 post:
   written_by: By
@@ -77,14 +66,11 @@ post:
       title: 링크 복사하기
       succeed: 링크가 복사되었습니다!
 
-# Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%Y/%m/%d"
     dayjs: "YYYY/MM/DD"
 
-# categories page
 categories:
   category_measure: 카테고리
   post_measure: 포스트

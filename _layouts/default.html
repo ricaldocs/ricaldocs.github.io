@@ -6,8 +6,6 @@ layout: compress
 
 {% include origin-type.html %} {% include lang.html %}
 
-<!-- `site.alt_lang` can specify a language different from the UI -->
-<!-- prettier-ignore -->
 <html
   lang="{{ page.lang | default: site.alt_lang | default: site.lang }}"
   {% if site.theme_mode == 'light' or site.theme_mode == 'dark' -%}
@@ -36,7 +34,6 @@ layout: compress
 
           {% include_cached search-results.html lang=lang %}
 
-          <!-- panel -->
           <aside aria-label="Panel" id="panel-wrapper" class="col-xl-3 ps-2 text-muted">
             <div id="panel-search">
               <search id="search" class="align-items-center ms-3 ms-lg-0">
@@ -78,7 +75,7 @@ layout: compress
               if (input.value) { input.value = ''; input.dispatchEvent(new Event('input')); }
               if (xl.matches) { document.getElementById('panel-search').appendChild(search); }
               else if (wide.matches) { slot.appendChild(search); }
-              else { cancel.parentNode.insertBefore(search, cancel); } // mobile: tanpa panel kanan
+              else { cancel.parentNode.insertBefore(search, cancel); }
             }
             document.addEventListener('DOMContentLoaded', place);
             wide.addEventListener('change', place);
@@ -91,7 +88,6 @@ layout: compress
         </script>
 
         <div class="row">
-          <!-- tail -->
           <div id="tail-wrapper" class="col-12 col-lg-11 col-xl-9 px-md-4">
             {% for _include in layout.tail_includes %}
               {% assign _include_path = _include | append: '.html' %}
@@ -117,8 +113,6 @@ layout: compress
     {% if site.pwa.enabled %}
       {% include_cached notification.html lang=lang %}
     {% endif %}
-
-    <!-- Embedded scripts -->
 
     {% for _include in layout.script_includes %}
       {% assign _include_path = _include | append: '.html' %}

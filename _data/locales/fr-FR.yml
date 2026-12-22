@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: Post
   category: Catégorie
   tag: Tag
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: Accueil
   categories: Catégories
   tags: Tags
   archives: Archives
   about: À propos
 
-# the text displayed in the search bar & search results
 search:
   hint: recherche
   cancel: Annuler
@@ -28,13 +21,11 @@ panel:
   toc: Contenu
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: Cet article est sous licence :LICENSE_NAME par l'auteur.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/deed.fr
 
-  # Displayed in the footer
   brief: Certains droits réservés.
   verbose: >-
     Sauf mention contraire, les articles de ce site sont publiés
@@ -53,8 +44,6 @@ theme:
   light: Clair
   dark: Sombre
   system: Système
-
-# ----- Posts related labels -----
 
 post:
   written_by: Par
@@ -77,7 +66,6 @@ post:
       title: Copier le lien
       succeed: Lien copié avec succès !
 
-# categories page
 categories:
   category_measure: catégories
   post_measure: posts

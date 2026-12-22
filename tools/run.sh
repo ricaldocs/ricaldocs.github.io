@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-#
-# Run jekyll serve and then launch the site
 
 prod=false
 command="bundle exec jekyll s -l"

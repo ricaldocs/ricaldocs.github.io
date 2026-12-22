@@ -1,4 +1,5 @@
 ---
+description: "Tentang Ricaldocs dan penulisnya, Risnanda Pascal: dokumentasi teknis self-hosted, privasi, dan keamanan siber."
 # the default layout is 'page'
 icon: fas fa-info-circle
 order: 4

@@ -1,16 +1,12 @@
-/* sidebar */
-
-$sidebar-width: 232px !default; /* the basic width */
-$sidebar-width-large: 248px !default; /* screen width: >= 1650px */
+$sidebar-width: 232px !default;
+$sidebar-width-large: 248px !default;
 $sb-btn-gap: 0.8rem !default;
 $sb-btn-gap-lg: 1rem !default;
-
-/* other framework sizes */
 
 $topbar-height: 4rem !default;
 $search-max-width: 280px !default;
 $footer-height: 5rem !default;
-$footer-height-large: 6rem !default; /* screen width: < 850px */
+$footer-height-large: 6rem !default;
 $main-content-max-width: 1250px !default;
 $radius-xs: 4px !default;
 $radius-sm: 8px !default;
@@ -19,21 +15,15 @@ $radius-lg: 16px !default;
 $radius-xl: 28px !default;
 $back2top-size: 3.5rem !default;
 
-/* syntax highlight */
-
 $code-font-size: 0.85rem !default;
 $code-header-height: 2.25rem !default;
 $code-dot-size: 0.75rem !default;
 $code-dot-gap: 0.5rem !default;
 $code-icon-width: 1.75rem !default;
 
-/* fonts */
-
 $font-family-base: Roboto, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', 'Noto Sans', 'Microsoft Yahei', Arial, sans-serif !default;
 $font-family-heading: $font-family-base !default;
 
-/* Theme mode settings */
-
-$theme-attr: 'data-bs-theme'; /* the attribute used to indicate the resolved theme */
+$theme-attr: 'data-bs-theme';
 $theme-options: light, dark;
-$theme: null !default; /* set by Jekyll site configuration */
+$theme: null !default;

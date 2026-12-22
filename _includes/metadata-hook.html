@@ -1,1 +1,6 @@
-<!-- A placeholder to allow defining custom metadata -->
+
+{%- if page.url == '/' or page.url == '/about/' -%}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","@id":{{ '/about/#penulis' | absolute_url | jsonify }},"name":{{ site.social.name | jsonify }},"url":{{ '/about/' | absolute_url | jsonify }},"sameAs":{{ site.social.links | jsonify }}}
+  </script>
+{%- endif -%}

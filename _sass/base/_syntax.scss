@@ -6,7 +6,7 @@
 .highlighter-rouge {
   color: var(--highlighter-rouge-color);
   margin-top: 0.5rem;
-  margin-bottom: 1.2em; /* Override BS Inline-code style */
+  margin-bottom: 1.2em;
 }
 
 .highlight {
@@ -40,8 +40,8 @@
       }
 
       pre {
-        overflow: visible; /* Fixed iOS safari overflow-x */
-        word-break: normal; /* Fixed iOS safari linenos code break */
+        overflow: visible;
+        word-break: normal;
       }
     }
   }
@@ -55,7 +55,7 @@
     -ms-user-select: none;
     user-select: none;
   }
-} /* .highlight */
+}
 
 code {
   -webkit-hyphens: none;
@@ -96,11 +96,6 @@ code {
 
 td.rouge-code {
   @extend %code-snippet-padding;
-
-  /*
-    Prevent some browser extends from
-    changing the URL string of code block.
-  */
   a {
     color: inherit !important;
     border-bottom: none !important;
@@ -143,16 +138,12 @@ div[class^='language-'] {
     border-bottom: 1px solid var(--language-border-color);
     border-top-left-radius: inherit;
     border-top-right-radius: inherit;
-
-    /* the label block */
     span {
       color: var(--code-header-text-color);
       line-height: v.$code-header-height;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-
-      /* label icon */
       i {
         font-size: 1rem;
         width: v.$code-icon-width;
@@ -165,18 +156,14 @@ div[class^='language-'] {
 
       @at-root [file] #{&} > i {
         position: relative;
-        top: 1px; /* center the file icon */
+        top: 1px;
       }
-
-      /* label text */
       &::after {
         content: attr(data-label-text);
         font-size: 0.85rem;
         font-weight: 600;
       }
     }
-
-    /* clipboard */
     button {
       @extend %cursor-pointer;
 
@@ -237,7 +224,7 @@ div[class^='language-'] {
       }
 
       span {
-        margin-left: v.$code-icon-width * -1; // center the label text
+        margin-left: v.$code-icon-width * -1;
         max-width: calc(
           100% - $dot-margin - (v.$code-dot-gap + v.$code-dot-size) * 3 -
             v.$code-icon-width * 4
@@ -252,8 +239,6 @@ div[class^='language-'] {
     border-top-right-radius: 0;
   }
 }
-
-/* Hide line numbers for default, console, and terminal code snippets */
 div {
   &.nolineno,
   &.language-plaintext,

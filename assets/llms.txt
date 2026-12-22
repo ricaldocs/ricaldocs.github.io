@@ -1,0 +1,19 @@
+---
+permalink: /llms.txt
+sitemap: false
+---
+# {{ site.title }}
+
+> {{ site.description | strip }}
+
+Bahasa: Indonesia. Penulis: {{ site.social.name }} ({{ site.social.links[0] }}).
+
+## Halaman utama
+
+- [Tentang]({{ '/about/' | absolute_url }})
+- [Arsip]({{ '/archives/' | absolute_url }})
+- [Umpan Atom]({{ '/feed.xml' | absolute_url }})
+
+## Artikel
+{% for post in site.posts %}{% unless post.hidden %}
+- [{{ post.title }}]({{ post.url | absolute_url }}) ({{ post.last_modified_at | default: post.date | date: '%Y-%m-%d' }}): {{ post.description | strip_newlines }}{% endunless %}{% endfor %}

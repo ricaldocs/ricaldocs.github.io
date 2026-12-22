@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: Пост
   category: Категория
   tag: Тег
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: Главная
   categories: Категории
   tags: Теги
   archives: Архив
   about: О сайте
 
-# the text displayed in the search bar & search results
 search:
   hint: поиск
   cancel: Отмена
@@ -28,13 +21,11 @@ panel:
   toc: Содержание
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: Авторский пост защищен лицензией :LICENSE_NAME.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: Некоторые права защищены.
   verbose: >-
     Если не указано иное, авторские посты на этом сайте защищены лицензией Creative Commons Attribution 4.0 International (CC BY 4.0).
@@ -52,8 +43,6 @@ theme:
   light: Светлая
   dark: Темная
   system: Системная
-
-# ----- Posts related labels -----
 
 post:
   written_by: Автор
@@ -76,14 +65,11 @@ post:
       title: Скопировать ссылку
       succeed: Ссылка успешно скопирована!
 
-# Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%d.%m.%Y"
     dayjs: "DD.MM.YYYY"
 
-# categories page
 categories:
   category_measure:
     singular: категория

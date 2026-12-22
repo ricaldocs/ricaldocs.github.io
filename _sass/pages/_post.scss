@@ -65,7 +65,7 @@ header {
     span:last-child {
       @extend %text-sm;
     }
-  } /* .license-wrapper */
+  }
 
   .post-meta a:not(:hover) {
     @extend %link-underline;
@@ -110,8 +110,8 @@ header {
 
         @extend %cursor-pointer;
       }
-    } /* .share-icons */
-  } /* .share-wrapper */
+    }
+  }
 }
 
 .post-tail-bottom {
@@ -126,7 +126,6 @@ header {
 }
 
 .share-mastodon {
-  /* See: https://github.com/justinribeiro/share-to-mastodon#properties */
   --wc-stm-font-family: #{v.$font-family-base};
   --wc-stm-dialog-background-color: var(--menu-bg);
   --wc-stm-form-button-border: 1px solid var(--btn-border-color);
@@ -221,7 +220,7 @@ header {
     margin-top: 0.3rem;
     white-space: normal;
   }
-} /* .post-navigation */
+}
 
 @media (hover: hover) {
   .post-navigation {
@@ -253,8 +252,6 @@ header {
     opacity: 1;
   }
 }
-
-/* TOC panel */
 
 %top-cover {
   content: '';
@@ -291,8 +288,6 @@ header {
         padding: 0.4rem 0 0.4rem 1.25rem;
       }
     }
-
-    /* Overwrite TOC plugin style */
 
     .toc-link {
       display: block;
@@ -347,8 +342,6 @@ header {
     @extend %panel-border;
   }
 }
-
-/* --- TOC button, bar and popup in mobile/tablet --- */
 
 #toc-bar {
   position: -webkit-sticky;
@@ -449,8 +442,6 @@ header {
 @keyframes slide-out {
   @include slide-out;
 }
-
-/* --- Related Posts --- */
 
 #related-posts {
   > h3 {

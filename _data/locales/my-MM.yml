@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: ပို့စ်
   category: ကဏ္ဍ
   tag: နာမ(တက်ဂ်)
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: အဓိကစာမျက်နှာ
   categories: ကဏ္ဍများ
   tags: နာမ(တက်ဂ်)များ
   archives: မှတ်တမ်း​တိုက်
   about: အကြောင်းအရာ
 
-# the text displayed in the search bar & search results
 search:
   hint: ရှာဖွေမည်
   cancel: ဖျက်သိမ်းမည်
@@ -28,13 +21,11 @@ panel:
   toc: အကြောင်းအရာများ
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: ဤပို့စ်သည်စာရေးသူ၏ :LICENSE_NAME လိုင်စင်ရထားသည်။
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: မူပိုင်ခွင့်အချို့ကို လက်ဝယ်ထားသည်။
   verbose: >-
     အခြားမှတ်သားထားချက်များမှလွဲ၍ ဤဆိုက်ရှိ ဘလော့ဂ်ပို့စ်များသည် စာရေးသူ၏
@@ -53,8 +44,6 @@ theme:
   light: အလင်း
   dark: အမှောင်
   system: စနစ်
-
-# ----- Posts related labels -----
 
 post:
   written_by: ကရေးသားခဲ့သည်။
@@ -77,7 +66,6 @@ post:
       title: လင့်ခ်ကို ကူးယူရန်
       succeed: လင့်ခ်ကို ကူးယူလိုက်ပြီ။
 
-# categories page
 categories:
   category_measure: ကဏ္ဍများ
   post_measure: ပို့စ်များ

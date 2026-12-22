@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: Inlägg #Post
   category: Kategori #Category
   tag: Tagga #Tag
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: Hem #Home
   categories: Kategorier #Categories
   tags: Taggar #Tags
   archives: Arkiv #Archives
   about: Om #About
 
-# the text displayed in the search bar & search results
 search:
   hint: sök
   cancel: Avbryt
@@ -28,13 +21,11 @@ panel:
   toc: Innehåll
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: Den här posten är publicerad under licensen :LICENSE_NAME av författaren.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: Vissa rättigheter är reserverade.
   verbose: >-
     Om inte annat anges är blogginläggen på denna webbplats licensierade
@@ -53,8 +44,6 @@ theme:
   light: Ljust
   dark: Mörkt
   system: System
-
-# ----- Posts related labels -----
 
 post:
   written_by: Av
@@ -77,8 +66,6 @@ post:
       title: Kopiera länk
       succeed: Länken har kopierats!
 
-# Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%b %e, %Y"
@@ -87,7 +74,6 @@ df:
     strftime: "%b"
     dayjs: "MMM"
 
-# categories page
 categories:
   category_measure:
     singular: kategori

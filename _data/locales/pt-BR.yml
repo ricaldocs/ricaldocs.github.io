@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: Post
   category: Categoria
   tag: Tag
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: Home
   categories: Categorias
   tags: Tags
   archives: Arquivos
   about: Sobre
 
-# the text displayed in the search bar & search results
 search:
   hint: Buscar
   cancel: Cancelar
@@ -28,13 +21,11 @@ panel:
   toc: Conteúdo
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: Esta postagem está licenciada sob :LICENSE_NAME pelo autor.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: Alguns direitos reservados.
   verbose: >-
     Exceto onde indicado de outra forma, as postagens do blog neste site são licenciadas sob a
@@ -53,8 +44,6 @@ theme:
   light: Claro
   dark: Escuro
   system: Sistema
-
-# ----- Posts related labels -----
 
 post:
   written_by: Por
@@ -77,7 +66,6 @@ post:
       title: Copie o link
       succeed: Link copiado com sucesso!
 
-# categories page
 categories:
   category_measure: categorias
   post_measure: posts

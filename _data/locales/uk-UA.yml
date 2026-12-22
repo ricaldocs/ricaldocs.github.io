@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: Публікація
   category: Категорія
   tag: Тег
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: Домашня сторінка
   categories: Категорії
   tags: Теги
   archives: Архів
   about: Про сайт
 
-# the text displayed in the search bar & search results
 search:
   hint: пошук
   cancel: Скасувати
@@ -28,13 +21,11 @@ panel:
   toc: Зміст
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: Публікація захищена ліцензією :LICENSE_NAME.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: Деякі права захищено.
   verbose: >-
     Публікації на сайті захищено ліцензією Creative Commons Attribution 4.0 International (CC BY 4.0),
@@ -53,8 +44,6 @@ theme:
   light: Світла
   dark: Темна
   system: Системна
-
-# ----- Posts related labels -----
 
 post:
   written_by: Автор
@@ -77,7 +66,6 @@ post:
       title: Скопіювати посилання
       succeed: Посилання успішно скопійовано!
 
-# categories page
 categories:
   category_measure: категорії
   post_measure: публікації

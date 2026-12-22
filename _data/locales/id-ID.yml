@@ -1,22 +1,15 @@
-# Teks tata letak situs
-
-# ----- Label umum -----
-
 layout:
   post: Postingan
   category: Kategori
   tag: Tag
 
-# Tab di sidebar
 tabs:
-  # format: <nama_file_tanpa_ekstensi>: <nilai>
   home: Beranda
   categories: Kategori
   tags: Tag
   archives: Arsip
   about: Tentang
 
-# teks yang ditampilkan di bilah pencarian & hasil pencarian
 search:
   hint: cari dokumentasi
   cancel: Batal
@@ -28,16 +21,14 @@ panel:
   toc: Daftar Isi
 
 copyright:
-  # Ditampilkan di bagian bawah dokumen
   license:
     template: Dokumen ini dilisensikan di bawah :LICENSE_NAME oleh penulis.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Ditampilkan di footer
   brief: Sebagian hak cipta dilindungi undang-undang.
   verbose: >-
-    Kecuali dinyatakan secara eksplisit, seluruh konten dokumentasi pada situs ini 
+    Kecuali dinyatakan secara eksplisit, seluruh konten dokumentasi pada situs ini
     dilisensikan di bawah Lisensi Creative Commons Attribution 4.0 International (CC BY 4.0).
 
 meta: Didukung oleh tema :THEME pada platform :PLATFORM.
@@ -53,8 +44,6 @@ theme:
   light: Mode Terang
   dark: Mode Gelap
   system: Ikuti Sistem
-
-# ----- Label terkait dokumen -----
 
 post:
   written_by: Penulis
@@ -77,8 +66,6 @@ post:
       title: Salin tautan
       succeed: Tautan berhasil disalin!
 
-# Format tanggal dan waktu.
-# Referensi: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%-d %b %Y"
@@ -87,7 +74,6 @@ df:
     strftime: "%b"
     dayjs: "MMM"
 
-# halaman kategori
 categories:
   category_measure:
     singular: kategori

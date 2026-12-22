@@ -1,9 +1,3 @@
-/**
- * Set up image popup
- *
- * Dependencies: https://github.com/biati-digital/glightbox
- */
-
 const lightImages = '.popup:not(.dark)';
 const darkImages = '.popup:not(.light)';
 let selector = lightImages;

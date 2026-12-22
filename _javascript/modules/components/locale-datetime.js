@@ -1,10 +1,3 @@
-/**
- * Update month/day to locale datetime
- *
- * Requirement: <https://github.com/iamkun/dayjs>
- */
-
-/* A tool for locale datetime */
 class LocaleHelper {
   static datetimeAttr = 'datetime';
 
@@ -28,9 +21,8 @@ export function initLocaleDatetime() {
       elem.textContent = date.format(elem.dataset.df);
       delete elem.dataset.df;
 
-      // setup tooltips
       if ('bsToggle' in elem.dataset && elem.dataset.bsToggle === 'tooltip') {
-        // see: https://day.js.org/docs/en/display/format#list-of-localized-formats
+
         const tooltipText = date.format('llll');
         elem.dataset.bsTitle = tooltipText;
       }

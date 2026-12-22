@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: Post
   category: Categoria
   tag: Tag
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: Pagina principale
   categories: Categorie
   tags: Tags
   archives: Archivio
   about: Informazioni
 
-# the text displayed in the search bar & search results
 search:
   hint: ricerca
   cancel: Cancella
@@ -28,13 +21,11 @@ panel:
   toc: Contenuti
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: Questo post è sotto licenza :LICENSE_NAME a nome dell'autore.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: Alcuni diritti riservati.
   verbose: >-
     Eccetto quando esplicitamente menzionato, i post di questo blog sono da ritenersi sotto
@@ -52,8 +43,6 @@ theme:
   light: Chiaro
   dark: Scuro
   system: Sistema
-
-# ----- Posts related labels -----
 
 post:
   written_by: Da
@@ -76,8 +65,6 @@ post:
       title: Copia link
       succeed: Link copiato con successo!
 
-# Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%b %e, %Y"
@@ -86,7 +73,6 @@ df:
     strftime: "%b"
     dayjs: "MMM"
 
-# categories page
 categories:
   category_measure:
     singular: categoria

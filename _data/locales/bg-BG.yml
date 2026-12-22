@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: Публикация
   category: Категория
   tag: Таг
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: Начало
   categories: Категории
   tags: Тагове
   archives: Архив
   about: За мен
 
-# the text displayed in the search bar & search results
 search:
   hint: търси
   cancel: Отмени
@@ -28,13 +21,11 @@ panel:
   toc: Съдържание
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: Тази публикация е лицензирана под :LICENSE_NAME от автора.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: Някои права запазени.
   verbose: >-
     Освен ако не е посочено друго, публикациите в блога на този сайт са лицензирани
@@ -53,8 +44,6 @@ theme:
   light: Светла
   dark: Тъмна
   system: Системна
-
-# ----- Posts related labels -----
 
 post:
   written_by: Автор
@@ -77,7 +66,6 @@ post:
       title: Копирай линк
       succeed: Линкът е копиран успешно!
 
-# categories page
 categories:
   category_measure:
     singular: категория

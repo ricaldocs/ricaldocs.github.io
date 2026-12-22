@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: Bài viết
   category: Danh mục
   tag: Thẻ
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: Trang chủ
   categories: Các danh mục
   tags: Các thẻ
   archives: Lưu trữ
   about: Giới thiệu
 
-# the text displayed in the search bar & search results
 search:
   hint: tìm kiếm
   cancel: Hủy
@@ -28,13 +21,11 @@ panel:
   toc: Mục lục
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: Bài viết này được cấp phép bởi tác giả theo giấy phép :LICENSE_NAME.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: Một số quyền được bảo lưu.
   verbose: >-
     Trừ khi có ghi chú khác, các bài viết đăng trên trang này được cấp phép bởi tác giả theo giấy phép Creative Commons Attribution 4.0 International (CC BY 4.0).
@@ -52,8 +43,6 @@ theme:
   light: Sáng
   dark: Tối
   system: Hệ thống
-
-# ----- Posts related labels -----
 
 post:
   written_by: Viết bởi
@@ -76,7 +65,6 @@ post:
       title: Sao chép đường dẫn
       succeed: Đã sao chép đường dẫn thành công!
 
-# categories page
 categories:
   category_measure: danh mục
   post_measure: bài viết

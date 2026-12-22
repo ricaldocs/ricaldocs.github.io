@@ -1,22 +1,15 @@
-# The layout text of site in Pashto (Afghanistan)
-
-# ----- Commons label -----
-
 layout:
   post: لیکنه
   category: وېشنيزه
   tag: ټګ
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: کورپاڼه
   categories: وېشنيزې
   tags: ټګونه
   archives: آرشيف
   about: په اړه
 
-# the text displayed in the search bar & search results
 search:
   hint: لټون
   cancel: لغوه
@@ -28,13 +21,11 @@ panel:
   toc: منځپانګه
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: دا لیکنه د :LICENSE_NAME جواز لاندې د لیکوال له خوا خپره شوې ده.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: ځینې حقونه خوندي دي.
   verbose: >-
     تر هغه ځایه چې بل ډول نه وي یاد شوي، د دې سایټ لیکنې
@@ -53,8 +44,6 @@ theme:
   light: روښانه
   dark: تیاره
   system: سیستم
-
-# ----- Posts related labels -----
 
 post:
   written_by: لیکوال
@@ -77,8 +66,6 @@ post:
       title: لینک کاپي کړئ
       succeed: لینک بریالي کاپي شو!
 
-# Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%b %e, %Y"

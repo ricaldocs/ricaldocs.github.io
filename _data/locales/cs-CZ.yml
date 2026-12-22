@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: Příspěvek
   category: Kategorie
   tag: Štítek
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: Domů
   categories: Kategorie
   tags: Štítky
   archives: Archivy
   about: O mně
 
-# the text displayed in the search bar & search results
 search:
   hint: hledat
   cancel: Zrušit
@@ -28,13 +21,11 @@ panel:
   toc: Obsah
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: Tento příspěvek je licencován pod :LICENSE_NAME autorem.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: Některá práva vyhrazena.
   verbose: >-
     Pokud není uvedeno jinak, jsou příspěvky na tomto webu licencovány
@@ -53,8 +44,6 @@ theme:
   light: Světlý
   dark: Tmavý
   system: Systém
-
-# ----- Posts related labels -----
 
 post:
   written_by: Od
@@ -77,8 +66,6 @@ post:
       title: Kopírovat odkaz
       succeed: Zkopírováno!
 
-# Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%b %e, %Y"
@@ -87,7 +74,6 @@ df:
     strftime: "%b"
     dayjs: "MMM"
 
-# categories page
 categories:
   category_measure: kategorie
   post_measure:

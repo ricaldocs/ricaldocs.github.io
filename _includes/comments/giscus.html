@@ -1,12 +1,10 @@
-<!-- https://giscus.app/ -->
 <script>
   (function () {
     const themeMap = Theme.newThemeMap('light', 'dark_dimmed');
     const initTheme = themeMap[Theme.resolvedTheme];
 
     let lang = '{{ site.comments.giscus.lang | default: lang }}';
-    {%- comment -%} https://github.com/giscus/giscus/tree/main/locales {%- endcomment -%}
-    if (lang.length > 2 && !lang.startsWith('zh')) {
+        if (lang.length > 2 && !lang.startsWith('zh')) {
       lang = lang.slice(0, 2);
     }
 

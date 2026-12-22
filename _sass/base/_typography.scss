@@ -136,8 +136,6 @@ footer {
     margin-bottom: 0;
   }
 }
-
-/* fontawesome icons */
 i {
   &.far,
   &.fas {
@@ -223,10 +221,6 @@ main {
     border-bottom-style: none !important;
   }
 }
-
-/* --- Begin of Markdown table style --- */
-
-/* it will be created by Liquid */
 .table-wrapper {
   overflow-x: auto;
   margin-bottom: 1.5rem;
@@ -271,6 +265,6 @@ main {
           @extend %table-cell;
         }
       }
-    } /* tbody */
-  } /* table */
+    }
+  }
 }

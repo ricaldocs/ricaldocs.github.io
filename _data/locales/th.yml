@@ -1,22 +1,15 @@
-# The layout text of site
-
-# ----- Commons label -----
-
 layout:
   post: โพสต์
   category: หมวดหมู่
   tag: แท็ก
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: หน้าแรก
   categories: หมวดหมู่
   tags: แท็ก
   archives: คลังเก็บ
   about: เกี่ยวกับ
 
-# the text displayed in the search bar & search results
 search:
   hint: ค้นหา
   cancel: ยกเลิก
@@ -28,13 +21,11 @@ panel:
   toc: เนื้อหา
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: โพสต์นี้อยู่ภายใต้การอนุญาต :LICENSE_NAME โดยผู้เขียน
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: สงวนลิขสิทธิ์เป็นบางส่วน
   verbose: >-
     เว้นแต่ว่าจะระบุเป็นอย่างอื่น โพสต์บนเว็บไซต์นี้อยู่ภายใต้
@@ -53,8 +44,6 @@ theme:
   light: สว่าง
   dark: มืด
   system: ระบบ
-
-# ----- Posts related labels -----
 
 post:
   written_by: โดย
@@ -77,8 +66,6 @@ post:
       title: คัดลอกลิงก์
       succeed: คัดลอกลิงก์เรียบร้อยแล้ว!
 
-# Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%b %e, %Y"
@@ -87,7 +74,6 @@ df:
     strftime: "%b"
     dayjs: "MMM"
 
-# categories page
 categories:
   category_measure:
     singular: หมวดหมู่

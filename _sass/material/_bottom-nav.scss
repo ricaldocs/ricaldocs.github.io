@@ -47,8 +47,6 @@
         background: var(--md-hover);
       }
     }
-
-    /* foto profil sebagai tombol menu: lingkaran yang sama dengan ikon lain */
     .nav-avatar img {
       width: 2.25rem;
       height: 2.25rem;
@@ -63,8 +61,6 @@
         color: var(--md-on-secondary-container);
       }
     }
-
-    /* label hanya untuk pembaca layar */
     span {
       position: absolute;
       width: 1px;
@@ -78,8 +74,6 @@
       display: flex !important;
     }
   }
-
-  /* Kolom pencarian ringkas */
   #topbar search#search {
     height: 2.5rem;
     margin-left: 0.75rem !important;
@@ -104,14 +98,12 @@
   body:has(#search.d-flex) #bottom-nav {
     display: none;
   }
-
-  /* Sidebar menjadi bottom sheet: profil, tema, dan tautan */
   html #sidebar {
     top: auto;
     right: 0;
     bottom: $gap;
     left: 0;
-    z-index: 1040 !important; /* mengalahkan .z-2 dari sidebar.js */
+    z-index: 1040 !important;
     width: min(100% - 1rem, 30rem);
     height: auto;
     max-height: calc(100dvh - 2rem);
@@ -124,7 +116,6 @@
     transition:
       transform var(--md-dur-medium) var(--md-ease-decel),
       visibility var(--md-dur-medium);
-
 
     > nav {
       display: none;

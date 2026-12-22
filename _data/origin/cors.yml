@@ -1,7 +1,4 @@
-# Web Fonts
 webfonts: /assets/css/fonts.css
-
-# Libraries
 
 bootstrap:
   css: /assets/css/bootstrap.min.css

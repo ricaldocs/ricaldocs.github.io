@@ -1,8 +1,5 @@
 @mixin styles {
   color-scheme: dark;
-
-  /* Material You (M3) Dark - Clean 2D Flat */
-  /* Material 3 color roles (dark) */
   --md-primary: #d0bcff;
   --md-on-primary: #381e72;
   --md-primary-container: #4f378b;
@@ -26,13 +23,9 @@
   --md-hover: rgb(230 224 233 / 8%);
   --md-pressed: rgb(230 224 233 / 12%);
   --md-scrim: rgb(0 0 0 / 52%);
-
-  /* Framework color */
   --main-bg: #141218;
   --mask-bg: #2b2930;
   --main-border-color: #322f37;
-
-  /* Common color */
   --text-color: #e6e0e9;
   --text-muted-color: #cac4d0;
   --text-muted-highlight-color: #f3edf7;
@@ -62,8 +55,6 @@
   --menu-shadow-color: transparent;
   --menu-active-color: #eaddff;
   --menu-highlight-bg: #4f378b;
-
-  /* Sidebar */
   --site-title-color: #f3edf7;
   --site-subtitle-color: #cac4d0;
   --sidebar-bg: #1d1b20;
@@ -74,21 +65,15 @@
   --sidebar-btn-bg: #2b2930;
   --sidebar-btn-color: #cac4d0;
   --avatar-border-color: #3b3842;
-
-  /* Topbar */
   --topbar-bg: #141218;
   --topbar-text-color: #e6e0e9;
   --search-bg: #211f26;
   --search-border-color: transparent;
   --search-icon-color: #cac4d0;
   --input-focus-border-color: #d0bcff;
-
-  /* Home page */
   --post-list-text-color: #cac4d0;
   --btn-patinator-text-color: #cac4d0;
   --btn-paginator-hover-color: #4f378b;
-
-  /* Posts */
   --toc-highlight: #d0bcff;
   --toc-popup-border-color: #3b3842;
   --tag-hover: #4f378b;
@@ -113,24 +98,16 @@
   --prompt-warning-icon-color: #fbbc04;
   --prompt-danger-bg: #3b1619;
   --prompt-danger-icon-color: #f2b8b5;
-
-  /* Tags */
   --tag-border: #3b3842;
   --tag-shadow: transparent;
   --search-tag-bg: #211f26;
   --dash-color: #3b3842;
-
-  /* Categories */
   --categories-border: #322f37;
   --categories-hover-bg: #4f378b;
   --categories-icon-hover-color: #eaddff;
-
-  /* Archive */
   --timeline-color: #322f37;
   --timeline-node-bg: #d0bcff;
   --timeline-year-dot-color: #141218;
-
-  /* Code highlight colors */
   --language-border-color: #322f37;
   --highlight-bg-color: #1d1b20;
   --highlighter-rouge-color: #d0bcff;
@@ -151,8 +128,6 @@
   #disqus_thread {
     color-scheme: none;
   }
-
-  /* --- Syntax highlight theme (Material You Dark) --- */
 
   .highlight .gp {
     color: #938f99;

@@ -1,8 +1,5 @@
-<!-- The Side Bar -->
-
 <aside aria-label="Sidebar" id="sidebar" class="d-flex flex-column align-items-end">
   <header class="profile-wrapper">
-    <!-- mobile: the avatar is a plain link to the home page -->
     <a href="{{ '/' | relative_url }}" id="avatar-home" class="rounded-circle" aria-label="Beranda">
       {%- if site.avatar != empty and site.avatar -%}
           {%- capture avatar_url -%}
@@ -12,7 +9,6 @@
         {%- endif -%}
     </a>
 
-    <!-- desktop: the avatar opens a grid dropdown with the theme mode and contact links -->
     <div class="profile-menu dropdown">
       <button
         type="button"
@@ -65,15 +61,12 @@
           </div>
         {% endif %}
       </div>
-      <!-- #profile-dropdown -->
     </div>
 
     <a class="site-title d-block" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <p class="site-subtitle mb-0">{{ site.tagline }}</p>
   </header>
-  <!-- .profile-wrapper -->
 
-  <!-- 850–1199px: #search dipindahkan ke sini (lihat _layouts/default.html) -->
   <div id="sidebar-search" class="w-100">
     <button type="button" id="sidebar-search-rail" class="btn btn-link" aria-label="Cari">
       <i class="fas fa-search fa-fw" aria-hidden="true"></i>
@@ -82,14 +75,12 @@
 
   <nav class="flex-column flex-grow-1 w-100 ps-0" aria-label="Navigasi utama">
     <ul class="nav">
-      <!-- home -->
       <li class="nav-item{% if page.layout == 'home' %}{{ " active" }}{% endif %}">
         <a href="{{ '/' | relative_url }}" class="nav-link" title="{{ site.data.locales[include.lang].tabs.home }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>
           <i class="fa-fw fas fa-home" aria-hidden="true"></i>
           <span>{{ site.data.locales[include.lang].tabs.home }}</span>
         </a>
       </li>
-      <!-- the real tabs -->
       {% for tab in site.tabs %}
         <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
           {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
@@ -99,7 +90,6 @@
             <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title }}</span>
           </a>
         </li>
-        <!-- .nav-item -->
       {% endfor %}
     </ul>
   </nav>
@@ -158,6 +148,4 @@
       {% include contact-link.html entry=entry variant='icon' %}
     {% endfor %}
   </div>
-  <!-- .sidebar-bottom -->
 </aside>
-<!-- #sidebar -->

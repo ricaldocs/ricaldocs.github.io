@@ -1,12 +1,9 @@
 @use 'sass:map';
 
 $-breakpoints: (
-  // 1 column
   sm: 576px,
   md: 768px,
-  // 2 columns
   lg: 850px,
-  // 3 columns
   xl: 1200px,
   xxl: 1400px,
   xxxl: 1650px
@@ -15,15 +12,11 @@ $-breakpoints: (
 @function get($breakpoint) {
   @return map.get($-breakpoints, $breakpoint);
 }
-
-/* Less than the given width */
 @mixin lt($width) {
   @media all and (max-width: calc(#{$width} - 1px)) {
     @content;
   }
 }
-
-/* Less than or equal to the given width */
 @mixin lte($width) {
   @media all and (max-width: $width) {
     @content;

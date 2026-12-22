@@ -1,22 +1,15 @@
-# The layout text of site in Kurdish (Sorani)
-
-# ----- Commons label -----
-
 layout:
   post: بابەت
   category: هاوپۆل
   tag: تاگ
 
-# The tabs of sidebar
 tabs:
-  # format: <filename_without_extension>: <value>
   home: سەرەکی
   categories: هاوپۆلەکان
   tags: تاگەکان
   archives: ئەرشیف
   about: دەربارە
 
-# the text displayed in the search bar & search results
 search:
   hint: گەڕان
   cancel: هەڵوەشاندنەوە
@@ -28,13 +21,11 @@ panel:
   toc: ناوەڕۆک
 
 copyright:
-  # Shown at the bottom of the post
   license:
     template: ئەم بابەتە لەلایەن نووسەرەوە بە مۆڵەتی :LICENSE_NAME بڵاوکراوەتەوە.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  # Displayed in the footer
   brief: هەندێک مافی پارێزراوە.
   verbose: >-
     تەنها لەو شوێنانەی کە بە پێچەوانەوە ئاماژەی پێدراوە، بابەتەکانی بڵۆگ لەم سایتەدا
@@ -53,8 +44,6 @@ theme:
   light: ڕووناک
   dark: تاریک
   system: سیستەم
-
-# ----- Posts related labels -----
 
 post:
   written_by: نووسەر
@@ -77,8 +66,6 @@ post:
       title: کۆپی بەستەر
       succeed: بەستەر بە سەرکەوتوویی کۆپی کرا!
 
-# Date time format.
-# See: <http://strftime.net/>, <https://day.js.org/docs/en/display/format>
 df:
   post:
     strftime: "%d %b, %Y"
@@ -87,7 +74,6 @@ df:
     strftime: "%b"
     dayjs: "MMM"
 
-# categories page
 categories:
   category_measure:
     singular: هاوپۆل

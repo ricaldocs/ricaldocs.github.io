@@ -1,9 +1,3 @@
-{% comment %}
-  Convert the alias of the syntax language to the official name
-
-  See: <https://github.com/rouge-ruby/rouge/wiki/List-of-supported-languages-and-lexers>
-{% endcomment %}
-
 {% assign _lang = include.language | default: '' %}
 
 {% case _lang %}

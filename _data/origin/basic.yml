@@ -1,8 +1,4 @@
-# fonts
-
 webfonts: /assets/lib/fonts/main.css
-
-# Libraries
 
 toc:
   css: /assets/css/tocbot.min.css

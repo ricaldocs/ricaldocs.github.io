@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-#
-# Build and test the site content
-#
-# Requirement: html-proofer, jekyll
-#
-# Usage: See help information
 
 set -eu
 
@@ -28,11 +22,9 @@ help() {
 
 read_baseurl() {
   if [[ $_config == *","* ]]; then
-    # multiple config
     IFS=","
     read -ra config_array <<<"$_config"
 
-    # reverse loop the config files
     for ((i = ${#config_array[@]} - 1; i >= 0; i--)); do
       _tmp_baseurl="$(grep '^baseurl:' "${config_array[i]}" | sed "s/.*: *//;s/['\"]//g;s/#.*//")"
 
@@ -43,24 +35,20 @@ read_baseurl() {
     done
 
   else
-    # single config
     _baseurl="$(grep '^baseurl:' "$_config" | sed "s/.*: *//;s/['\"]//g;s/#.*//")"
   fi
 }
 
 main() {
-  # clean up
   if [[ -d $SITE_DIR ]]; then
     rm -rf "$SITE_DIR"
   fi
 
   read_baseurl
 
-  # build
   JEKYLL_ENV=production bundle exec jekyll b \
     -d "$SITE_DIR$_baseurl" -c "$_config"
 
-  # test
   bundle exec htmlproofer "$SITE_DIR" \
     --disable-external \
     --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
@@ -79,7 +67,6 @@ while (($#)); do
     exit 0
     ;;
   *)
-    # unknown option
     help
     exit 1
     ;;

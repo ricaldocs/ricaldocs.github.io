@@ -43,8 +43,6 @@
       height: 32px;
       top: 24px;
     }
-
-    /* Year dot */
     &::after {
       content: '';
       display: inline-block;
@@ -88,7 +86,7 @@
     &:last-child li:last-child::before {
       height: 1.5rem;
     }
-  } /* #archives ul */
+  }
 
   .date {
     white-space: nowrap;
@@ -108,7 +106,6 @@
   }
 
   a {
-    /* post title in Archives */
     margin-left: 2.5rem;
     position: relative;
     top: 0.1rem;
@@ -118,7 +115,6 @@
     }
 
     &::before {
-      /* the dot before post title */
       content: '';
       display: inline-block;
       position: relative;
@@ -133,4 +129,4 @@
       z-index: 1;
     }
   }
-} /* #archives */
+}

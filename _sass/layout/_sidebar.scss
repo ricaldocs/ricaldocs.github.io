@@ -17,12 +17,8 @@ $btn-mb: 0.5rem;
   width: v.$sidebar-width;
   background: var(--sidebar-bg);
   border-right: 1px solid var(--sidebar-border-color);
-
-  /* Hide scrollbar for IE, Edge and Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-
-  /* Hide scrollbar for Chrome, Safari and Opera */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
   }
@@ -52,7 +48,7 @@ $btn-mb: 0.5rem;
     background: none;
     border: 2px solid var(--avatar-border-color);
     box-shadow: none;
-    transform: translateZ(0); /* fixed the zoom in Safari */
+    transform: translateZ(0);
 
     &:focus-visible {
       outline: 2px solid var(--sidebar-active-color);
@@ -216,7 +212,7 @@ $btn-mb: 0.5rem;
     %button {
       width: $btn-size;
       height: $btn-size;
-      margin-bottom: $btn-mb; // multi line gap
+      margin-bottom: $btn-mb;
       border-radius: 50%;
       color: var(--sidebar-btn-color);
       background-color: var(--sidebar-btn-bg);
@@ -325,13 +321,7 @@ $btn-mb: 0.5rem;
       }
     }
 
-  } /* .sidebar-bottom */
-
-  /*
-   * Dropdown opened from the avatar (desktop only): a grid of tiles for the
-   * theme mode and the contact links, like an app launcher.
-   * On mobile the original avatar link + `.sidebar-bottom` row are used instead.
-   */
+  }
   .profile-menu {
     position: relative;
     width: -webkit-fit-content;
@@ -421,7 +411,7 @@ $btn-mb: 0.5rem;
         &.active {
           font-weight: 600;
           color: var(--menu-active-color);
-          background-color: transparent; /* beats Bootstrap's blue .dropdown-item.active */
+          background-color: transparent;
 
           .tile-icon {
             background-color: var(--menu-highlight-bg);
@@ -453,9 +443,7 @@ $btn-mb: 0.5rem;
         }
       }
     }
-  } /* .profile-menu */
-
-  /* desktop: avatar dropdown; mobile: avatar link + bottom row */
+  }
   .profile-menu {
     display: none;
   }
@@ -463,11 +451,11 @@ $btn-mb: 0.5rem;
   @include bp.lg {
     #avatar-home,
     .sidebar-bottom {
-      display: none !important; /* beats Bootstrap's .d-flex */
+      display: none !important;
     }
 
     .profile-menu {
       display: block;
     }
   }
-} /* #sidebar */
+}

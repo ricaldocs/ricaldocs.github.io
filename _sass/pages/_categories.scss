@@ -38,7 +38,7 @@
   i {
     @extend %-category-icon-color;
 
-    font-size: 86%; /* fontawesome icons */
+    font-size: 86%;
   }
 
   .list-group-item {
@@ -58,7 +58,7 @@
       border-bottom-color: var(--card-bg);
     }
   }
-} /* .categories */
+}
 
 .category-trigger {
   width: 1.7rem;
@@ -80,8 +80,6 @@
     }
   }
 }
-
-/* only works on desktop */
 @media (hover: hover) {
   .category-trigger:hover {
     background-color: var(--categories-hover-bg);

@@ -1,14 +1,3 @@
-/*
- * Material You (Material 3) layer — flat, 2D, tonal.
- *
- * Loaded last (see ../main.scss) so it refines the Chirpy components
- * without forking every partial. Rules of the system:
- *  - Color comes only from --md-* roles (themes/_light.scss, themes/_dark.scss)
- *  - Depth comes from tonal surfaces and outlines, never from shadows
- *  - Shape scale: 4 / 8 / 12 / 16 / 28 / full
- *  - State layers (--md-hover / --md-pressed) instead of shadows or lifts
- */
-
 @use '../abstracts/variables' as v;
 @use '../abstracts/breakpoints' as bp;
 @use 'fonts';
@@ -27,8 +16,6 @@
   --md-dur-medium: 250ms;
   --md-dur-long: 400ms;
 }
-
-/* ---------- Base ---------- */
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -76,8 +63,6 @@ pre {
   max-width: 100%;
   overflow-x: auto;
 }
-
-/* Visible keyboard focus for every interactive element */
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
@@ -115,8 +100,6 @@ summary:focus-visible,
     top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
   }
 }
-
-/* Content type scale (M3: headline / title / body) */
 main {
   h1 {
     font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
@@ -140,8 +123,6 @@ main {
     }
   }
 }
-
-/* ---------- Top app bar ---------- */
 
 #topbar-wrapper {
   position: sticky;
@@ -221,12 +202,10 @@ main {
   white-space: nowrap;
 
   @include bp.lt(bp.get(lg)) {
-    margin-left: 3.25rem; /* seimbang dengan tombol cari (3rem + margin) */
+    margin-left: 3.25rem;
     text-align: center;
   }
 }
-
-/* Search bar */
 search {
   height: 3rem;
   padding: 0 1rem;
@@ -256,8 +235,6 @@ search {
     opacity: 1;
   }
 }
-
-/* ---------- Navigation drawer ---------- */
 
 #sidebar {
   background: var(--md-surface-container-low);
@@ -352,8 +329,6 @@ search {
       outline-color: var(--md-primary);
     }
   }
-
-  /* Saat dropdown foto profil terbuka (mis. di rail), menu harus berada di atas konten */
   &:has(.profile-menu .dropdown-menu.show) {
     z-index: 1045;
   }
@@ -400,7 +375,7 @@ search {
           color: var(--md-on-surface);
 
           &:not(:hover, :focus-visible) {
-            background: transparent; /* beats Bootstrap's blue .dropdown-item.active */
+            background: transparent;
           }
 
           .tile-icon {
@@ -459,8 +434,6 @@ search {
     background: var(--md-scrim);
   }
 }
-
-/* ---------- Cards ---------- */
 
 #post-list {
   .card-wrapper:not(:last-child) {
@@ -537,8 +510,6 @@ search {
   }
 }
 
-/* ---------- Chips (tags, categories) ---------- */
-
 .post-tag,
 .tag,
 #panel-wrapper .post-tag,
@@ -564,8 +535,6 @@ search {
   border-radius: var(--md-shape-xs);
   background: var(--md-surface-container-high);
 }
-
-/* ---------- Buttons, pagination, FAB ---------- */
 
 .btn {
   border-radius: var(--md-shape-full);
@@ -604,8 +573,6 @@ search {
     color: var(--md-on-primary-container);
   }
 }
-
-/* ---------- Content components ---------- */
 
 blockquote {
   border-left: 4px solid var(--md-primary);
@@ -660,8 +627,6 @@ footer {
   color: var(--md-on-surface-variant);
 }
 
-/* ---------- Flat: remove every remaining Bootstrap elevation / blue ring ---------- */
-
 :root {
   --bs-box-shadow: none;
   --bs-toast-box-shadow: none;
@@ -689,8 +654,6 @@ footer {
   background: var(--md-surface-container);
 }
 
-/* ---------- Small screens ---------- */
-
 @include bp.lt(bp.get(sm)) {
   #post-list .card .card-body {
     padding: 1rem 1.25rem 1.25rem;
@@ -702,8 +665,6 @@ footer {
   }
 }
 
-/* ---------- Motion ---------- */
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -714,8 +675,6 @@ footer {
     scroll-behavior: auto !important;
   }
 }
-
-/* ---------- Print ---------- */
 
 @media print {
   #sidebar,
@@ -734,8 +693,6 @@ footer {
     transform: none !important;
   }
 }
-
-/* ---------- Collapsible sidebar (desktop): drawer -> navigation rail ---------- */
 
 #sidebar-collapse {
   display: none;
@@ -804,7 +761,7 @@ footer {
 
     #sidebar .site-title,
     #sidebar .site-subtitle {
-      display: none !important; /* beats Bootstrap's .d-block */
+      display: none !important;
     }
 
     #sidebar ul li.nav-item {
@@ -832,13 +789,9 @@ footer {
   }
 }
 
-/* ---------- Flat code header (tanpa titik dekoratif) ---------- */
-
 div[class^='language-'] .code-header::before {
   display: none;
 }
-
-/* ---------- Keterbacaan: judul dan daftar isi tidak dipotong ---------- */
 
 #toc-wrapper ul .toc-link {
   overflow: visible;
@@ -866,8 +819,6 @@ div[class^='language-'] .code-header::before {
     line-clamp: 2;
   }
 }
-
-/* Arsip: judul boleh lebih dari satu baris, garis waktu tetap lurus */
 #archives ul li {
   position: relative;
   display: flex;
@@ -920,8 +871,6 @@ div[class^='language-'] .code-header::before {
   height: auto;
 }
 
-/* ---------- Target sentuh tombol bagikan (40px) ---------- */
-
 .post-tail-wrapper .share-wrapper {
   flex-wrap: wrap;
 
@@ -944,8 +893,6 @@ div[class^='language-'] .code-header::before {
   }
 }
 
-/* ---------- Menu mobile: kunci gulir halaman ---------- */
-
 @include bp.lt(bp.get(lg)) {
   #sidebar {
     overscroll-behavior: contain;
@@ -955,8 +902,6 @@ div[class^='language-'] .code-header::before {
     overflow: hidden;
   }
 }
-
-/* ---------- Gerak minimal bila diminta ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -968,8 +913,6 @@ div[class^='language-'] .code-header::before {
     animation-duration: 0.01ms !important;
   }
 }
-
-/* ---------- Label bahasa blok kode di tengah, tombol salin di kanan ---------- */
 
 div[class^='language-'] .code-header,
 .highlighter-rouge .code-header {
@@ -988,8 +931,6 @@ div[class^='language-'] .code-header,
   }
 }
 
-/* ---------- Daftar isi menempel di bawah top bar, bukan di belakangnya ---------- */
-
 #toc-wrapper {
   top: v.$topbar-height;
   max-height: calc(100vh - #{v.$topbar-height});
@@ -1004,18 +945,11 @@ div[class^='language-'] .code-header,
   top: v.$topbar-height;
   z-index: 90;
 }
-
-/* Judul tujuan lompatan tidak tertutup top bar + bar daftar isi (< 1200px) */
 @media (max-width: 1199.98px) {
   main .content :is(h2, h3, h4) {
-    scroll-margin-top: 3.5rem; /* ditambah scroll-padding-top 5rem */
+    scroll-margin-top: 3.5rem;
   }
 }
-
-/* ---------- Tabel: satu bentuk di semua ukuran layar ----------
- * Tabel selalu tampil sebagai tabel (header + kolom) dan selebar bingkai; teks
- * membungkus. Tidak ada mode tumpuk per baris di layar sempit. Bila ada satu
- * kata yang lebih lebar dari bingkai, bingkai bisa digeser mendatar. */
 
 .table-wrapper {
   -webkit-overflow-scrolling: touch;
@@ -1023,9 +957,6 @@ div[class^='language-'] .code-header,
   > table {
     width: 100%;
     margin-bottom: 0;
-
-    /* selektor sama spesifik dengan base/_typography.scss agar menang atas
-       `white-space: nowrap` pada sel header */
     thead th,
     tbody tr td {
       white-space: normal;
@@ -1038,7 +969,6 @@ div[class^='language-'] .code-header,
     }
 
     @media (max-width: 575.98px) {
-      /* hanya merapatkan jarak horizontal; ukuran huruf sama dengan desktop */
       thead th,
       tbody tr td {
         padding-inline: 0.625rem;
@@ -1046,8 +976,6 @@ div[class^='language-'] .code-header,
     }
   }
 }
-
-/* ---------- Panel kanan menempel di bawah top bar ---------- */
 
 #panel-wrapper > .access {
   position: sticky;
@@ -1058,8 +986,6 @@ div[class^='language-'] .code-header,
   padding-block: 2rem 1rem;
   overflow-y: auto;
 }
-
-/* ---------- Tombol ciutkan menyatu di garis tepi sidebar (desktop) ---------- */
 
 @include bp.lg {
   :root {
@@ -1115,16 +1041,12 @@ div[class^='language-'] .code-header,
     transform: rotate(180deg);
   }
 }
-
-/* Avatar di rail diperkecil agar tidak menempel pada tombol */
 @include bp.lg {
   :root[data-sidebar='collapsed'] #sidebar #avatar {
     width: 2.5rem;
     height: 2.5rem;
   }
 }
-
-/* ---------- Sidebar ringkas (desktop) ---------- */
 
 @include bp.lg {
   :root #sidebar ul li.nav-item {
@@ -1163,8 +1085,6 @@ div[class^='language-'] .code-header,
     }
   }
 }
-
-/* ---------- Pencarian di sidebar (desktop) ---------- */
 
 #sidebar-search {
   display: none;
@@ -1218,8 +1138,6 @@ div[class^='language-'] .code-header,
   }
 }
 
-/* ---------- Pencarian dan panel kanan ---------- */
-
 .row > #search-result-wrapper {
   width: 100%;
 
@@ -1227,8 +1145,6 @@ div[class^='language-'] .code-header,
     width: 91.666667%;
   }
 }
-
-/* >= xl: seluruh panel menempel di bawah top bar, search selalu terlihat */
 @include bp.xl {
   .row > #search-result-wrapper {
     width: 75%;
@@ -1278,8 +1194,6 @@ div[class^='language-'] .code-header,
       margin-top: 0;
       padding-top: 0.75rem;
     }
-
-    /* ruang agar tombol kembali ke atas tidak menutupi isi terakhir */
     #toc-wrapper {
       padding-bottom: 5rem !important;
     }

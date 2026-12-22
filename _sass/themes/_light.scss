@@ -1,6 +1,4 @@
 @mixin styles {
-  /* Material You (M3) Light - Clean 2D Flat */
-  /* Material 3 color roles (light) */
   --md-primary: #6750a4;
   --md-on-primary: #ffffff;
   --md-primary-container: #eaddff;
@@ -24,13 +22,9 @@
   --md-hover: rgb(29 27 32 / 8%);
   --md-pressed: rgb(29 27 32 / 12%);
   --md-scrim: rgb(0 0 0 / 32%);
-
-  /* Framework color */
   --main-bg: #fdfbfe;
   --mask-bg: #eee9f6;
   --main-border-color: #e3dce9;
-
-  /* Common color */
   --text-color: #1d1b20;
   --text-muted-color: #49454f;
   --text-muted-highlight-color: #322f37;
@@ -60,8 +54,6 @@
   --menu-shadow-color: transparent;
   --menu-active-color: #21005d;
   --menu-highlight-bg: #eaddff;
-
-  /* Sidebar */
   --site-title-color: #1d1b20;
   --site-subtitle-color: #49454f;
   --sidebar-bg: #f4f0f8;
@@ -72,21 +64,15 @@
   --sidebar-btn-bg: #ebe5f4;
   --sidebar-btn-color: #49454f;
   --avatar-border-color: #dfd8e7;
-
-  /* Topbar */
   --topbar-bg: #fdfbfe;
   --topbar-text-color: #1d1b20;
   --search-bg: #eee9f6;
   --search-border-color: transparent;
   --search-icon-color: #49454f;
   --input-focus-border-color: #6750a4;
-
-  /* Home page */
   --post-list-text-color: #49454f;
   --btn-patinator-text-color: #49454f;
   --btn-paginator-hover-color: #eaddff;
-
-  /* Posts */
   --toc-highlight: #6750a4;
   --toc-popup-border-color: #dfd8e7;
   --btn-share-color: #49454f;
@@ -111,24 +97,16 @@
   --prompt-warning-icon-color: #7c4d00;
   --prompt-danger-bg: #f9dedc;
   --prompt-danger-icon-color: #8c1d18;
-
-  /* Tags */
   --tag-border: #dfd8e7;
   --tag-shadow: transparent;
   --tag-hover: #eaddff;
   --search-tag-bg: #eee9f6;
-
-  /* Categories */
   --categories-border: #e3dce9;
   --categories-hover-bg: #eaddff;
   --categories-icon-hover-color: #21005d;
-
-  /* Archive */
   --timeline-color: #e3dce9;
   --timeline-node-bg: #6750a4;
   --timeline-year-dot-color: #fdfbfe;
-
-  /* --- Custom code light mode colors --- */
   --language-border-color: #e3dce9;
   --highlight-bg-color: #f4f0f8;
   --highlighter-rouge-color: #6750a4;
@@ -148,8 +126,6 @@
   .dark {
     display: none;
   }
-
-  /* --- Syntax highlight theme (Material You Light) --- */
 
   .highlight table td {
     padding: 8px;

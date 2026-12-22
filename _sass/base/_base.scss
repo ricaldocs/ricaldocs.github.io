@@ -211,8 +211,6 @@ main {
     li {
       list-style-type: none;
       padding-left: 0;
-
-      /* checkbox icon */
       > i {
         width: 2rem;
         margin-left: -1.25rem;
@@ -233,7 +231,7 @@ main {
       margin: 0 0.5rem 0.2rem -1.3rem;
       vertical-align: middle;
     }
-  } /* ul */
+  }
 
   dl > dd {
     margin-left: 1rem;
@@ -241,7 +239,7 @@ main {
 
   ::marker {
     color: var(--text-muted-color);
-  }} /* .content */
+  }}
 
 .tag:hover {
   @extend %tag-hover;
@@ -347,8 +345,6 @@ main {
   @extend %img-caption;
 }
 
-/* --- Effects classes --- */
-
 .flex-grow-1 {
   flex-grow: 1 !important;
 }
@@ -356,20 +352,14 @@ main {
 .btn-box-shadow {
   box-shadow: none;
 }
-
-/* overwrite bootstrap muted */
 .text-muted {
   color: var(--text-muted-color) !important;
 }
-
-/* Overwrite bootstrap tooltip */
 .tooltip-inner {
   font-size: 0.7rem;
   max-width: 220px;
   text-align: left;
 }
-
-/* Overwrite bootstrap outline button */
 .btn.btn-outline-primary {
   color: var(--link-color);
   border-color: var(--btn-border-color);
@@ -410,15 +400,9 @@ main {
   float: right;
   margin: 0.75rem 0 1rem 1rem;
 }
-
-/* --- Overriding --- */
-
-/* mermaid */
 .mermaid {
   text-align: center;
 }
-
-/* MathJax */
 mjx-container {
   a {
     display: inline-block;
@@ -467,8 +451,6 @@ mjx-container {
     @include bp.lt(bp.get(lg)) {
       max-width: 100%;
     }
-
-    /* Pad horizontal */
     @include bp.between(992px, calc(#{bp.get(xl)} - 1px)) {
       .col-lg-11 {
         flex: 0 0 96%;
@@ -490,8 +472,6 @@ mjx-container {
   }
 }
 
-/* --- basic wrappers --- */
-
 #topbar-wrapper.row,
 #main-wrapper > .container > .row,
 #search-result-wrapper > .row {
@@ -507,8 +487,6 @@ mjx-container {
     margin-top: 3rem;
   }
 }
-
-/* Konten tidak boleh melebar melewati layar */
 #main-content {
   overflow-wrap: break-word;
 
