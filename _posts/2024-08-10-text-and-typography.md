@@ -2,7 +2,7 @@
 title: Text and Typography
 description: Berikut adalah contoh penulisan markdown untuk teks, tipografi, persamaan matematika, diagram, diagram alir, gambar, video, dan banyak lagi. 
 author: cotes
-date: 2019-08-08 11:33:00 +0800
+last_modified_at: 2019-08-08
 math: true
 mermaid: true
 ---

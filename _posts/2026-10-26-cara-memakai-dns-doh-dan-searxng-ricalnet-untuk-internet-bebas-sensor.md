@@ -1,7 +1,7 @@
 ---
 title: Cara Memakai DNS DoH & SearXNG Privoss untuk Internet Bebas Sensor
 description: Tutorial teknis mengonfigurasi DNS-over-HTTPS dan SearXNG Privoss di Chrome, Firefox, dan Android. Tanpa log, memblokir iklan, phishing, malware, dan scam.
-categories: [Privoss]
+categories: [Cybersecurity, Privoss]
 tags: [searxng, dns, privacy]
 author: rical
 last_modified_at: 2026-10-26

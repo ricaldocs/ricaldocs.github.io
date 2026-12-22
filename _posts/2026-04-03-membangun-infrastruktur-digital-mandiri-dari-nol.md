@@ -13,13 +13,13 @@ image:
 
 ## Mengapa Infrastruktur Digital Mandiri Itu Penting
 
-Data Anda tersimpan di perangkat dengan sistem operasi milik perusahaan asing, terhubung ke jaringan yang dipantau, dan berada di server yang tidak bisa Anda jangkau. Lalu, di mana letak privasi Anda?
+Data tersimpan di perangkat dengan sistem operasi milik perusahaan asing, terhubung ke jaringan yang dipantau, dan berada di server yang tidak bisa dijangkau. Lalu, di mana letak privasi?
 
-Di Indonesia, ini bukan sekadar teori. Data warga berada di yurisdiksi asing, akun bisa diblokir sepihak, dan harga naik tanpa negosiasi, sementara kita hanya bisa mengeluh di media sosial yang juga bukan milik kita. Kedaulatan digital bukan slogan; ini soal siapa yang memegang kunci data Anda.
+Di Indonesia, ini bukan sekadar teori. Data warga berada di yurisdiksi asing, akun bisa diblokir sepihak, dan harga naik tanpa negosiasi, sementara keluhan hanya bisa disampaikan di media sosial yang juga bukan milik sendiri. Kedaulatan digital bukan slogan; ini soal siapa yang memegang kunci data.
 
-Self-hosted membalik logika itu. Data ada di perangkat Anda, tidak ada yang memonetisasi, dan konfigurasi sepenuhnya milik Anda. Privasi bukan fitur yang bisa dicabut, keamanan bukan celah yang menunggu, dan kemandirian bukan utopia. Modalnya? Komputer bekas atau Raspberry Pi sekecil dompet, listrik, dan internet. Itu saja.
+Self-hosted membalik logika itu. Data ada di perangkat sendiri, tidak ada yang memonetisasi, dan konfigurasi sepenuhnya milik sendiri. Privasi bukan fitur yang bisa dicabut, keamanan bukan celah yang menunggu, dan kemandirian bukan utopia. Modalnya? Komputer bekas atau Raspberry Pi sekecil dompet, listrik, dan internet. Itu saja.
 
-Membangunnya memang sering dianggap rumit. Wajar, selama Anda masih mengetik perintah seperti tahun 2015 sambil berharap firewall tidak salah konfigurasi. Dipen mematahkan itu dengan 30+ layanan, satu CLI, dan 15 menit. Panduan ini memandu dari nol hingga layanan pertama berjalan.
+Membangunnya memang sering dianggap rumit. Wajar, selama perintah masih diketik seperti tahun 2015 sambil berharap firewall tidak salah konfigurasi. Dipen mematahkan itu dengan 30+ layanan, satu CLI, dan 15 menit. Panduan ini memandu dari nol hingga layanan pertama berjalan.
 
 Cocok untuk siapa? Individu dan organisasi yang menempatkan privasi dan keamanan sebagai prioritas: individu sadar privasi, aktivis dan jurnalis, profesional independen, tim remote skala kecil, serta organisasi yang membutuhkan kedaulatan data penuh atas infrastrukturnya sendiri.
 
@@ -209,12 +209,12 @@ Setelah layanan berjalan, langkah berikutnya adalah observability. Untuk membang
 
 📖 [Panduan Lengkap Deploy Monitoring Stack Self-Hosted dengan Podman, Prometheus, dan Grafana](https://docs.ricalnet.my.id/posts/panduan-lengkap-deploy-monitoring-stack-self-hosted-dengan-podman-prometheus-dan-grafana/)
 
-Panduan tersebut mencakup verifikasi end-to-end, import 4 dashboard siap pakai (Node Exporter Full, Alertmanager, Prometheus, Podman Exporter), serta integrasi Ntfy untuk alert push. Monitoring stack ini melengkapi lapisan observability dari infrastruktur yang baru Anda bangun.
+Panduan tersebut mencakup verifikasi end-to-end, import 4 dashboard siap pakai (Node Exporter Full, Alertmanager, Prometheus, Podman Exporter), serta integrasi Ntfy untuk alert push. Monitoring stack ini melengkapi lapisan observability dari infrastruktur yang baru dibangun.
 
 > Untuk deployment skala kecil (2–3 layanan), monitoring stack penuh bersifat over-provisioned. Gunakan Homarr + dashdot (`dipen up dashdot`). Visibilitas host memadai, footprint minimal, tanpa overhead Prometheus/Grafana.
 {: .prompt-tip}
 
-Observability memang menjawab pertanyaan "apakah layanan berjalan?", tetapi tidak menjawab "apakah ada yang mencoba menyusup?". Ketika infrastruktur Anda mulai menyimpan data sensitif (kredensial, dokumen pribadi, arsip komunikasi), lapisan berikutnya yang wajib dibangun adalah pemantauan keamanan.
+Observability memang menjawab pertanyaan "apakah layanan berjalan?", tetapi tidak menjawab "apakah ada yang mencoba menyusup?". Ketika infrastruktur mulai menyimpan data sensitif (kredensial, dokumen pribadi, arsip komunikasi), lapisan berikutnya yang wajib dibangun adalah pemantauan keamanan.
 
 Untuk itu, Wazuh hadir sebagai platform SIEM/XDR open-source yang menggabungkan File Integrity Monitoring (FIM), deteksi rootkit, Security Configuration Assessment (SCA), dan analisis log host dalam satu ekosistem. Agar data keamanan yang dihasilkan Wazuh dapat dikorelasikan dengan metrik operasional yang sudah dikumpulkan Prometheus, integrasikan Wazuh ke dalam Grafana sebagai data source terpadu.
 
@@ -245,7 +245,7 @@ sudo ipc status
 > Dokumentasi lengkap: [Iptables Port Controller: Firewall](https://git.privoss.web.id/Privoss/digital-independence/wiki/Iptables-Port-Controller-%E2%80%94-Firewall)
 {: .prompt-tip}
 
-Firewall membatasi siapa yang boleh masuk. Namun firewall tidak dapat memberi tahu Anda apa yang sudah terjadi: percobaan brute force SSH, modifikasi file konfigurasi kritis, atau eskalasi privilege yang tidak wajar.
+Firewall membatasi siapa yang boleh masuk. Namun firewall tidak dapat memberi tahu apa yang sudah terjadi: percobaan brute force SSH, modifikasi file konfigurasi kritis, atau eskalasi privilege yang tidak wajar.
 
 Untuk visibilitas kejadian tersebut, integrasikan Wazuh sebagai lapisan deteksi. Jika Wazuh belum terpasang, mulai dari [Integrasi Wazuh ke Grafana: Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/); setelah itu konfigurasikan agent host agar tidak menghasilkan alert palsu dengan mengikuti panduan yang sama.
 
@@ -404,7 +404,7 @@ chantik help              # Bantuan
 
 Tiga lapisan ini saling melengkapi. IPC mencegah akses, Chantik melindungi data saat istirahat, dan Wazuh mendeteksi aktivitas mencurigakan yang berhasil melewati dua lapisan sebelumnya.
 
-Untuk membangun lapisan ketiga, mulai dari [Integrasi Wazuh ke Grafana: Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/), lalu lanjutkan dengan panduan yang sama agar agent yang Anda pasang benar-benar menghasilkan sinyal yang dapat ditindaklanjuti, bukan sekadar noise. Dengan integrasi ini, seluruh sinyal keamanan dan operasional tersedia dalam satu antarmuka Grafana.
+Untuk membangun lapisan ketiga, mulai dari [Integrasi Wazuh ke Grafana: Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/), lalu lanjutkan dengan panduan yang sama agar agent yang dipasang benar-benar menghasilkan sinyal yang dapat ditindaklanjuti, bukan sekadar noise. Dengan integrasi ini, seluruh sinyal keamanan dan operasional tersedia dalam satu antarmuka Grafana.
 
 ## 9. Referensi Layanan Spesifik
 

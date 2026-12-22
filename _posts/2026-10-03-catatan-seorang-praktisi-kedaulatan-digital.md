@@ -218,7 +218,7 @@ Kedaulatan digital bukan tujuan akhir. Ia adalah kapasitas yang harus terus dipe
 
 Dan itu, pada akhirnya, adalah inti dari kedaulatan digital. Bukan menutup diri dari dunia, tapi memastikan bahwa ketika kita membuka pintu, kita yang memegang kuncinya.
 
-Catatan ini adalah titik awal, bukan titik akhir. Ia akan terus diperbarui seiring pembelajaran. Jika Anda menemukan kesalahan, atau punya pengalaman yang bisa memperkaya catatan ini, kontribusi Anda sangat berharga.
+Catatan ini adalah titik awal, bukan titik akhir. Ia akan terus diperbarui seiring pembelajaran. Jika ditemukan kesalahan, atau ada pengalaman yang bisa memperkaya catatan ini, kontribusi sangat berharga.
 
 *Disusun oleh Privoss, sebuah inisiatif yang baru berdiri dan sedang membangun fondasi kedaulatan digital secara bertahap, dengan fokus pada dokumentasi dan pembelajaran terbuka.*
 

@@ -15,7 +15,7 @@ Dalam ekosistem self-hosting, ada kesalahpahaman yang persisten: menempatkan Rev
 
 Ini adalah sebuah mitos. MFA hanyalah pengamanan pintu depan (front door). Zero Trust yang sesungguhnya berlandaskan pada satu asumsi arsitektural: pintu depan pada akhirnya akan ditembus, dan sistem harus dirancang untuk membatasi radius kerusakan (blast radius) ketika hal itu terjadi.
 
-Artikel ini menguraikan mengapa MFA saja gagal melindungi infrastruktur modern, dan bagaimana menerapkan isolasi nyata di level kernel Linux dan runtime kontainer, berdasarkan arsitektur yang saya operasikan sehari-hari di Privoss.
+Artikel ini menguraikan mengapa MFA saja gagal melindungi infrastruktur modern, dan bagaimana menerapkan isolasi nyata di level kernel Linux dan runtime kontainer, berdasarkan arsitektur yang dioperasikan sehari-hari di Privoss.
 
 ## 1. Mengapa MFA Tidak Cukup?
 
@@ -35,7 +35,7 @@ Pada titik ini, MFA menjadi sepenuhnya tidak relevan. Autentikasi yang kuat di p
 
 ## 2. Tiga Pilar Isolasi Nyata
 
-Untuk mencapai Zero Trust yang sebenarnya, kita harus membatasi hak istimewa (privilege) dan pergerakan (movement) secara default. Berikut adalah tiga pilar implementasinya, beserta alasan teknis di balik masing-masing keputusan.
+Untuk mencapai Zero Trust yang sebenarnya, hak istimewa (privilege) dan pergerakan (movement) harus dibatasi secara default. Berikut adalah tiga pilar implementasinya, beserta alasan teknis di balik masing-masing keputusan.
 
 ### A. Eksekusi Rootless (Tanpa Hak Root)
 
@@ -129,8 +129,8 @@ Poin Kunci dari Konfigurasi di Atas:
 
 Zero Trust bukan tentang membeli produk keamanan tertentu atau sekadar menambahkan lapisan autentikasi. Zero Trust adalah tentang desain arsitektur.
 
-Ketika Anda membangun infrastruktur self-hosted, pertanyaannya bukan "Bagaimana cara mencegah orang masuk?", melainkan "Jika seseorang atau sesuatu berhasil masuk, seberapa sedikit kerusakan yang bisa mereka timbulkan?"
+Ketika membangun infrastruktur self-hosted, pertanyaannya bukan "Bagaimana cara mencegah orang masuk?", melainkan "Jika seseorang atau sesuatu berhasil masuk, seberapa sedikit kerusakan yang bisa ditimbulkan?"
 
-Dengan memaksakan batasan sumber daya, menjalankan layanan tanpa hak root, dan mengisolasi jaringan secara ketat ke localhost, Anda tidak lagi sekadar berharap sistem Anda aman. Anda membuktikan bahwa sistem Anda tangguh, bahkan saat berada di bawah tekanan.
+Dengan memaksakan batasan sumber daya, menjalankan layanan tanpa hak root, dan mengisolasi jaringan secara ketat ke localhost, sistem tidak lagi sekadar diharapkan aman. Sistem dibuktikan tangguh, bahkan saat berada di bawah tekanan.
 
 > "Privacy and security are the architecture, not just a policy."

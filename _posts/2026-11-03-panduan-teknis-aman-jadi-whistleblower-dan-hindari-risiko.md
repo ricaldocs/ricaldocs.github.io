@@ -1,7 +1,7 @@
 ---
 title: Panduan Teknis Aman Jadi Whistleblower dan Hindari Risiko
 description: Cara aman menjadi whistleblower melalui protokol anonim, sanitasi metadata, hingga bertahan dari kriminalisasi balik. Panduan teknis untuk pemula dan profesional.
-categories: [Cybersecurity, Privacy]
+categories: [Cybersecurity, Privoss]
 tags: [privacy, globaleaks]
 author: rical
 last_modified_at: 2026-11-03
