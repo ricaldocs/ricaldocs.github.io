@@ -1,8 +1,8 @@
 ---
-title: Panduan Hardening Akun Menggunakan Bitwarden dan 2FA
-description: Panduan lengkap memperkuat keamanan akun menggunakan Bitwarden self-hosted dan Two-Factor Authentication 2FA. Stop simpan password di catatan atau Excel, terapkan keamanan berlapis sekarang.
+title: Panduan Hardening Akun Menggunakan Password Manager dan 2FA
+description: Panduan lengkap memperkuat keamanan akun menggunakan password manager self-hosted dan Two-Factor Authentication 2FA. Stop simpan password di catatan atau Excel, terapkan keamanan berlapis sekarang.
 categories: [Cybersecurity, Privoss]
-tags: [bitwarden, vaultwarden, password-manager, 2fa, totp, self-hosted]
+tags: [privoss vault, password-manager, 2fa, totp, self-hosted]
 author: rical
 last_modified_at: 2026-09-29
 ---
@@ -12,16 +12,16 @@ last_modified_at: 2026-09-29
 > Berhenti menyimpan password di catatan, Excel, atau platform yang tidak terenkripsi. Ini bukan 2010.
 {: .prompt-danger}
 
-Anda masih menyimpan password di `password.txt`, `catatan.xlsx`, atau di Notes yang sinkron ke semua perangkat tanpa enkripsi? Itu adalah cara paling elegan untuk membagikan seluruh kredensial Anda kepada siapa pun yang memegang perangkat Anda, memiliki akses ke backup cloud, atau duduk di WiFi yang sama.
+Masih menyimpan password di `password.txt`, `catatan.xlsx`, atau di Notes yang sinkron ke semua perangkat tanpa enkripsi? Itu adalah cara paling elegan untuk membagikan seluruh kredensial kepada siapa pun yang memegang perangkat, memiliki akses ke backup cloud, atau duduk di WiFi yang sama.
 
 Mengapa praktik ini berbahaya?
 1. File plaintext dapat dibaca siapa saja yang memiliki akses fisik atau jaringan.
-2. Anda tidak tahu siapa yang telah membaca atau menyalin data Anda.
+2. Tidak ada yang tahu siapa yang telah membaca atau menyalin data tersebut.
 3. Tidak ada mekanisme untuk mendeteksi atau mencegah kebocoran.
 
 Dokumentasi ini menjelaskan cara memperkuat keamanan akun menggunakan password manager dengan pendekatan layered security. Pendekatan ini menggabungkan password unik yang kuat dan Two-Factor Authentication (2FA) untuk meminimalkan risiko compromise.
 
-> Panduan ini menggunakan akun Google sebagai contoh, namun metodologi yang sama dapat diterapkan pada seluruh akun Anda.
+> Panduan ini menggunakan akun Google sebagai contoh, namun metodologi yang sama dapat diterapkan pada seluruh akun.
 {: .prompt-info}
 
 Mengapa ini penting? Password yang lemah, digunakan ulang, atau dihafal memiliki risiko tinggi terhadap:
@@ -33,16 +33,16 @@ Password manager menghilangkan beban menghafal sekaligus memungkinkan penggunaan
 
 ## Prasyarat
 
-Sebelum memulai, pastikan Anda memiliki:
+Sebelum memulai, pastikan tersedia:
 
-- Pengguna browser: Pasang Bitwarden Client melalui extension browser.
-- Pengguna Android/iOS: Pasang Bitwarden Client melalui App Store atau Play Store.
+- Pengguna browser: Pasang password manager client melalui extension browser.
+- Pengguna Android/iOS: Pasang password manager client melalui App Store atau Play Store.
 
 ## Registrasi dan Login
 
 ### Jika Belum Memiliki Akun
 
-Daftar terlebih dahulu melalui aplikasi/extension Bitwarden.
+Daftar terlebih dahulu melalui aplikasi/extension password manager.
 
 ### Login
 
@@ -50,17 +50,17 @@ Daftar terlebih dahulu melalui aplikasi/extension Bitwarden.
 
    ![Pilihan Self-hosted](<../assets/img/posts/2026-09-29-panduan-hardening-akun-menggunakan-bitwarden-dan-2fa/Screenshot From 2026-09-29 18-49-04.webp>)
 
-   > Untuk pengguna Privoss, login dapat dilakukan melalui SSO atau self-hosted. Untuk pengguna umum, disarankan menggunakan server Bitwarden resmi di bitwarden.com.
+   > Untuk pengguna [Privoss](https://privoss.web.id/#services), login dapat dilakukan melalui SSO atau self-hosted. Untuk pengguna umum, disarankan menggunakan server resmi password manager.
    {: .prompt-tip}
 
-2. Masukkan Server URL. Contoh:
+2. Masukkan Server Privoss:
    ```
-   https://password.domain.com
+   https://vault.privoss.web.id
    ```
 
-3. Login menggunakan kredensial Anda.
+3. Login menggunakan kredensial.
 
-Mengapa self-hosted? Self-hosted memberikan kontrol penuh atas data vault Anda. Server tidak dikelola pihak ketiga, sehingga risiko akses tidak sah dari penyedia eksternal dapat ditekan. Anda memegang kendali atas enkripsi, backup, dan akses.
+Mengapa self-hosted? Self-hosted memberikan kontrol penuh atas data vault. Server tidak dikelola pihak lain, sehingga risiko akses tidak sah dari penyedia eksternal dapat ditekan. Pengguna memegang kendali atas enkripsi, backup, dan akses.
 
 ## Praktik Terbaik dalam Mengelola Password
 
@@ -105,7 +105,7 @@ Mengapa tidak perlu menghafal? Password akan terisi otomatis (autofill) saat log
 
    ![QR Code dan Token](<../assets/img/posts/2026-09-29-panduan-hardening-akun-menggunakan-bitwarden-dan-2fa/Screenshot From 2026-09-29 19-06-32.webp>)
 
-7. Simpan token ke Vaultwarden Authenticator Key.
+7. Simpan token ke Authenticator Key pada vault.
 
    ![Menyimpan Token](<../assets/img/posts/2026-09-29-panduan-hardening-akun-menggunakan-bitwarden-dan-2fa/Screenshot From 2026-09-29 19-07-17.webp>)
 
@@ -115,7 +115,7 @@ Mengapa tidak perlu menghafal? Password akan terisi otomatis (autofill) saat log
 
 9. Salin TOTP tersebut untuk verifikasi.
 
-Mengapa 2FA penting? 2FA menambahkan lapisan kedua setelah password. Meskipun password bocor, penyerang tetap tidak dapat masuk tanpa kode TOTP yang dihasilkan perangkat Anda. TOTP berbasis waktu (30 detik) memastikan kode tidak dapat digunakan kembali.
+Mengapa 2FA penting? 2FA menambahkan lapisan kedua setelah password. Meskipun password bocor, penyerang tetap tidak dapat masuk tanpa kode TOTP yang dihasilkan perangkat pengguna. TOTP berbasis waktu (30 detik) memastikan kode tidak dapat digunakan kembali.
 
 ## Verifikasi Login
 
@@ -129,7 +129,7 @@ Setelah konfigurasi selesai:
 
 | Tahap | Aksi | Tujuan |
 |-------|------|--------|
-| 1 | Pasang Bitwarden Client | Menyimpan kredensial terenkripsi |
+| 1 | Pasang password manager client | Menyimpan kredensial terenkripsi |
 | 2 | Login self-hosted | Kontrol penuh atas vault |
 | 3 | Simpan kredensial unik | Mencegah password reuse |
 | 4 | Aktifkan 2FA | Lapisan kedua autentikasi |
@@ -137,16 +137,16 @@ Setelah konfigurasi selesai:
 
 ## Kesimpulan
 
-Dengan mengombinasikan password manager dan 2FA, Anda menerapkan defense in depth:
+Dengan mengombinasikan password manager dan 2FA, penerapan defense in depth mencakup:
 
 - Password kuat yang unik per layanan. Dihasilkan secara acak, tidak digunakan ulang.
 - Penyimpanan terenkripsi dengan vault yang dilindungi enkripsi end-to-end.
 - Lapisan verifikasi kedua dengan TOTP berbasis waktu yang tidak dapat digunakan ulang.
 
-Metode ini secara signifikan menurunkan permukaan serangan (attack surface) pada akun Anda. Password yang bocor tidak lagi cukup untuk mengakses akun. Penyerang membutuhkan akses fisik ke perangkat Anda untuk mendapatkan kode TOTP.
+Metode ini secara signifikan menurunkan permukaan serangan (attack surface) pada akun. Password yang bocor tidak lagi cukup untuk mengakses akun. Penyerang membutuhkan akses fisik ke perangkat pengguna untuk mendapatkan kode TOTP.
 
 Langkah selanjutnya:
-- Terapkan metode yang sama pada seluruh akun Anda.
-- Aktifkan backup untuk vault Anda.
-- Gunakan password yang berbeda untuk master password vault Anda.
+- Terapkan metode yang sama pada seluruh akun.
+- Aktifkan backup untuk vault.
+- Gunakan password yang berbeda untuk master password vault.
 - Pertimbangkan penggunaan hardware security key (FIDO2/WebAuthn) untuk akun kritis.
