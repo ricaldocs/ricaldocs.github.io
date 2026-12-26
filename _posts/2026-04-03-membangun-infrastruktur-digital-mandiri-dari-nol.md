@@ -4,7 +4,7 @@ description: "Ingin lepas dari raksasa teknologi? Pelajari cara membangun infras
 categories: [Digital Independence]
 tags: [self-hosted, docker, podman, privacy, firewall, chantik, chacha20]
 author: rical
-last_modified_at: 2026-10-28
+last_modified_at: 2026-12-26
 pin: true
 image:
   path: /assets/img/posts/2026-04-03-membangun-infrastruktur-digital-mandiri-dari-nol/thumbnail.webp
@@ -194,11 +194,11 @@ Menampilkan 50 baris log terakhir per layanan. Berguna untuk:
 
 | Contoh Layanan | URL Akses                       |
 | -------------- | ------------------------------- |
-| Nextcloud      | `http://127.0.0.1:5000`         |
-| Open WebUI     | `http://127.0.0.1:3000`         |
 | Authentik      | `http://127.0.0.1:9000`         |
-| Vaultwarden    | `http://127.0.0.1:8000`         |
-| Pi-hole        | `http://192.168.0.1:8080/admin` |
+| Nextcloud      | `http://127.0.0.1:9511`         |
+| Synapse        | `http://127.0.0.1:9518`         |
+| Vaultwarden    | `http://127.0.0.1:9520`         |
+| Wazuh          | `http://127.0.0.1:9521` |
 
 > Semua layanan terikat ke `127.0.0.1` (localhost) secara default. Untuk akses eksternal, gunakan IPC, Tor Hidden Service, atau Cloudflare Tunnel.
 {: .prompt-tip}
@@ -418,6 +418,7 @@ Untuk membangun lapisan ketiga, mulai dari [Integrasi Wazuh ke Grafana: Unified 
 ### Cloud
 - [Panduan Lengkap Instalasi Nextcloud untuk Digital Independence](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-nextcloud-untuk-digital-independence/)
 - [Panduan Konfigurasi External Storage di Nextcloud](https://docs.ricalnet.my.id/posts/panduan-konfigurasi-external-storage-di-nextcloud/)
+- [Nextcloud Talk HPB: Podman, Nginx, Cloudflare, TURN](https://docs.ricalnet.my.id/posts/nextcloud-talk-hpb-podman-nginx-cloudflare-turn/)
 
 ### Communications
 - [Deploy Technitium DNS Server sebagai DoH Privat di Debian dengan Podman Caddy dan Cloudflare Tunnel](https://docs.ricalnet.my.id/posts/deploy-technitium-dns-server-sebagai-doh-privat-di-debian-dengan-podman-caddy-dan-cloudflare-tunnel/)
