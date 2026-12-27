@@ -3,17 +3,6 @@
     id="topbar"
     class="d-flex align-items-center justify-content-between px-lg-3 h-100"
   >
-    <button
-      type="button"
-      id="sidebar-collapse"
-      class="btn btn-link"
-      aria-controls="sidebar"
-      aria-expanded="true"
-      aria-label="Ciutkan sidebar"
-    >
-      <i class="fas fa-chevron-left fa-fw" aria-hidden="true"></i>
-    </button>
-
     <nav id="breadcrumb" aria-label="Breadcrumb">
       {% assign paths = page.url | split: '/' %} {% if paths.size == 0 or
       page.layout == 'home' %}

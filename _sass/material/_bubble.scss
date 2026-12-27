@@ -1,50 +1,6 @@
 @use '../abstracts/breakpoints' as bp;
 
 $tail: 1rem;
-@include bp.lg {
-
-  html #sidebar .profile-menu .dropdown-menu {
-    margin-top: 0.875rem;
-    border-top-left-radius: 0.5rem !important;
-
-    &::before {
-      content: '';
-      position: absolute;
-      top: calc(#{$tail} / -2 - 1px);
-      left: calc(1.5rem - 1px);
-      width: $tail;
-      height: $tail;
-      background: inherit;
-      border: solid var(--md-outline-variant);
-      border-width: 1px 0 0 1px;
-      rotate: 45deg;
-    }
-
-    &.show {
-      animation: bubble-in 0.2s ease-out;
-    }
-  }
-  :root[data-sidebar='collapsed'] #sidebar .profile-menu .dropdown-menu::before {
-    left: calc(0.75rem - 1px);
-  }
-  body:has(#sidebar .profile-menu .dropdown-menu.show)::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 1040;
-    background: var(--md-scrim);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-  }
-  #sidebar:has(.profile-menu .dropdown-menu.show) {
-    > nav,
-    .site-title,
-    .site-subtitle {
-      filter: blur(5px);
-      pointer-events: none;
-    }
-  }
-}
 @include bp.lt(bp.get(lg)) {
   $gap: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
   $bubble-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.25rem + 2px);
@@ -124,8 +80,7 @@ $tail: 1rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #sidebar #avatar:not(:hover, :focus-visible, [aria-expanded='true']),
-  #bottom-nav #sidebar-trigger:not([aria-expanded='true']) .nav-avatar img {
+  #sidebar #avatar:not(:hover, :focus-visible, [aria-expanded='true']) {
     animation: avatar-pulse 3s ease-out infinite;
   }
 }

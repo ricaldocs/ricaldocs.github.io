@@ -9,7 +9,7 @@
         {%- endif -%}
     </a>
 
-    <div class="profile-menu dropdown">
+    <div class="profile-menu dropup">
       <button
         type="button"
         id="avatar"
@@ -19,17 +19,23 @@
         aria-expanded="false"
         aria-haspopup="true"
         aria-controls="profile-dropdown"
-        aria-label="Menu profil"
+        aria-label="Lainnya"
       >
-        {%- if site.avatar != empty and site.avatar -%}
-          {%- capture avatar_url -%}
-            {% include media-url.html src=site.avatar %}
-          {%- endcapture -%}
-          <img src="{{- avatar_url -}}" width="112" height="112" alt="Logo {{ site.title | escape }}" decoding="async" onerror="this.style.display='none'">
-        {%- endif -%}
+        <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
       </button>
 
       <div id="profile-dropdown" class="dropdown-menu" aria-labelledby="avatar">
+        {% if site.data.contact.size > 0 %}
+          <div class="grid-section">
+            <p class="grid-heading">Tautan</p>
+            <div class="grid">
+              {% for entry in site.data.contact %}
+                {% include contact-link.html entry=entry variant='tile' %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
         {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
           <div class="grid-section">
             <p class="grid-heading">Tampilan</p>
@@ -49,35 +55,15 @@
             </div>
           </div>
         {% endunless %}
-
-        {% if site.data.contact.size > 0 %}
-          <div class="grid-section">
-            <p class="grid-heading">Tautan</p>
-            <div class="grid">
-              {% for entry in site.data.contact %}
-                {% include contact-link.html entry=entry variant='tile' %}
-              {% endfor %}
-            </div>
-          </div>
-        {% endif %}
       </div>
     </div>
-
-    <a class="site-title d-block" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <p class="site-subtitle mb-0">{{ site.tagline }}</p>
   </header>
-
-  <div id="sidebar-search" class="w-100">
-    <button type="button" id="sidebar-search-rail" class="btn btn-link" aria-label="Cari">
-      <i class="fas fa-search fa-fw" aria-hidden="true"></i>
-    </button>
-  </div>
 
   <nav class="flex-column flex-grow-1 w-100 ps-0" aria-label="Navigasi utama">
     <ul class="nav">
       <li class="nav-item{% if page.layout == 'home' %}{{ " active" }}{% endif %}">
         <a href="{{ '/' | relative_url }}" class="nav-link" title="{{ site.data.locales[include.lang].tabs.home }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>
-          <i class="fa-fw fas fa-home" aria-hidden="true"></i>
+          <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
           <span>{{ site.data.locales[include.lang].tabs.home }}</span>
         </a>
       </li>
@@ -85,14 +71,36 @@
         <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
           {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
           <a href="{{ tab.url | relative_url }}" class="nav-link" title="{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>
-            <i class="fa-fw {{ tab.icon }}" aria-hidden="true"></i>
+            {% case tab_name %}
+              {% when 'categories' %}
+                <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              {% when 'tags' %}
+                <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v7.2L12.8 21 21 12.8 11.2 3H4a1 1 0 0 0-1 1z"/><path d="M7.5 7.5h.01"/></svg>
+              {% when 'archives' %}
+                <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v12h14V8M9 12h6"/></svg>
+              {% when 'about' %}
+                {%- capture about_avatar -%}{% include media-url.html src=site.avatar %}{%- endcapture -%}
+                <img class="nav-photo" src="{{- about_avatar -}}" width="24" height="24" alt="" decoding="async">
+              {% else %}
+                <i class="fa-fw {{ tab.icon }}" aria-hidden="true"></i>
+            {% endcase %}
 
-            <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title }}</span>
+            {% if tab.url == '/about/' %}
+              <span>Profil</span>
+            {% else %}
+              <span>{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title }}</span>
+            {% endif %}
           </a>
         </li>
       {% endfor %}
     </ul>
+
   </nav>
+
+  <div class="sidebar-brand">
+    <p class="site-title d-block">{{ site.title }}</p>
+    <p class="site-subtitle mb-0">{{ site.tagline }}</p>
+  </div>
 
   <div class="sidebar-bottom d-flex flex-wrap align-items-center w-100">
     {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}

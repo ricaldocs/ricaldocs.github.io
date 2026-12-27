@@ -54,6 +54,11 @@
       object-fit: cover;
     }
 
+    [aria-current='page'] .nav-avatar img {
+      outline: 2px solid var(--md-on-surface);
+      outline-offset: 1px;
+    }
+
     [aria-current='page'],
     [aria-expanded='true'] {
       i {
@@ -132,6 +137,20 @@
       #avatar,
       #avatar-home {
         display: block;
+        margin-inline: auto;
+      }
+    }
+
+    // judul dan tagline sejajar tengah di bawah avatar
+    .sidebar-brand {
+      align-self: center;
+      width: 100%;
+      padding: 0 1rem 1.25rem;
+      text-align: center;
+
+      .site-title,
+      .site-subtitle {
+        width: auto;
         margin-inline: auto;
       }
     }

@@ -2,6 +2,7 @@
 @use '../abstracts/breakpoints' as bp;
 @use 'fonts';
 @use 'bottom-nav';
+@use 'profile-menu';
 
 :root {
   --md-shape-xs: #{v.$radius-xs};
@@ -329,69 +330,6 @@ search {
       outline-color: var(--md-primary);
     }
   }
-  &:has(.profile-menu .dropdown-menu.show) {
-    z-index: 1045;
-  }
-
-  .profile-menu {
-
-    .dropdown-menu {
-      background: var(--md-surface-container);
-      border: 1px solid var(--md-outline-variant);
-      border-radius: var(--md-shape-xl) !important;
-      box-shadow: 0 4px 16px rgb(0 0 0 / 18%);
-
-      .grid-section + .grid-section {
-        border-top-color: var(--md-outline-variant);
-      }
-
-      .grid-heading {
-        color: var(--md-on-surface-variant);
-      }
-
-      .dropdown-item {
-        border-radius: var(--md-shape-lg);
-        color: var(--md-on-surface-variant);
-        font-weight: 500;
-        transition: background-color var(--md-dur-short) var(--md-ease);
-
-        .tile-icon {
-          background: var(--md-surface-container-high);
-          color: var(--md-on-surface-variant);
-        }
-
-        &:hover,
-        &:focus-visible {
-          background: var(--md-surface-container-high);
-          color: var(--md-on-surface);
-
-          .tile-icon {
-            background: var(--md-secondary-container);
-            color: var(--md-on-secondary-container);
-          }
-        }
-
-        &.active {
-          color: var(--md-on-surface);
-
-          &:not(:hover, :focus-visible) {
-            background: transparent;
-          }
-
-          .tile-icon {
-            background: var(--md-secondary-container);
-            color: var(--md-on-secondary-container);
-
-            &::after {
-              background: var(--md-primary);
-              color: var(--md-on-primary);
-            }
-          }
-        }
-      }
-    }
-  }
-
   .sidebar-bottom {
     padding: 0 1rem 1rem 1.25rem;
     gap: 0.5rem;
@@ -694,98 +632,30 @@ footer {
   }
 }
 
-#sidebar-collapse {
-  display: none;
-}
-
 @include bp.lg {
-  #sidebar-collapse {
-    display: inline-flex;
-    width: 3rem;
-    height: 3rem;
-    padding: 0;
-    margin-right: 0.25rem;
-    border-radius: 50%;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    transition: background-color var(--md-dur-short) var(--md-ease);
-
-    i {
-      font-size: 1.15rem;
-      color: var(--md-on-surface-variant);
-    }
-
-    &:hover {
-      background: var(--md-hover);
-    }
-
-    &:active {
-      background: var(--md-pressed);
-    }
-  }
-
   #topbar #breadcrumb {
     margin-right: auto;
   }
 
-  #sidebar,
-  #main-wrapper {
-    transition:
-      width var(--md-dur-medium) var(--md-ease),
-      margin-left var(--md-dur-medium) var(--md-ease);
+  // Konten tetap di posisinya; sidebar yang melebar menimpa konten
+  #sidebar {
+    z-index: 1035;
   }
 
-  :root[data-sidebar='collapsed'] {
-    $rail: 6rem;
+  :root #main-wrapper {
+    margin-left: 6rem;
+  }
 
-    #sidebar {
-      width: $rail;
-      overflow-x: hidden;
-    }
+  :root #toc-popup {
+    left: 6rem;
+  }
 
-    #main-wrapper {
-      margin-left: $rail;
-    }
+  :root #back-to-top {
+    right: 1.5rem;
+  }
 
-    #sidebar .profile-wrapper {
-      padding: 1.25rem 0 0.5rem;
-      display: flex;
-      justify-content: center;
-    }
-
-    #sidebar #avatar {
-      width: 3rem;
-      height: 3rem;
-    }
-
-    #sidebar .site-title,
-    #sidebar .site-subtitle {
-      display: none !important;
-    }
-
-    #sidebar ul li.nav-item {
-      padding: 0 0.75rem;
-    }
-
-    #sidebar ul li.nav-item a.nav-link {
-      justify-content: center;
-      padding: 0;
-      gap: 0;
-
-      span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-      }
-    }
-
-    #back-to-top {
-      right: 1.5rem;
-    }
+  :root:not([data-sidebar='collapsed']) #sidebar {
+    box-shadow: 0 0 24px rgb(0 0 0 / 18%);
   }
 }
 
@@ -988,155 +858,15 @@ div[class^='language-'] .code-header,
 }
 
 @include bp.lg {
-  :root {
-    --sidebar-edge: #{v.$sidebar-width};
-  }
-
-  @media (min-width: bp.get(xxxl)) {
-    :root {
-      --sidebar-edge: #{v.$sidebar-width-large};
-    }
-  }
-
-  :root[data-sidebar='collapsed'] {
-    --sidebar-edge: 6rem;
-  }
-
   #sidebar {
     border-right: 1px solid var(--md-outline-variant);
-  }
-
-  #topbar #sidebar-collapse {
-    position: fixed;
-    top: calc((#{v.$topbar-height} - 2rem) / 2);
-    left: calc(var(--sidebar-edge) - 1rem - 0.5px);
-    width: 2rem;
-    height: 2rem;
-    margin: 0;
-    border: 1px solid var(--md-outline-variant);
-    background: var(--md-surface-container-low);
-    transition: left var(--md-dur-medium) var(--md-ease);
-
-    &:hover {
-      background: var(--md-secondary-container);
-    }
-
-    i {
-      font-size: 0.875rem;
-    }
   }
 
   #topbar #breadcrumb {
     margin-left: 0.5rem;
   }
-
-  :root[data-sidebar='collapsed'] #topbar #sidebar-collapse {
-    top: 1.5rem;
-    left: calc(var(--sidebar-edge) - 0.875rem - 0.5px);
-    width: 1.75rem;
-    height: 1.75rem;
-  }
-
-  :root[data-sidebar='collapsed'] #sidebar-collapse i {
-    transform: rotate(180deg);
-  }
-}
-@include bp.lg {
-  :root[data-sidebar='collapsed'] #sidebar #avatar {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
 }
 
-@include bp.lg {
-  :root #sidebar ul li.nav-item {
-    padding: 0 0.5rem;
-
-    a.nav-link {
-      min-height: 2.75rem;
-    }
-  }
-
-  :root #sidebar ul {
-    margin: 0.25rem 0 0.75rem;
-  }
-
-  :root:not([data-sidebar='collapsed']) #sidebar {
-    .profile-wrapper {
-      padding: 1.25rem 1.25rem 0.5rem;
-    }
-
-    #avatar {
-      width: 4rem;
-      height: 4rem;
-    }
-
-    .site-title {
-      margin: 1.125rem 0 0;
-      font-size: 1.25rem;
-    }
-
-    .site-subtitle {
-      font-size: 0.8125rem;
-    }
-
-    ul li.nav-item a.nav-link {
-      padding: 0 0.75rem;
-    }
-  }
-}
-
-#sidebar-search {
-  display: none;
-}
-
-@include bp.lg {
-  #sidebar-search {
-    display: block;
-    padding: 0.25rem 0.5rem 0.25rem;
-
-    search {
-      width: 100%;
-      max-width: none;
-      height: 2.75rem;
-      margin: 0 !important;
-    }
-
-    #search-input {
-      min-width: 0;
-      font-size: 0.875rem;
-    }
-  }
-
-  #sidebar-search-rail {
-    display: none;
-  }
-
-  :root[data-sidebar='collapsed'] {
-    #sidebar-search {
-      display: flex;
-      justify-content: center;
-
-      search {
-        display: none;
-      }
-    }
-
-    #sidebar-search-rail {
-      display: grid;
-      place-items: center;
-      width: 2.75rem;
-      height: 2.75rem;
-      padding: 0;
-      border-radius: 50%;
-      color: var(--md-on-surface-variant);
-
-      &:hover {
-        background: var(--md-hover);
-      }
-    }
-  }
-}
 
 .row > #search-result-wrapper {
   width: 100%;
@@ -1150,9 +880,6 @@ div[class^='language-'] .code-header,
     width: 75%;
   }
 
-  #sidebar #sidebar-search {
-    display: none;
-  }
 
   #panel-wrapper {
     position: sticky;
@@ -1201,5 +928,323 @@ div[class^='language-'] .code-header,
     .toc-border-cover {
       display: none;
     }
+  }
+}
+
+// Animasi sidebar: posisi ikon dan tinggi tiap elemen sama di kedua keadaan,
+// sehingga hanya lebar, opacity, dan skala avatar yang berubah
+@include bp.lg {
+  :root #sidebar {
+    $t: 320ms var(--md-ease);
+
+    transition:
+      width $t,
+      box-shadow $t;
+
+    &:not(:has(.dropdown-menu.show)) {
+      overflow-x: hidden;
+    }
+
+    .site-title,
+    .site-subtitle {
+      width: calc(#{v.$sidebar-width} - 3rem);
+      transition:
+        opacity 200ms ease 80ms,
+        visibility 0s;
+    }
+
+    .site-title {
+      margin: 1.125rem 0 0;
+      font-size: 1.25rem;
+      white-space: nowrap;
+    }
+
+    .site-subtitle {
+      font-size: 0.8125rem;
+    }
+
+    ul li.nav-item {
+      padding: 0 0.5rem;
+
+      a.nav-link {
+        min-height: 2.75rem;
+        padding: 0 0.75rem 0 1.75rem;
+        white-space: nowrap;
+
+        i {
+          flex-shrink: 0;
+        }
+
+        span {
+          min-width: 0;
+          overflow: hidden;
+          transition: opacity 200ms ease 80ms;
+        }
+      }
+    }
+
+
+
+    .sidebar-bottom {
+      flex-wrap: nowrap !important;
+      transition:
+        opacity 200ms ease 80ms,
+        visibility 0s;
+    }
+  }
+
+  @media (min-width: bp.get(xxxl)) {
+    :root #sidebar .site-title,
+    :root #sidebar .site-subtitle {
+      width: calc(#{v.$sidebar-width-large} - 3rem);
+    }
+
+  }
+
+  :root[data-sidebar='collapsed'] #sidebar {
+    width: 6rem;
+
+    .site-title,
+    .site-subtitle,
+    .sidebar-bottom,
+
+    ul li.nav-item a.nav-link span {
+      opacity: 0;
+      transition: opacity 120ms ease;
+    }
+
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root #sidebar,
+  :root #sidebar * {
+    transition: none !important;
+  }
+}
+
+// Judul dan tagline berada di bawah menu "Tentang"
+#sidebar .sidebar-brand {
+  padding: 0 1rem 1rem 2.25rem;
+
+  .site-title {
+    margin-top: 0;
+  }
+}
+
+@include bp.lg {
+  :root #sidebar .sidebar-brand .site-title {
+    margin: 0 0 0.25rem;
+  }
+}
+
+.nav-svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// Menu desktop bergaya daftar: ikon garis, baris lega, avatar sebagai "Profil"
+@include bp.lg {
+  :root #sidebar {
+    padding-top: 1rem;
+
+
+    > nav {
+      order: 2;
+      flex-grow: 0 !important;
+    }
+
+    // tombol Profil menempel di bawah, menunya terbuka ke atas
+    .profile-wrapper {
+      order: 4;
+      width: 100%;
+      margin: auto 0 0;
+      padding-block: 0 0.75rem;
+      padding: 0 0.5rem;
+    }
+
+    .sidebar-brand {
+      order: 3;
+      padding-top: 1.5rem;
+    }
+
+    // tema dan tautan sudah ada di menu Profil
+    .sidebar-bottom {
+      display: none !important;
+    }
+
+    ul {
+      margin: 0;
+
+      li.nav-item {
+        margin: 0;
+
+        a.nav-link {
+          min-height: 3.5rem;
+          gap: 1rem;
+          border-radius: 0.75rem;
+          font-size: 1rem;
+          font-weight: 400;
+          color: var(--md-on-surface);
+        }
+
+        &.active .nav-link {
+          background: transparent;
+          font-weight: 700;
+
+          .nav-svg {
+            stroke-width: 2.5;
+          }
+        }
+
+        a.nav-link:hover {
+          background: var(--md-surface-container-high);
+        }
+      }
+    }
+
+    #avatar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      height: 3.5rem;
+      margin: 0;
+      padding: 0 0 0 1.75rem;
+      overflow: hidden;
+      border-radius: 0.75rem !important;
+      box-shadow: none;
+      animation: none !important;
+      color: var(--md-on-surface);
+      font-size: 1rem;
+      white-space: nowrap;
+
+      &::after {
+        content: 'Lainnya';
+        transition: opacity 200ms ease 80ms;
+      }
+
+      &:hover,
+      &[aria-expanded='true'] {
+        background: var(--md-surface-container-high);
+      }
+    }
+
+    .profile-menu {
+      width: 100%;
+    }
+
+  }
+
+  :root[data-sidebar='collapsed'] #sidebar #avatar::after {
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+}
+
+// Sidebar ringkas: daftar menu, lalu "Lainnya" di dasar
+
+@include bp.lg {
+  :root #sidebar {
+    padding-block: 0.75rem 0;
+
+
+    .nav-svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      stroke-width: 2;
+    }
+
+    ul li.nav-item .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      min-height: 3.5rem;
+      padding: 0 0.75rem 0 1.75rem;
+      border: 0;
+      border-radius: 0.75rem;
+      background: transparent;
+      color: var(--md-on-surface);
+      font-size: 1rem;
+
+      &:hover {
+        background: var(--md-surface-container-high);
+      }
+
+      span {
+        font-size: 1rem;
+      }
+    }
+
+    .nav-photo {
+      flex-shrink: 0;
+      width: 1.75rem;
+      height: 1.75rem;
+      margin: 0 -0.125rem;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .active .nav-photo {
+      outline: 2px solid var(--md-on-surface);
+      outline-offset: 1px;
+    }
+  }
+
+}
+
+
+// Di bawah lebar panel kanan, pencarian di topbar berperilaku seperti di mobile
+@include bp.lt(bp.get(xl)) {
+  #topbar #search-trigger {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  #topbar search#search {
+    display: none;
+
+    &.d-flex {
+      flex: 1;
+      min-width: 0;
+      max-width: none;
+      height: 2.75rem;
+      margin: 0 !important;
+    }
+  }
+
+  #topbar:has(#search.d-flex) #breadcrumb {
+    display: none;
+  }
+
+  #search-hints {
+    display: block;
+  }
+}
+
+// Jarak tombol "Lainnya" dari tepi bawah sidebar
+@include bp.lg {
+  :root #sidebar .profile-wrapper {
+    padding: 0 0.5rem 1.25rem;
+  }
+}
+
+// Judul dan tagline sejajar dengan ikon menu
+@include bp.lg {
+  :root #sidebar .sidebar-brand {
+    align-self: stretch;
+    margin-top: auto; // menempel di dasar, tepat di atas "Lainnya"
+    padding: 1rem 1rem 0.75rem 2.25rem;
+  }
+
+  :root #sidebar .profile-wrapper {
+    margin-top: 0;
   }
 }

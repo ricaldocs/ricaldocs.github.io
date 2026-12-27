@@ -1,22 +1,31 @@
 <nav id="bottom-nav" aria-label="Navigasi bawah">
   <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>
-    <i class="fas fa-home fa-fw" aria-hidden="true"></i><span>{{ site.data.locales[include.lang].tabs.home }}</span>
+    <i><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></i><span>{{ site.data.locales[include.lang].tabs.home }}</span>
   </a>
   {% for tab in site.tabs %}
     {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
     <a href="{{ tab.url | relative_url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>
-      <i class="{{ tab.icon }} fa-fw" aria-hidden="true"></i><span>{{ site.data.locales[include.lang].tabs[tab_name] | default: tab.title }}</span>
+      {% case tab_name %}
+        {% when 'categories' %}
+          <i><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></i>
+        {% when 'tags' %}
+          <i><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v7.2L12.8 21 21 12.8 11.2 3H4a1 1 0 0 0-1 1z"/><path d="M7.5 7.5h.01"/></svg></i>
+        {% when 'archives' %}
+          <i><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v12h14V8M9 12h6"/></svg></i>
+        {% when 'about' %}
+          {%- capture about_avatar -%}{% include media-url.html src=site.avatar %}{%- endcapture -%}
+          <i class="nav-avatar"><img src="{{- about_avatar -}}" width="72" height="72" alt="" decoding="async"></i>
+        {% else %}
+          <i class="{{ tab.icon }} fa-fw" aria-hidden="true"></i>
+      {% endcase %}
+      {% if tab_name == 'about' %}
+        <span>Profil</span>
+      {% else %}
+        <span>{{ site.data.locales[include.lang].tabs[tab_name] | default: tab.title }}</span>
+      {% endif %}
     </a>
   {% endfor %}
   <button type="button" id="sidebar-trigger" aria-controls="sidebar" aria-expanded="false">
-    {%- if site.avatar != empty and site.avatar -%}
-      {%- capture avatar_url -%}
-        {% include media-url.html src=site.avatar %}
-      {%- endcapture -%}
-      <i class="nav-avatar" aria-hidden="true"><img src="{{- avatar_url -}}" width="72" height="72" alt="" decoding="async" onerror="this.style.display='none'"></i>
-    {%- else -%}
-      <i class="fas fa-ellipsis fa-fw" aria-hidden="true"></i>
-    {%- endif -%}
-    <span>Menu</span>
+    <i><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></i><span>Lainnya</span>
   </button>
 </nav>

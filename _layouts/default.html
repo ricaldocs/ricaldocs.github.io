@@ -64,26 +64,18 @@ layout: compress
 
         <script>
           (function () {
-            var wide = window.matchMedia('(min-width: 850px)');
             var xl = window.matchMedia('(min-width: 1200px)');
             var search = document.getElementById('search');
             var cancel = document.getElementById('search-cancel');
-            var slot = document.getElementById('sidebar-search');
             function place() {
               if (cancel.classList.contains('d-block')) { cancel.click(); }
               var input = search.querySelector('input');
               if (input.value) { input.value = ''; input.dispatchEvent(new Event('input')); }
               if (xl.matches) { document.getElementById('panel-search').appendChild(search); }
-              else if (wide.matches) { slot.appendChild(search); }
               else { cancel.parentNode.insertBefore(search, cancel); }
             }
             document.addEventListener('DOMContentLoaded', place);
-            wide.addEventListener('change', place);
             xl.addEventListener('change', place);
-            document.getElementById('sidebar-search-rail').addEventListener('click', function () {
-              document.getElementById('sidebar-collapse').click();
-              document.getElementById('search-input').focus();
-            });
           })();
         </script>
 

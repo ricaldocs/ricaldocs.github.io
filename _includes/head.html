@@ -129,13 +129,8 @@
 
   <script>
     (function () {
-      var d = document.documentElement, k = 'sidebar-collapsed';
-      try { if (localStorage.getItem(k) === '1') d.setAttribute('data-sidebar', 'collapsed'); } catch (e) {}
-      function label(b) {
-        var c = d.getAttribute('data-sidebar') === 'collapsed';
-        b.setAttribute('aria-expanded', String(!c));
-        b.setAttribute('aria-label', c ? 'Perluas sidebar' : 'Ciutkan sidebar');
-      }
+      var d = document.documentElement;
+      d.setAttribute('data-sidebar', 'collapsed');
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && document.body.hasAttribute('sidebar-display')) {
@@ -152,16 +147,37 @@
           sync();
           new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['sidebar-display'] });
         }
-        var b = document.getElementById('sidebar-collapse');
-        if (b) label(b);
-      });
-      document.addEventListener('click', function (e) {
-        var b = e.target.closest && e.target.closest('#sidebar-collapse');
-        if (!b) return;
-        var c = d.getAttribute('data-sidebar') === 'collapsed';
-        if (c) d.removeAttribute('data-sidebar'); else d.setAttribute('data-sidebar', 'collapsed');
-        try { localStorage.setItem(k, c ? '0' : '1'); } catch (err) {}
-        label(b);
+
+        var side = document.getElementById('sidebar');
+        if (!side) return;
+        // Jeda singkat agar sidebar tidak berkedip saat kursor hanya lewat
+        var timer;
+        var open = function () {
+          clearTimeout(timer);
+          d.removeAttribute('data-sidebar');
+        };
+        var close = function () {
+          clearTimeout(timer);
+          var el = document.activeElement;
+          if (side.matches(':hover') || side.querySelector('.dropdown-menu.show')) return;
+          if (side.contains(el) && el.matches(':focus-visible')) return;
+          d.setAttribute('data-sidebar', 'collapsed');
+        };
+        var later = function (fn, ms) {
+          clearTimeout(timer);
+          timer = setTimeout(fn, ms);
+        };
+        side.addEventListener('pointerenter', function (e) {
+          if (e.pointerType !== 'touch') later(open, 80);
+        });
+        side.addEventListener('pointerleave', function (e) {
+          if (e.pointerType !== 'touch') later(close, 180);
+        });
+        side.addEventListener('focusin', function (e) {
+          if (e.target.matches(':focus-visible')) open();
+        });
+        side.addEventListener('focusout', function () { setTimeout(close, 0); });
+        side.addEventListener('hidden.bs.dropdown', close);
       });
     })();
   </script>
