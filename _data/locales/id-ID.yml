@@ -13,6 +13,7 @@ tabs:
   hash: Hash
   sensor: Sensor
   filetype: Tipe Berkas
+  header: Header Email
 
 search:
   hint: cari dokumentasi

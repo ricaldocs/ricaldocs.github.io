@@ -48,6 +48,8 @@
           <a href="{{ tool.url | relative_url }}"{% if tool.url == page.url %} aria-current="page"{% endif %}>
             <span class="tool-icon">
             {% case tool_name %}
+              {% when 'header' %}
+                <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 6 9-6"/></svg>
               {% when 'filetype' %}
                 <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9zv6h6M9.5 13a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .7-1 1.2M12 18.5h.01"/></svg>
               {% when 'sensor' %}

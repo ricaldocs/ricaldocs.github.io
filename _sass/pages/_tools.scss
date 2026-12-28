@@ -1,7 +1,8 @@
 #mc,
 #hc,
 #rd,
-#ft {
+#ft,
+#mh {
   container-type: inline-size;
 
   [hidden] { display: none !important; }
@@ -124,7 +125,8 @@
 
   #mc-total,
   #hc-total,
-  #ft-total { margin: 1rem 0 0; font-weight: 500; color: var(--md-primary); }
+  #ft-total,
+  #mh-total { margin: 1rem 0 0; font-weight: 500; color: var(--md-primary); }
 
   ul { padding: 0; margin: 0; }
 
@@ -190,7 +192,8 @@
 
 #hc,
 #rd,
-#ft {
+#ft,
+#mh {
   input[type='text'],
   input[type='password'],
   textarea { width: 100%; flex: none; margin-bottom: 0.75rem; }
@@ -249,4 +252,43 @@
   canvas:focus-visible { outline: 2px solid var(--md-primary); outline-offset: -2px; }
   .bar .main { background: var(--md-primary); color: var(--md-surface); }
   button:disabled { opacity: 0.4; }
+}
+
+#mh {
+  .pick {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    margin: 0;
+    padding: 0 1.5rem;
+    border-radius: 2rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+
+    input { position: absolute; width: 1px; opacity: 0; }
+    &:focus-within { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+  }
+
+  textarea { font-family: var(--bs-font-monospace); font-size: 0.875rem; }
+  .bar .main { background: var(--md-primary); color: var(--md-surface); }
+  button:hover, .pick:hover { filter: brightness(0.94); }
+  p { overflow-wrap: anywhere; }
+
+  .warn {
+    margin: 0 0 2px;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.75rem;
+    background: var(--md-error-container);
+    color: var(--md-error);
+  }
+
+  .warn + dl { margin-top: 0.75rem; }
+
+  @container (max-width: 30rem) {
+    .bar > * { flex: 1 1 100%; }
+  }
 }

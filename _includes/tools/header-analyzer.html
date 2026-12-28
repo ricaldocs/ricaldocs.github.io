@@ -1,0 +1,11 @@
+<div id="mh">
+  <textarea id="mh-input" rows="8" placeholder="Tempel header lengkap atau seret berkas .eml ke sini" autocomplete="off" aria-label="Header email" spellcheck="false"></textarea>
+  <div class="bar">
+    <button type="button" id="mh-run" class="main">Analisis</button>
+    <label class="pick">Pilih berkas .eml<input type="file" accept=".eml,.txt,message/rfc822,text/plain"></label>
+    <button type="button" id="mh-clear">Bersihkan</button>
+  </div>
+  <p id="mh-total" role="status"></p>
+  <ul></ul>
+  <p class="note">Alat ini membaca hasil yang tercatat di header dan tidak memverifikasi ulang tanda tangan atau DNS. Header di bawah server penerima Anda bisa dipalsukan.</p>
+</div>

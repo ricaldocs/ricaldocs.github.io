@@ -1,7 +1,7 @@
 ---
 description: "Tentang Ricaldocs dan penulisnya, Risnanda Pascal: dokumentasi teknis self-hosted, privasi, dan keamanan siber."
 icon: fas fa-info-circle
-order: 8
+order: 9
 ---
 
 **Penulis: Risnanda Pascal** | **Update terakhir: November 2026**
