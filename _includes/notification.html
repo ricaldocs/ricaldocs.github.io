@@ -1,28 +1,46 @@
 <aside
   id="notification"
-  class="toast w-auto rounded-5 text-nowrap"
-  role="alert"
-  aria-live="assertive"
-  aria-atomic="true"
+  class="toast"
+  role="alertdialog"
+  aria-modal="true"
+  aria-labelledby="notification-title"
+  aria-describedby="notification-text"
   data-bs-animation="true"
   data-bs-autohide="false"
+  data-nosnippet
 >
-  <div class="d-flex align-items-center">
-    <div class="toast-body ps-3">
-      {{- site.data.locales[include.lang].notification.update_found -}}
-    </div>
-    <button
-      type="button"
-      class="btn btn-primary btn-sm rounded-2 py-0"
-      aria-label="Update"
-    >
-      {{- site.data.locales[include.lang].notification.update -}}
-    </button>
-    <button
-      type="button"
-      class="btn-close mx-3 ms-2"
-      data-bs-dismiss="toast"
-      aria-label="Close"
-    ></button>
-  </div>
+  <span class="update-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg>
+  </span>
+  <p id="notification-title">Pembaruan tersedia</p>
+  <p id="notification-text">{{- site.data.locales[include.lang].notification.update_found -}}. Perbarui untuk memuat konten terbaru.</p>
+  <button type="button" class="update-now" aria-label="Update">
+    {{- site.data.locales[include.lang].notification.update -}}
+  </button>
+  <button type="button" class="update-later" data-bs-dismiss="toast">Nanti</button>
 </aside>
+<script>
+  (function () {
+    var box = document.getElementById('notification');
+    var locked = [];
+    var last;
+    var unlock = function () {
+      if (!locked.length) return;
+      locked.forEach(function (el) { el.inert = false; });
+      locked = [];
+      if (last && last.focus) last.focus();
+    };
+    box.addEventListener('shown.bs.toast', function () {
+      last = document.activeElement;
+      locked = Array.prototype.filter.call(document.body.children, function (el) {
+        return el !== box && el.tagName !== 'SCRIPT' && !el.inert;
+      });
+      locked.forEach(function (el) { el.inert = true; });
+      box.querySelector('.update-now').focus();
+    });
+    box.addEventListener('hide.bs.toast', unlock);
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') box.querySelector('.update-later').click();
+    });
+  })();
+</script>

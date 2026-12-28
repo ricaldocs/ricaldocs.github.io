@@ -1,50 +1,81 @@
 @use '../abstracts/variables' as v;
 @use '../abstracts/breakpoints' as bp;
 @use '../abstracts/placeholders';
-#notification {
-  @-webkit-keyframes popup {
-    from {
-      opacity: 0;
-      bottom: 10%;
+body:has(#notification.show)::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+  background: var(--md-scrim);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+body:has(#notification.show) {
+  overflow: hidden;
+}
+
+html body #notification.toast.show {
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100% - 2rem, 22rem);
+  height: fit-content;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  overflow-y: auto;
+  text-align: center;
+  color: var(--md-on-surface);
+  background: var(--md-surface-container-high);
+  border: 0;
+  border-radius: 1.75rem;
+  box-shadow: none;
+
+  .update-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 1rem;
+    border-radius: 1rem;
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+
+    svg {
+      width: 1.75rem;
+      height: 1.75rem;
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
   }
 
-  @keyframes popup {
-    from {
-      opacity: 0;
-      bottom: 10%;
+  p { margin: 0 0 0.5rem; }
+  #notification-title { font-size: 1.375rem; line-height: 1.75rem; }
+  #notification-text { margin-bottom: 1.5rem; color: var(--md-on-surface-variant); }
+
+  button {
+    width: 100%;
+    min-height: 3rem;
+    border: 0;
+    border-radius: 2rem;
+    font-weight: 500;
+
+    &:focus-visible {
+      outline: 2px solid var(--md-primary);
+      outline-offset: 2px;
     }
   }
 
-  &.toast {
-    background-color: var(--menu-bg);
-    border: 1px solid var(--menu-border-color);
-    border-radius: v.$radius-lg;
-    box-shadow: none;
-
-    &.show {
-      position: fixed;
-      left: 50%;
-      bottom: 30%;
-      max-width: calc(100vw - 2rem);
-      transform: translateX(-50%);
-      -webkit-animation: popup 0.8s;
-      animation: popup 0.8s;
-    }
-
-    .toast-body {
-      line-height: 1.25rem;
-      font-family: v.$font-family-heading;
-    }
-
-    button[aria-label='Update'] {
-      font-size: 0.8rem;
-    }
-
-    .btn-close {
-      font-size: 0.625rem;
-    }
-  }
+  .update-now { background: var(--md-primary); color: var(--md-surface); }
+  .update-later { margin-top: 0.25rem; background: transparent; color: var(--md-primary); }
 }
 
 #toc-popup {
