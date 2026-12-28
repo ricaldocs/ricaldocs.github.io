@@ -11,6 +11,7 @@ tabs:
   about: About
   metadata: Metadata
   hash: Hash
+  sensor: Sensor
 
 search:
   hint: search

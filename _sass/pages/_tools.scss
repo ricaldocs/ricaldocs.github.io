@@ -1,5 +1,6 @@
 #mc,
-#hc {
+#hc,
+#rd {
   container-type: inline-size;
 
   [hidden] { display: none !important; }
@@ -185,7 +186,8 @@
 
 #tool-article h2 { margin-top: 2rem; }
 
-#hc {
+#hc,
+#rd {
   input[type='text'],
   input[type='password'],
   textarea { width: 100%; flex: none; margin-bottom: 0.75rem; }
@@ -231,4 +233,17 @@
     dl > div { grid-template-columns: 7rem minmax(0, 1fr); }
     dd { grid-area: 1 / 2; }
   }
+}
+
+#rd {
+  #rd-status { margin: 1rem 0; font-weight: 500; color: var(--md-primary); }
+  .stage { padding: 0.5rem; margin-bottom: 0.75rem; text-align: center; border-radius: 1.25rem; background: var(--md-surface-container-low); }
+  canvas { display: inline-block; max-width: 100%; max-height: 70vh; vertical-align: top; touch-action: none; cursor: crosshair; }
+  .bar { margin-bottom: 0.5rem; }
+  .stage { max-height: 75vh; overflow: auto; }
+  .stage.zoom canvas { width: 200%; max-width: none; max-height: none; }
+  canvas.pan { touch-action: auto; cursor: grab; }
+  canvas:focus-visible { outline: 2px solid var(--md-primary); outline-offset: -2px; }
+  .bar .main { background: var(--md-primary); color: var(--md-surface); }
+  button:disabled { opacity: 0.4; }
 }

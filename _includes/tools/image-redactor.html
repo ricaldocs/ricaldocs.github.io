@@ -1,0 +1,51 @@
+<div id="rd">
+  <label class="drop">
+    <i class="fas fa-eye-slash" aria-hidden="true"></i>
+    <strong>Pilih, seret, atau tempel gambar</strong>
+    <small>JPG, PNG, WebP, dan format lain yang didukung browser</small>
+    <input type="file" accept="image/*">
+  </label>
+  <p id="rd-status" role="status"></p>
+  <div id="rd-editor" hidden>
+    <fieldset>
+      <legend>Bentuk</legend>
+      <div class="chips">
+        <label><input type="radio" name="rd-shape" value="rect" checked><span>Kotak</span></label>
+        <label><input type="radio" name="rd-shape" value="oval"><span>Oval</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Warna blok</legend>
+      <div class="chips">
+        <label><input type="radio" name="rd-color" value="#000000" checked><span>Hitam</span></label>
+        <label><input type="radio" name="rd-color" value="#ffffff"><span>Putih</span></label>
+        <label><input type="radio" name="rd-color" value="#6750a4"><span>Ungu</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Gerakan jari atau kursor</legend>
+      <div class="chips">
+        <label><input type="radio" name="rd-mode" value="draw" checked><span>Tandai</span></label>
+        <label><input type="radio" name="rd-mode" value="pan"><span>Geser</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Tampilan</legend>
+      <div class="chips">
+        <label><input type="radio" name="rd-view" value="fit" checked><span>Utuh</span></label>
+        <label><input type="radio" name="rd-view" value="zoom"><span>Perbesar</span></label>
+      </div>
+    </fieldset>
+    <div class="stage"><canvas tabindex="0" aria-label="Gambar. Enter menambah blok, tombol panah memindahkan, Shift dan panah mengubah ukuran"></canvas></div>
+    <div class="bar">
+      <button type="button" data-act="undo">Urungkan</button>
+      <button type="button" data-act="reset">Hapus semua blok</button>
+      <button type="button" data-act="close">Ganti gambar</button>
+    </div>
+    <div class="bar">
+      <button type="button" class="main" data-act="png">Unduh PNG</button>
+      <button type="button" data-act="jpg">Unduh JPG</button>
+    </div>
+  </div>
+  <p class="note">Blok solid hanya menutup area yang Anda tandai. Periksa juga pantulan, kode QR, nama berkas, dan teks kecil.</p>
+</div>
