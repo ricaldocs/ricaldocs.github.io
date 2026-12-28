@@ -5,9 +5,9 @@ layout: default
   <h1 class="dynamic-title">{{ page.title }}</h1>
   <div class="content">
     <p>{{ page.description }}</p>
-    {% include metadata-cleaner.html %}
-    <noscript><p>Aktifkan JavaScript untuk memakai pembersih metadata.</p></noscript>
-    <div id="mc-article">
+    {% include tools/{{ page.widget }} %}
+    <noscript><p>Aktifkan JavaScript untuk memakai alat ini.</p></noscript>
+    <div id="tool-article">
       {{ content }}
       <h2>Pertanyaan umum</h2>
       {% for item in page.faq %}
@@ -48,7 +48,6 @@ layout: default
   }
 </script>
 
-{% assign scripts = 'lib/jszip.min,lib/pdf-lib.min,metadata-inspect,metadata-cleaner' | split: ',' %}
-{% for file in scripts %}
-  <script defer src="{{ '/assets/js/metadata/' | append: file | append: '.js' | relative_url }}"></script>
+{% for file in page.scripts %}
+  <script defer src="{{ '/assets/js/' | append: file | append: '.js' | relative_url }}"></script>
 {% endfor %}

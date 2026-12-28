@@ -1,5 +1,11 @@
 ---
-layout: metadata
+layout: tool
+widget: metadata-cleaner.html
+scripts:
+  - metadata/lib/jszip.min
+  - metadata/lib/pdf-lib.min
+  - metadata/metadata-inspect
+  - metadata/metadata-cleaner
 title: Pembersih Metadata
 description: "Lihat dan hapus metadata EXIF, lokasi GPS, dan nama penulis dari foto, PDF, dokumen Office, dan MP3. Gratis, diproses di browser tanpa unggah."
 icon: fas fa-shield-halved

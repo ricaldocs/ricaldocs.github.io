@@ -10,6 +10,7 @@ tabs:
   archives: Arsip
   about: Tentang
   metadata: Metadata
+  hash: Hash
 
 search:
   hint: cari dokumentasi

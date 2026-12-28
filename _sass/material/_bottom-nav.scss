@@ -4,6 +4,13 @@
   display: none;
 }
 
+@include bp.lg {
+  #tools-menu,
+  #tools-mask {
+    display: none !important;
+  }
+}
+
 @include bp.lt(bp.get(lg)) {
   $gap: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
   $above: calc(env(safe-area-inset-bottom, 0px) + 5rem);
@@ -60,7 +67,8 @@
     }
 
     [aria-current='page'],
-    [aria-expanded='true'] {
+    [aria-expanded='true'],
+    .is-current {
       i {
         background: var(--md-secondary-container);
         color: var(--md-on-secondary-container);
@@ -103,7 +111,9 @@
   body:has(#search.d-flex) #bottom-nav {
     display: none;
   }
-  html #sidebar {
+  html #sidebar,
+  html #tools-menu {
+    position: fixed;
     top: auto;
     right: 0;
     bottom: $gap;
@@ -165,9 +175,71 @@
     }
   }
 
-  [sidebar-display] #sidebar {
+  [sidebar-display] #sidebar,
+  [tools-display] #tools-menu {
     transform: none;
     visibility: visible;
+  }
+
+  html #tools-menu {
+    padding: 1.75rem 0.5rem 1.25rem;
+    background: var(--md-surface-container-low);
+    color: var(--md-on-surface);
+    text-align: center;
+
+    #tools-heading {
+      margin: 0 0 1.25rem;
+      font-size: 1.75rem;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--site-title-color);
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 0.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      width: 5rem;
+    }
+
+    a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--md-on-surface-variant);
+      font-size: 0.8125rem;
+      line-height: 1.3;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+
+      .tool-icon {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        background: var(--md-surface-container-high);
+      }
+
+      &:hover .tool-icon,
+      &:active .tool-icon,
+      &[aria-current='page'] .tool-icon {
+        background: var(--md-secondary-container);
+        color: var(--md-on-secondary-container);
+      }
+    }
+  }
+
+  body[tools-display] {
+    overflow: hidden;
   }
 
   body {
@@ -189,12 +261,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html #tools-menu,
   html #sidebar {
     transition: none !important;
   }
 }
 
 @media print {
+  #tools-menu,
+  #tools-mask,
   #bottom-nav {
     display: none !important;
   }

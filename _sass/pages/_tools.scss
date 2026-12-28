@@ -1,4 +1,5 @@
-#mc {
+#mc,
+#hc {
   container-type: inline-size;
 
   [hidden] { display: none !important; }
@@ -80,7 +81,10 @@
 
   .bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-  #mc-filter {
+  #mc-filter,
+  input[type='text'],
+  input[type='password'],
+  textarea {
     flex: 1 1 12rem;
     min-width: 0;
     height: 3rem;
@@ -116,7 +120,8 @@
     a:first-child { background: var(--md-primary); color: var(--md-surface); }
   }
 
-  #mc-total { margin: 1rem 0 0; font-weight: 500; color: var(--md-primary); }
+  #mc-total,
+  #hc-total { margin: 1rem 0 0; font-weight: 500; color: var(--md-primary); }
 
   ul { padding: 0; margin: 0; }
 
@@ -130,7 +135,7 @@
     img { display: block; max-width: 100%; max-height: 14rem; margin: 0 0 0.75rem; border-radius: 0.75rem; }
   }
 
-  h2 { margin: 0 0 0.5rem; font-size: 1.125rem; overflow-wrap: anywhere; }
+  h2 { margin: 0 0 0.5rem; padding: 0; border: 0; font-size: 1.125rem; overflow-wrap: anywhere; }
 
   .count {
     display: inline-block;
@@ -178,4 +183,52 @@
   }
 }
 
-#mc-article h2 { margin-top: 2rem; }
+#tool-article h2 { margin-top: 2rem; }
+
+#hc {
+  input[type='text'],
+  input[type='password'],
+  textarea { width: 100%; flex: none; margin-bottom: 0.75rem; }
+
+  textarea { height: auto; min-height: 6rem; padding: 0.875rem 1.25rem; border-radius: 1.25rem; resize: vertical; }
+
+  fieldset { margin: 1.5rem 0; padding: 0; border: 0; }
+  legend { float: none; padding: 0 0 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--md-primary); }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    input { position: absolute; width: 1px; opacity: 0; }
+
+    span {
+      display: block;
+      padding: 0.375rem 1rem;
+      cursor: pointer;
+      border: 1px solid var(--md-outline-variant);
+      border-radius: 0.5rem;
+    }
+
+    input:checked + span { border-color: transparent; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    input:focus-visible + span { outline: 2px solid var(--md-primary); }
+  }
+
+  progress { display: block; width: 100%; height: 0.25rem; accent-color: var(--md-primary); }
+  dd { font-family: var(--bs-font-monospace); font-size: 0.8125rem; }
+  dd button { min-height: 2rem; font-family: var(--bs-font-sans-serif); margin-top: 0.25rem; padding: 0 0.875rem; font-size: 0.75rem; }
+
+  .count { border-radius: 0.5rem; overflow-wrap: anywhere; }
+  .count.bad { background: var(--md-error-container); color: var(--md-error); }
+  .chips label, .drop { position: relative; }
+  .chips span { display: flex; align-items: center; min-height: 2.5rem; }
+  textarea:focus-visible, input[type='password']:focus-visible, button:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+  dd button { min-height: 2.5rem; }
+  dl > div { grid-template-columns: minmax(0, 1fr); }
+  dd { grid-area: auto; }
+
+  @container (min-width: 36rem) {
+    dl > div { grid-template-columns: 7rem minmax(0, 1fr); }
+    dd { grid-area: 1 / 2; }
+  }
+}

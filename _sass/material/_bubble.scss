@@ -5,7 +5,8 @@ $tail: 1rem;
   $gap: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
   $bubble-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.25rem + 2px);
 
-  html #sidebar {
+  html #sidebar,
+  html #tools-menu {
     bottom: $bubble-bottom;
     width: min(100% - 1rem, 22rem);
     max-height: calc(100dvh - 7rem - env(safe-area-inset-bottom, 0px));
@@ -19,8 +20,13 @@ $tail: 1rem;
       visibility var(--md-dur-medium);
   }
 
+  html #tools-menu {
+    transform-origin: calc(100% - 7px - (100% - 14px) * 1.5 / 7) 100%;
+  }
+
   html [sidebar-display] #sidebar,
-  html body[sidebar-display] #sidebar {
+  html body[sidebar-display] #sidebar,
+  html body[tools-display] #tools-menu {
     transform: none;
     opacity: 1;
   }
@@ -35,12 +41,20 @@ $tail: 1rem;
     }
   }
 
-  html #mask {
+  #tools-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 1030;
+  }
+
+  html #mask,
+  html #tools-mask {
     background: var(--md-scrim);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
-  body[sidebar-display] #bottom-nav {
+  body[sidebar-display] #bottom-nav,
+  body[tools-display] #bottom-nav {
     z-index: 1041;
 
     > a {
@@ -49,10 +63,18 @@ $tail: 1rem;
     }
   }
 
-  #bottom-nav #sidebar-trigger {
+  body[sidebar-display] #tools-trigger,
+  body[tools-display] #sidebar-trigger {
+    filter: blur(3px);
+    pointer-events: none;
+  }
+
+  #bottom-nav #sidebar-trigger,
+  #bottom-nav #tools-trigger {
     position: relative;
   }
-  body[sidebar-display] #bottom-nav #sidebar-trigger::after {
+  body[sidebar-display] #bottom-nav #sidebar-trigger::after,
+  body[tools-display] #bottom-nav #tools-trigger::after {
     content: '';
     position: absolute;
     left: calc(50% - #{$tail} / 2);

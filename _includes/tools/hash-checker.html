@@ -1,0 +1,23 @@
+<div id="hc">
+  <label class="drop">
+    <i class="fas fa-hashtag" aria-hidden="true"></i>
+    <strong>Pilih atau seret berkas</strong>
+    <small>Semua jenis berkas, termasuk yang berukuran besar</small>
+    <input type="file" multiple>
+  </label>
+  <fieldset>
+    <legend>Algoritma</legend>
+    <div class="chips"></div>
+  </fieldset>
+  <textarea id="hc-expected" placeholder="Hash pembanding atau isi SHA256SUMS" aria-label="Hash pembanding" spellcheck="false"></textarea>
+  <input type="password" id="hc-key" placeholder="Kunci HMAC (opsional)" aria-label="Kunci HMAC" autocomplete="off">
+  <textarea id="hc-text" placeholder="Atau tulis teks di sini" aria-label="Teks yang akan di-hash" spellcheck="false"></textarea>
+  <div class="bar">
+    <button type="button" id="hc-run">Hitung hash teks</button>
+    <button type="button" id="hc-export" hidden>Unduh daftar checksum</button>
+    <button type="button" id="hc-clear">Bersihkan</button>
+  </div>
+  <p id="hc-total" role="status"></p>
+  <ul></ul>
+  <p class="note">Hash yang cocok hanya berarti berkas sama dengan acuan. Ambil acuan dari sumber tepercaya lewat HTTPS atau yang bertanda tangan.</p>
+</div>

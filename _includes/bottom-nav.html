@@ -2,7 +2,9 @@
   <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>
     <i><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></i><span>{{ site.data.locales[include.lang].tabs.home }}</span>
   </a>
+  {% assign tools = site.tabs | where: 'layout', 'tool' %}
   {% for tab in site.tabs %}
+    {% if tab.layout == 'tool' %}{% continue %}{% endif %}
     {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
     <a href="{{ tab.url | relative_url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>
       {% case tab_name %}
@@ -12,8 +14,6 @@
           <i><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v7.2L12.8 21 21 12.8 11.2 3H4a1 1 0 0 0-1 1z"/><path d="M7.5 7.5h.01"/></svg></i>
         {% when 'archives' %}
           <i><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v4H3zM5 8v12h14V8M9 12h6"/></svg></i>
-        {% when 'metadata' %}
-          <i><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.7 8 9 4.8-1.3 8-4.5 8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg></i>
         {% when 'about' %}
           {%- capture about_avatar -%}{% include media-url.html src=site.avatar %}{%- endcapture -%}
           <i class="nav-avatar"><img src="{{- about_avatar -}}" width="72" height="72" alt="" decoding="async"></i>
@@ -27,7 +27,63 @@
       {% endif %}
     </a>
   {% endfor %}
+  {% if tools.size > 0 %}
+    <button type="button" id="tools-trigger" aria-controls="tools-menu" aria-expanded="false" aria-haspopup="dialog"{% if page.layout == 'tool' %} class="is-current"{% endif %}>
+      <i><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></i><span>Tools</span>
+    </button>
+  {% endif %}
   <button type="button" id="sidebar-trigger" aria-controls="sidebar" aria-expanded="false">
     <i><svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></i><span>Lainnya</span>
   </button>
 </nav>
+
+{% if tools.size > 0 %}
+  <div id="tools-mask" hidden></div>
+  <div id="tools-menu" role="dialog" aria-modal="true" aria-labelledby="tools-heading">
+    <p id="tools-heading">Tools</p>
+    <ul>
+      {% for tool in tools %}
+        {% capture tool_name %}{{ tool.url | split: '/' }}{% endcapture %}
+        <li>
+          <a href="{{ tool.url | relative_url }}"{% if tool.url == page.url %} aria-current="page"{% endif %}>
+            <span class="tool-icon">
+            {% case tool_name %}
+              {% when 'hash' %}
+                <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 7 21M17 3l-2 18M4 8.5h17M3 15.5h17"/></svg>
+              {% when 'metadata' %}
+                <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.7 8 9 4.8-1.3 8-4.5 8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>
+              {% else %}
+                <i class="{{ tool.icon }} fa-fw" aria-hidden="true"></i>
+            {% endcase %}
+            </span>
+            <span>{{ site.data.locales[include.lang].tabs[tool_name] | default: tool.title }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <script>
+    (function () {
+      var trigger = document.getElementById('tools-trigger');
+      var menu = document.getElementById('tools-menu');
+      var mask = document.getElementById('tools-mask');
+      var set = function (open) {
+        document.body.toggleAttribute('tools-display', open);
+        trigger.setAttribute('aria-expanded', String(open));
+        mask.hidden = !open;
+      };
+      trigger.addEventListener('click', function () {
+        set(!document.body.hasAttribute('tools-display'));
+      });
+      mask.addEventListener('click', function () { set(false); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && document.body.hasAttribute('tools-display')) {
+          set(false);
+          trigger.focus();
+        }
+      });
+      window.matchMedia('(min-width: 850px)').addEventListener('change', function () { set(false); });
+      window.addEventListener('pagehide', function () { set(false); });
+    })();
+  </script>
+{% endif %}

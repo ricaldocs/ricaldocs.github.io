@@ -10,6 +10,7 @@ tabs:
   archives: Archives
   about: About
   metadata: Metadata
+  hash: Hash
 
 search:
   hint: search
