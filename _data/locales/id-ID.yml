@@ -12,6 +12,7 @@ tabs:
   metadata: Metadata
   hash: Hash
   sensor: Sensor
+  filetype: Tipe Berkas
 
 search:
   hint: cari dokumentasi

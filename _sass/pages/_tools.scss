@@ -1,6 +1,7 @@
 #mc,
 #hc,
-#rd {
+#rd,
+#ft {
   container-type: inline-size;
 
   [hidden] { display: none !important; }
@@ -122,7 +123,8 @@
   }
 
   #mc-total,
-  #hc-total { margin: 1rem 0 0; font-weight: 500; color: var(--md-primary); }
+  #hc-total,
+  #ft-total { margin: 1rem 0 0; font-weight: 500; color: var(--md-primary); }
 
   ul { padding: 0; margin: 0; }
 
@@ -187,7 +189,8 @@
 #tool-article h2 { margin-top: 2rem; }
 
 #hc,
-#rd {
+#rd,
+#ft {
   input[type='text'],
   input[type='password'],
   textarea { width: 100%; flex: none; margin-bottom: 0.75rem; }

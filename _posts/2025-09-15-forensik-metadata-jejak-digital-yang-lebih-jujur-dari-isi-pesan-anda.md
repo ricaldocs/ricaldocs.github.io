@@ -105,7 +105,7 @@ Dua gambar telah disiapkan di cloud: [cloud.privoss.web.id](https://cloud.privos
 
 **Cara Submit:**
 
-Kirim hasil temuan ke [contact@privoss.web.id](mailto:contact@privoss.web.id) dengan format bebas:
+Kirim hasil temuan ke [risnanda@privoss.web.id](mailto:risnanda@privoss.web.id) dengan format bebas:
 - Screenshot output tool yang dipakai, atau
 - File teks berisi hasil ekstraksi, atau
 - Tulisan singkat berisi jawaban + penjelasan cara mendapatkannya.
