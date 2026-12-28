@@ -278,3 +278,31 @@
     padding-bottom: 0;
   }
 }
+
+// Pembatas antara Profil dan Tools. Posisi absolut agar lebar dan posisi tombol tidak bergeser.
+@include bp.lt(bp.get(lg)) {
+  #bottom-nav {
+    a i,
+    button i {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-block: 0.125rem;
+    }
+
+    #tools-trigger {
+      position: relative;
+      margin-left: 0.625rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -0.3125rem;
+        width: 1px;
+        height: 1.5rem;
+        translate: -50% -50%;
+        background: var(--md-outline);
+      }
+    }
+  }
+}

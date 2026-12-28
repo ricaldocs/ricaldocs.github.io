@@ -26,8 +26,8 @@ Platform ini didedikasikan untuk tiga pilar kemandirian digital:
 | Pilar               | Makna                                                              | Mengapa Penting                                    |
 | ------------------- | ------------------------------------------------------------------ | -------------------------------------------------- |
 | Kemandirian Digital | Tidak bergantung pada layanan proprietary yang membatasi kebebasan | Mengurangi ketergantungan pada ekosistem tertutup  |
-| Privasi Digital     | Melindungi data pribadi dari pengawasan dan eksploitasi komersial  | Data adalah milik Anda, bukan komoditas perusahaan |
-| Kontrol Penuh       | Pengguna berhak menentukan cara mengelola dan memiliki data mereka | Kepemilikan data adalah fondasi kebebasan digital  |
+| Privasi Digital     | Melindungi data pribadi dari pengawasan dan eksploitasi komersial  | Data adalah milik pengguna, bukan komoditas perusahaan |
+| Kontrol Penuh       | Pengguna berhak menentukan cara mengelola dan memiliki data        | Kepemilikan data adalah fondasi kebebasan digital  |
 
 ## Jenis Konten
 

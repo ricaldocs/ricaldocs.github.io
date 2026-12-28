@@ -1229,3 +1229,43 @@ div[class^='language-'] .code-header,
     margin-top: 0;
   }
 }
+
+// Profil dan tombol "Lainnya" tetap menempel di dasar sidebar saat menu digulir.
+#sidebar .nav-profile {
+  display: none;
+}
+
+@include bp.lg {
+  :root #sidebar {
+    scroll-padding-bottom: 9rem;
+
+    .profile-wrapper {
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+      flex-shrink: 0;
+      margin-top: auto;
+      padding-top: 0.5rem;
+      background: var(--md-surface-container-low);
+    }
+
+    .nav-profile {
+      display: flex;
+
+      li.nav-item {
+        padding: 0;
+      }
+    }
+
+    .nav-about {
+      display: none;
+    }
+  }
+}
+
+// Judul dan deskripsi situs hanya tampil di sidebar mobile.
+@include bp.lg {
+  :root #sidebar .sidebar-brand {
+    display: none;
+  }
+}

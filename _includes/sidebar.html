@@ -9,6 +9,20 @@
         {%- endif -%}
     </a>
 
+    {%- for tab in site.tabs -%}
+      {%- if tab.url == '/about/' -%}
+        {%- capture about_avatar -%}{% include media-url.html src=site.avatar %}{%- endcapture -%}
+        <ul class="nav nav-profile">
+          <li class="nav-item{% if tab.url == page.url %} active{% endif %}">
+            <a href="{{ tab.url | relative_url }}" class="nav-link" title="Profil"{% if tab.url == page.url %} aria-current="page"{% endif %}>
+              <img class="nav-photo" src="{{- about_avatar -}}" width="24" height="24" alt="" decoding="async">
+              <span>Profil</span>
+            </a>
+          </li>
+        </ul>
+      {%- endif -%}
+    {%- endfor %}
+
     <div class="profile-menu dropup">
       <button
         type="button"
@@ -68,7 +82,7 @@
         </a>
       </li>
       {% for tab in site.tabs %}
-        <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
+        <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}{% if tab.url == '/about/' %} nav-about{% endif %}">
           {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
           <a href="{{ tab.url | relative_url }}" class="nav-link" title="{{ site.data.locales[include.lang].tabs.[tab_name] | default: tab.title }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>
             {% case tab_name %}
