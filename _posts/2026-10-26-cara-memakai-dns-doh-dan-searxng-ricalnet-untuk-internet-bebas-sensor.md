@@ -22,21 +22,21 @@ Privoss menyediakan dua layanan untuk menjawab tantangan tersebut:
 1. Resolver DNS yang tidak mencatat log, memblokir iklan, dan memfilter domain berbahaya.
 2. Metasearch engine yang mengutamakan privasi dan bebas iklan pelacak.
 
-Kedua layanan ini dirancang dengan prinsip zero-logging (tidak mencatat aktivitas pengguna) dan security filtering (memblokir iklan serta domain berbahaya). Artikel ini akan menjelaskan cara menggunakan keduanya, sekaligus alasan teknis di balik setiap langkah agar Anda tidak sekadar mengikuti instruksi, tetapi memahami mekanismenya.
+Kedua layanan ini dirancang dengan prinsip zero-logging (tidak mencatat aktivitas pengguna) dan security filtering (memblokir iklan serta domain berbahaya). Artikel ini akan menjelaskan cara menggunakan keduanya, sekaligus alasan teknis di balik setiap langkah agar tidak sekadar mengikuti instruksi, tetapi memahami mekanismenya.
 
 ## Bagian 1: DNS Server Privoss
 
 ### Mengapa DNS?
 
-DNS (Domain Name System) adalah "buku telepon" internet, ia menerjemahkan nama domain (misalnya `example.com`) menjadi alamat IP yang dapat dijangkau komputer. Setiap kali Anda membuka situs web, perangkat Anda mengirim kueri DNS ke resolver.
+DNS (Domain Name System) adalah "buku telepon" internet, ia menerjemahkan nama domain (misalnya `example.com`) menjadi alamat IP yang dapat dijangkau komputer. Setiap kali membuka situs web, perangkat mengirim kueri DNS ke resolver.
 
 Masalahnya, resolver bawaan ISP umumnya:
 
-- Mencatat log aktivitas Anda (situs apa yang dikunjungi, kapan, seberapa sering).
+- Mencatat log aktivitas (situs apa yang dikunjungi, kapan, seberapa sering).
 - Memblokir domain tertentu atas dasar kebijakan penyedia.
-- Tidak memfilter domain berbahaya maupun domain periklanan, sehingga Anda rentan terhadap iklan, phishing, dan malware.
+- Tidak memfilter domain berbahaya maupun domain periklanan, sehingga rentan terhadap iklan, phishing, dan malware.
 
-Dengan mengganti resolver DNS ke Privoss, Anda memindahkan lapisan resolusi ke server yang:
+Dengan mengganti resolver DNS ke Privoss, memindahkan lapisan resolusi ke server yang:
 
 - Tidak menyimpan log kueri.
 - Memblokir domain iklan dan pelacak pada level DNS (sebelum koneksi ke server iklan terjadi).
@@ -47,11 +47,11 @@ Dengan mengganti resolver DNS ke Privoss, Anda memindahkan lapisan resolusi ke s
 
 Saat ini, Privoss hanya menyediakan DNS-over-HTTPS (DoH). Ini keputusan desain yang disengaja:
 
-- DoH mengenkripsi kueri DNS di dalam tunnel HTTPS (port 443), sehingga penyadap jaringan termasuk ISP atau operator Wi-Fi publik tidak dapat melihat domain apa yang Anda minta.
+- DoH mengenkripsi kueri DNS di dalam tunnel HTTPS (port 443), sehingga penyadap jaringan termasuk ISP atau operator Wi-Fi publik tidak dapat melihat domain apa yang diminta.
 - DoH menyatu dengan trafik HTTPS biasa, sehingga sulit dibedakan dan diblokir oleh firewall yang melakukan deep packet inspection.
 - DoH kompatibel dengan browser modern tanpa perlu instalasi perangkat lunak tambahan.
 
-Konsekuensinya, Anda tidak bisa memakai Privoss melalui DNS klasik (port 53) atau DNS-over-TLS (DoT).
+Konsekuensinya, tidak bisa memakai Privoss melalui DNS klasik (port 53) atau DNS-over-TLS (DoT).
 
 ### Konfigurasi per Platform
 
@@ -70,7 +70,7 @@ Langkah:
 
 6. Simpan.
 
-Mengapa langkah ini bekerja? Chromium akan mengirim semua kueri DNS melalui HTTPS ke endpoint tersebut, bukan melalui resolver sistem operasi. Artinya, bahkan jika ISP Anda memaksa resolver tertentu, browser Anda tetap menggunakan Privoss selama trafik HTTPS tidak diblokir.
+Mengapa langkah ini bekerja? Chromium akan mengirim semua kueri DNS melalui HTTPS ke endpoint tersebut, bukan melalui resolver sistem operasi. Artinya, bahkan jika ISP memaksa resolver tertentu, browser tetap menggunakan Privoss selama trafik HTTPS tidak diblokir.
 
 #### Firefox
 
@@ -85,11 +85,11 @@ Langkah:
 5. Masukkan URL: `https://doh.privoss.web.id/dns-query`
 6. Simpan.
 
-Mengapa "Max Protection"? Mode ini mencegah Firefox diam-diam kembali ke DNS sistem jika DoH gagal, sehingga Anda tidak tanpa sadar bocor ke resolver ISP. Trade-off-nya, jika endpoint DoH tidak dapat dijangkau, resolusi DNS akan gagal. Untuk pengguna yang memprioritaskan privasi, ini pilihan yang tepat.
+Mengapa "Max Protection"? Mode ini mencegah Firefox diam-diam kembali ke DNS sistem jika DoH gagal, sehingga tidak tanpa sadar bocor ke resolver ISP. Trade-off-nya, jika endpoint DoH tidak dapat dijangkau, resolusi DNS akan gagal. Untuk pengguna yang memprioritaskan privasi, ini pilihan yang tepat.
 
 #### Android: Aplikasi Intra
 
-Android (versi 9 ke atas) mendukung Private DNS native, tetapi hanya untuk DoT (DNS-over-TLS), bukan DoH. Karena Privoss hanya menyediakan DoH, Anda perlu aplikasi pihak ketiga, seperti Intra.
+Android (versi 9 ke atas) mendukung Private DNS native, tetapi hanya untuk DoT (DNS-over-TLS), bukan DoH. Karena Privoss hanya menyediakan DoH, perlu aplikasi pihak ketiga, seperti Intra.
 
 Langkah:
 
@@ -100,7 +100,7 @@ Langkah:
 
 4. Aktifkan koneksi Intra.
 
-Mengapa Intra? Intra membangun VPN lokal (bukan VPN penuh) yang hanya membelokkan trafik DNS ke endpoint DoH pilihan Anda. Trafik lainnya tetap langsung. Ini cara paling bersih untuk memakai DoH kustom di Android tanpa mengubah seluruh routing perangkat.
+Mengapa Intra? Intra membangun VPN lokal (bukan VPN penuh) yang hanya membelokkan trafik DNS ke endpoint DoH pilihan. Trafik lainnya tetap langsung. Ini cara paling bersih untuk memakai DoH kustom di Android tanpa mengubah seluruh routing perangkat.
 
 ## Bagian 2: SearXNG Privoss
 
@@ -112,10 +112,10 @@ Instance Privoss (`https://search.privoss.web.id`) adalah deployment SearXNG yan
 
 - Tidak mencatat log kueri pencarian.
 - Tidak membuat profil pengguna.
-- Tidak mengirim data identitas Anda ke mesin pencari upstream (SearXNG menganonimkan permintaan).
+- Tidak mengirim data identitas ke mesin pencari upstream (SearXNG menganonimkan permintaan).
 - Menyaring hasil dan domain periklanan/pelacak dari sumber upstream.
 
-Mengapa metasearch? Alih-alih mempercayai satu mesin pencari yang menyimpan riwayat Anda, SearXNG bertindak sebagai perantara, ia mengirim kueri Anda ke banyak sumber secara anonim, lalu menggabungkan hasilnya. Mesin pencari upstream hanya melihat permintaan dari server SearXNG, bukan dari Anda.
+Mengapa metasearch? Alih-alih mempercayai satu mesin pencari yang menyimpan riwayat, SearXNG bertindak sebagai perantara, ia mengirim kueri ke banyak sumber secara anonim, lalu menggabungkan hasilnya. Mesin pencari upstream hanya melihat permintaan dari server SearXNG, bukan dari perangkat pengguna.
 
 ### Mengakses SearXNG Privoss
 
@@ -129,7 +129,7 @@ Tidak perlu registrasi, tidak perlu login. Semua fitur pencarian langsung tersed
 
 ### Menjadikan SearXNG Privoss sebagai Search Engine Default
 
-Agar setiap pencarian dari address bar browser otomatis diarahkan ke SearXNG Privoss, Anda perlu menambahkan search engine kustom.
+Agar setiap pencarian dari address bar browser otomatis diarahkan ke SearXNG Privoss, perlu menambahkan search engine kustom.
 
 #### Chrome / Brave / Edge (Berbasis Chromium)
 
@@ -147,7 +147,7 @@ Langkah:
 5. (Opsional) Jadikan default.
    ![alt text](../assets/img/posts/2026-10-26-cara-memakai-dns-doh-dan-searxng-ricalnet-untuk-internet-bebas-sensor/default-search-engine.webp)
 
-Mengapa `%s`? Placeholder `%s` adalah konvensi Chromium, browser akan mengganti `%s` dengan kata kunci yang Anda ketik. Tanpa placeholder ini, browser tidak dapat meneruskan kueri ke SearXNG. Parameter `q` adalah parameter standar SearXNG untuk kueri pencarian.
+Mengapa `%s`? Placeholder `%s` adalah konvensi Chromium, browser akan mengganti `%s` dengan kata kunci yang diketik. Tanpa placeholder ini, browser tidak dapat meneruskan kueri ke SearXNG. Parameter `q` adalah parameter standar SearXNG untuk kueri pencarian.
 
 ## Ringkasan Alur Teknis
 
@@ -163,4 +163,4 @@ Prinsip desain yang konsisten di kedua layanan:
 3. Domain berbahaya dan domain periklanan/pelacak diblokir di level DNS.
 4. Tidak ada pemblokiran konten atas dasar kebijakan.
 
-Dengan mengombinasikan DNS Privoss dan SearXNG Privoss, Anda membangun lapisan privasi di dua titik kritis, yaitu resolusi nama domain (DNS) dan pencarian informasi (search engine). Keduanya adalah titik di mana pelacakan dan sensor paling sering terjadi dan keduanya kini berada di bawah kendali Anda.
+Dengan mengombinasikan DNS Privoss dan SearXNG Privoss, membangun lapisan privasi di dua titik kritis, yaitu resolusi nama domain (DNS) dan pencarian informasi (search engine). Keduanya adalah titik di mana pelacakan dan sensor paling sering terjadi dan keduanya kini berada di bawah kendali.

@@ -1,6 +1,6 @@
 ---
 title: Overclocking Raspberry Pi 5
-description: Tingkatkan kinerja Raspberry Pi 5 Anda melalui overclocking yang terukur. Artikel ini membahas setting config.txt, pemantauan suhu, pengujian stabilitas, dan cara memperbaiki jika terjadi crash atau overheating.
+description: Tingkatkan kinerja Raspberry Pi 5 melalui overclocking yang terukur. Artikel ini membahas setting config.txt, pemantauan suhu, pengujian stabilitas, dan cara memperbaiki jika terjadi crash atau overheating.
 categories: [Cloud & On-Premise, Raspberry Pi]
 tags: [raspberry pi]
 author: rical
@@ -79,7 +79,7 @@ Pada Raspberry Pi OS versi Trixie (2026 ke atas), file konfigurasi boot berada d
 /boot/firmware/config.txt
 ```
 
-> Versi sebelumnya menggunakan `/boot/config.txt`. Pastikan menggunakan path yang benar sesuai versi OS Anda.
+> Versi sebelumnya menggunakan `/boot/config.txt`. Pastikan menggunakan path yang benar sesuai versi OS.
 {: .prompt-info}
 
 ### 4.2 Membuka File Konfigurasi

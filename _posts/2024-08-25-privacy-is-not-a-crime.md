@@ -1,6 +1,6 @@
 ---
 title: Privasi Bukanlah Sebuah Kejahatan
-description: Mengapa melindungi data pribadi justru dicurigai? Artikel ini menjelaskan akar masalah, konsekuensi nyata dari pelanggaran privasi, serta alasan di balik setiap langkah perlindungan yang dapat Anda ambil.
+description: Mengapa melindungi data pribadi justru dicurigai? Artikel ini menjelaskan akar masalah, konsekuensi nyata dari pelanggaran privasi, serta alasan di balik setiap langkah perlindungan yang dapat diambil.
 categories: [Cybersecurity, Privacy]
 tags: [privacy]
 author: rical
@@ -12,9 +12,9 @@ image:
 
 ## Mengapa Privasi Dianggap Mencurigakan?
 
-Melindungi data pribadi sering dicap sebagai upaya menyembunyikan sesuatu. Logikanya absurd: menutup tirai kamar bukan berarti Anda kriminal, sama seperti mengenkripsi pesan bukan berarti Anda teroris.
+Melindungi data pribadi sering dicap sebagai upaya menyembunyikan sesuatu. Logikanya absurd: menutup tirai kamar bukan berarti kriminal, sama seperti mengenkripsi pesan bukan berarti teroris.
 
-Privasi adalah kontrol, bukan persembunyian. Ini hak Anda untuk menentukan siapa yang tahu apa tentang diri Anda: lokasi, riwayat pencarian, catatan kesehatan. Bukan karena ada yang disembunyikan, tapi karena informasi pribadi adalah milik Anda.
+Privasi adalah kontrol, bukan persembunyian. Ini hak untuk menentukan siapa yang tahu apa tentang diri sendiri: lokasi, riwayat pencarian, catatan kesehatan. Bukan karena ada yang disembunyikan, tapi karena informasi pribadi adalah milik individu.
 
 ## Tiga Dalang Stigma "Privasi = Mencurigakan"
 
@@ -38,17 +38,17 @@ Regulasi Kunci:
 ## Risiko Nyata jika Privasi Dilucuti
 
 ### 1. Diskriminasi Algoritmik
-Sistem otomatis menolak kredit atau asuransi karena AI menganggap Anda "berisiko" berdasarkan pola belanja atau unggahan galau tahun 2012.
+Sistem otomatis menolak kredit atau asuransi karena AI menganggap "berisiko" berdasarkan pola belanja atau unggahan galau tahun 2012.
 
 Mengapa ini terjadi? Algoritma tidak peduli konteks. Mereka hanya melihat pola dan menarik kesimpulan, sering kali salah, tapi keputusannya mengikat.
 
 ### 2. Represi Politik
 Data lokasi atau komunikasi bisa menjadi alat membungkam kritik dan memburu oposisi, atas nama "ketertiban".
 
-Mengapa ini mengerikan? Di banyak negara, Anda tidak perlu melakukan kejahatan untuk dihukum. Cukup berada di tempat yang "salah" pada waktu yang "salah".
+Mengapa ini mengerikan? Di banyak negara, tidak perlu melakukan kejahatan untuk dihukum. Cukup berada di tempat yang "salah" pada waktu yang "salah".
 
 ### 3. Eksploitasi Komersial
-Iklan mikro-target mampu menggiring opini dan perilaku tanpa Anda sadari.
+Iklan mikro-target mampu menggiring opini dan perilaku tanpa disadari.
 
 ### 4. Phishing yang Semakin Canggih
 Laporan Kaspersky (2024): 63% pelanggaran data di Asia Tenggara berasal dari phishing yang memanfaatkan informasi pribadi korban.
@@ -59,7 +59,7 @@ Mengapa phishing efektif? Manusia lebih percaya pada informasi yang tampak akura
 
 | Langkah                                   | Mengapa                                                     |
 | ----------------------------------------- | ----------------------------------------------------------- |
-| Matikan pelacakan lokasi jika tidak perlu | Lokasi mengungkap di mana Anda tidur, bekerja, berobat      |
+| Matikan pelacakan lokasi jika tidak perlu | Lokasi mengungkap di mana tidur, bekerja, berobat |
 | Jangan unggah KTP di media sosial         | NIK, alamat, tanda tangan cukup untuk pinjaman online       |
 | Baca izin aplikasi sebelum install        | Aplikasi senter tidak perlu akses kontak                    |
 | Gunakan password manager                  | Manusia tidak bisa mengingat 50 password unik               |
@@ -80,7 +80,7 @@ Organisasi Sipil
 - EFF ([Electronic Frontier Foundation](https://www.eff.org/)) terus mengadvokasi pro-privasi
 - Suara mereka penting karena tanpa mereka, norma dan regulasi tidak akan adil
 
-Kita sebagai Pengguna
+Peran pengguna
 - Jangan jadi buzzer yang meremehkan privasi sambil membagikan percakapan pribadi
 - Konsistensi penting: mengeluh tentang pengawasan pemerintah tapi membagikan seluruh hidup di Instagram melemahkan argumen kolektif
 
@@ -88,7 +88,7 @@ Kita sebagai Pengguna
 
 Menutup data pribadi bukanlah kejahatan. Ia adalah fondasi demokrasi digital yang bermartabat.
 
-Tirai jendela ada bukan karena Anda pelaku kriminal, tapi karena Anda berhak untuk tidak menjadi tontonan.
+Tirai jendela ada bukan karena pelaku kriminal, tapi karena berhak untuk tidak menjadi tontonan.
 
 Mari berhenti memaklumi pengawasan digital massal yang dibungkus retorika keamanan, dan mulai memperjuangkan hak-hak fundamental dengan kesadaran dan enkripsi.
 

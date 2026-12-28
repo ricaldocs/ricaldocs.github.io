@@ -14,8 +14,8 @@ faq:
     a: Tidak. Alat ini hanya memeriksa format, bukan isi berbahaya. Tetap pindai berkas mencurigakan dengan antivirus.
   - q: Format apa saja yang dikenali?
     a: Gambar, PDF, dokumen Office dan OpenDocument, arsip, audio, video, font, serta program Windows, Linux, macOS, dan Android. Format lain ditampilkan sebagai tidak dikenali.
-  - q: Apakah berkas saya diunggah?
-    a: Tidak. Berkas dibaca di dalam browser pada perangkat Anda.
+  - q: Apakah berkas diunggah?
+    a: Tidak. Berkas dibaca di dalam browser pada perangkat pengguna.
 ---
 ## Cara memeriksa berkas
 

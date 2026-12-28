@@ -9,9 +9,9 @@ last_modified_at: 2026-06-01
 
 ## Pengantar
 
-DNS (Domain Name System) sering menjadi titik lemah kebocoran privasi. ISP atau penyedia layanan dapat mencatat, memanipulasi, atau bahkan menjual data penelusuran Anda. Solusinya adalah dengan menggunakan DNS terenkripsi (DNS over HTTPS/TLS) dan memilih resolver yang berkomitmen pada privasi serta keamanan.
+DNS (Domain Name System) sering menjadi titik lemah kebocoran privasi. ISP atau penyedia layanan dapat mencatat, memanipulasi, atau bahkan menjual data penelusuran. Solusinya adalah dengan menggunakan DNS terenkripsi (DNS over HTTPS/TLS) dan memilih resolver yang berkomitmen pada privasi serta keamanan.
 
-Dokumen ini menyajikan daftar layanan DNS yang dapat diandalkan, lengkap dengan parameter konfigurasi untuk berbagai platform. Selain itu, juga menyertakan opsi self-hosted menggunakan Pi-hole bagi Anda yang menginginkan kendali penuh atas infrastruktur DNS di jaringan lokal.
+Dokumen ini menyajikan daftar layanan DNS yang dapat diandalkan, lengkap dengan parameter konfigurasi untuk berbagai platform. Selain itu, juga menyertakan opsi self-hosted menggunakan Pi-hole bagi yang menginginkan kendali penuh atas infrastruktur DNS di jaringan lokal.
 
 ## 1. LibreDNS: Privasi Tanpa Kompromi
 
@@ -70,7 +70,7 @@ Hostname untuk Private DNS:
 | 208.67.222.222 | 2620:119:35::35 |
 | 208.67.220.220 | 2620:119:53::53 |
 
-> Untuk konfigurasi lanjutan (parental control), daftar akun di situs OpenDNS dan atur preferensi jaringan Anda.
+> Untuk konfigurasi lanjutan (parental control), daftar akun di situs OpenDNS dan atur preferensi jaringan.
 {: .prompt-info}
 
 ## 5. AdGuard DNS: Blokir Iklan & Pelacak di Level Jaringan
@@ -104,7 +104,7 @@ Hostname untuk Private DNS:
 ### NextDNS: Android  
 Hostname untuk Private DNS: `e24ddc.dns.nextdns.io`  
 
-> Ganti `e24ddc` dengan ID konfigurasi pribadi Anda setelah mendaftar
+> Ganti `e24ddc` dengan ID konfigurasi pribadi setelah mendaftar
 {: .prompt-tip}
 
 ## 7. Pi-hole: Solusi Self-Hosted untuk Kedaulatan DNS
@@ -112,10 +112,10 @@ Hostname untuk Private DNS: `e24ddc.dns.nextdns.io`
 > **Dokumentasi Resmi**: [https://pi-hole.net/](https://pi-hole.net/)  
 > **Fitur unggulan**: Blokir iklan dan pelacak di seluruh jaringan tanpa perlu klien tambahan, dashboard analitik real-time, dan kemampuan memilih sendiri daftar blokir.
 
-Pi-hole adalah DNS sinkhole yang berjalan di server lokal (Raspberry Pi, VPS, atau Docker). Dengan menjadi administrator DNS Anda sendiri, data penelusuran tidak pernah meninggalkan jaringan kecuali untuk resolusi yang sah. Keuntungan utama:
+Pi-hole adalah DNS sinkhole yang berjalan di server lokal (Raspberry Pi, VPS, atau Docker). Dengan menjadi administrator DNS sendiri, data penelusuran tidak pernah meninggalkan jaringan kecuali untuk resolusi yang sah. Keuntungan utama:
 
-- **Privasi maksimal**: Semua kueri DNS diproses di dalam jaringan Anda.
-- **Kontrol penuh**: Anda dapat menambahkan daftar blokir kustom, wildcard, dan aturan sendiri.
+- **Privasi maksimal**: Semua kueri DNS diproses di dalam jaringan.
+- **Kontrol penuh**: Dapat menambahkan daftar blokir kustom, wildcard, dan aturan sendiri.
 - **Efisiensi bandwidth**: Iklan dan pelacak diblokir sebelum diunduh.
 - **Integrasi dengan enkripsi**: Pi-hole dapat dikonfigurasi menggunakan forwarder DoH/DoT seperti Cloudflared untuk mengenkripsi lalu lintas keluar.
 
@@ -126,9 +126,9 @@ Untuk memudahkan deployment dan manajemen, Pi-hole dapat dijalankan dalam kontai
 - **[Instalasi dan Konfigurasi Pi-Hole untuk Blokir Iklan di Seluruh Jaringan](https://docs.ricalnet.my.id/posts/instalasi-dan-konfigurasi-pi-hole-untuk-blokir-iklan-di-seluruh-jaringan/)**  
 - **[Integrasi Cloudflared DoH dengan Pi-hole di Docker](https://docs.ricalnet.my.id/posts/integrasi-cloudflared-doh-dengan-pi-hole-di-docker/)**
 
-Setelah Pi-hole aktif, cukup atur setiap perangkat atau router Anda untuk menggunakan IP Pi-hole sebagai DNS server. Semua kueri akan melewati filter Anda, dan dunia luar hanya melihat lalu lintas DoH terenkripsi ke Cloudflare (jika dikonfigurasi).
+Setelah Pi-hole aktif, cukup atur setiap perangkat atau router untuk menggunakan IP Pi-hole sebagai DNS server. Semua kueri akan melewati filter, dan dunia luar hanya melihat lalu lintas DoH terenkripsi ke Cloudflare (jika dikonfigurasi).
 
-> Pi-hole bukan layanan publik; ia berjalan di jaringan lokal Anda. Pastikan untuk tidak mengekspos port-nya ke internet tanpa otentikasi yang kuat. Gunakan VPN jika perlu mengakses dari luar rumah.
+> Pi-hole bukan layanan publik; ia berjalan di jaringan lokal. Pastikan untuk tidak mengekspos port-nya ke internet tanpa otentikasi yang kuat. Gunakan VPN jika perlu mengakses dari luar rumah.
 {: .prompt-info}
 
 ## Strategi Implementasi
@@ -143,7 +143,7 @@ Setelah Pi-hole aktif, cukup atur setiap perangkat atau router Anda untuk menggu
 | **Browser**     | Pengaturan keamanan → DoH    | Firefox, Chrome, Edge mendukung DoH native                                |
 | **Self-hosted** | Pi-hole + Cloudflared        | Solusi privat maksimal, kendali penuh atas filtering                      |
 
-> Selalu gunakan DNS dengan enkripsi (DoH/DoT) saat tersedia, terutama di jaringan publik. Untuk privasi maksimal, kombinasikan dengan VPN atau jalankan Pi-hole di jaringan lokal Anda.
+> Selalu gunakan DNS dengan enkripsi (DoH/DoT) saat tersedia, terutama di jaringan publik. Untuk privasi maksimal, kombinasikan dengan VPN atau jalankan Pi-hole di jaringan lokal.
 {: .prompt-tip}
 
 ## Referensi Lanjutan

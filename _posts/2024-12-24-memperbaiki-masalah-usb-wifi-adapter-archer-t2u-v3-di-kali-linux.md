@@ -61,7 +61,7 @@ Setelah menghapus driver lama, lanjutkan dengan menginstal driver yang diperbaru
    sudo ./install-driver.sh
    ```
 
-   > Selama proses instalasi, Anda mungkin diminta untuk memodifikasi pengaturan konfigurasi. Disarankan untuk mempertahankan konfigurasi default kecuali diperlukan kustomisasi tertentu. Sistem akan membutuhkan reboot setelah instalasi berhasil diselesaikan.
+   > Selama proses instalasi, mungkin diminta untuk memodifikasi pengaturan konfigurasi. Disarankan untuk mempertahankan konfigurasi default kecuali diperlukan kustomisasi tertentu. Sistem akan membutuhkan reboot setelah instalasi berhasil diselesaikan.
    {: .prompt-info}
 
 ## Langkah 3: Restart Sistem

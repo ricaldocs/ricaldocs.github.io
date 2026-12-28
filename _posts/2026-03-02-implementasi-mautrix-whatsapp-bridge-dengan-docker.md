@@ -92,7 +92,7 @@ nano mautrix-whatsapp-data/config.yaml
 
 #### Bagian yang Perlu Disesuaikan:
 
-Berikut adalah bagian-bagian penting yang WAJIB disesuaikan dengan lingkungan Anda:
+Berikut adalah bagian-bagian penting yang WAJIB disesuaikan dengan lingkungan:
 
 ```yaml
 # Config for the bridge's database.
@@ -266,7 +266,7 @@ mautrix-whatsapp bridge menyediakan integrasi yang seamless antara Matrix dan Wh
 - ✅ Multi-device WhatsApp
 - ✅ Stabil dan reliable
 
-Dengan mengikuti panduan ini, Anda berhasil mengimplementasikan jembatan WhatsApp di server Matrix Anda. Pengguna kini dapat berkomunikasi dengan kontak WhatsApp langsung dari klien Matrix pilihan mereka.
+Dengan mengikuti panduan ini, berhasil mengimplementasikan jembatan WhatsApp di server Matrix. Pengguna kini dapat berkomunikasi dengan kontak WhatsApp langsung dari klien Matrix pilihan mereka.
 
 ### Langkah Selanjutnya
 

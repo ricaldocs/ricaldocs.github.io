@@ -287,4 +287,4 @@ Mengapa tidak menggunakan `git.privoss.web.id` langsung? Domain tersebut melewat
 
 Mengapa tidak menggunakan `regctl` untuk push lokal? Sebenarnya bisa, tetapi tidak perlu. `regctl` diperlukan hanya ketika upload harus melewati Cloudflare Tunnel yang memiliki timeout. Untuk koneksi lokal, Podman sudah cukup dan lebih sederhana.
 
-Mengapa registry Forgejo hanya terikat di `127.0.0.1`? Konfigurasi container Anda memetakan `127.0.0.1:9503->3000/tcp`, artinya registry hanya mendengarkan di loopback. Ini adalah praktik keamanan yang baik, karena registry tidak terekspos langsung ke jaringan dan hanya bisa diakses dari mesin itu sendiri atau melalui tunnel.
+Mengapa registry Forgejo hanya terikat di `127.0.0.1`? Konfigurasi container memetakan `127.0.0.1:9503->3000/tcp`, artinya registry hanya mendengarkan di loopback. Ini adalah praktik keamanan yang baik, karena registry tidak terekspos langsung ke jaringan dan hanya bisa diakses dari mesin itu sendiri atau melalui tunnel.

@@ -7,14 +7,14 @@ author: rical
 last_modified_at: 2026-06-01
 ---
 
-Raspberry Pi sering diandalkan sebagai server kecil, perangkat IoT, atau desktop minimalis. Seiring waktu, ruang penyimpanan dan memori (RAM) bisa terasa penuh karena tumpukan cache paket, log sistem, kernel usang, dan proses yang tidak diperlukan. Dokumentasi ini akan memandu Anda membersihkan storage, mengosongkan RAM, dan menghapus kernel lama secara aman tanpa mengganggu sistem yang sedang berjalan. Semua langkah diuji pada Raspberry Pi OS (berbasis Debian) dan dapat diterapkan di turunan Debian lainnya.
+Raspberry Pi sering diandalkan sebagai server kecil, perangkat IoT, atau desktop minimalis. Seiring waktu, ruang penyimpanan dan memori (RAM) bisa terasa penuh karena tumpukan cache paket, log sistem, kernel usang, dan proses yang tidak diperlukan. Dokumentasi ini akan memandu proses membersihkan storage, mengosongkan RAM, dan menghapus kernel lama secara aman tanpa mengganggu sistem yang sedang berjalan. Semua langkah diuji pada Raspberry Pi OS (berbasis Debian) dan dapat diterapkan di turunan Debian lainnya.
 
 ---
 
 ## 1. Membersihkan Storage (Disk)
 
 ### A. Hapus Cache Paket APT
-Setiap kali Anda menginstal atau memperbarui perangkat lunak, manajer paket APT menyimpan salinan paket `.deb` di `/var/cache/apt/archives`. Cache ini berguna jika Anda perlu menginstal ulang tanpa mengunduh lagi, tetapi dapat menyita ruang hingga ratusan megabita.
+Setiap kali menginstal atau memperbarui perangkat lunak, manajer paket APT menyimpan salinan paket `.deb` di `/var/cache/apt/archives`. Cache ini berguna jika perlu menginstal ulang tanpa mengunduh lagi, tetapi dapat menyita ruang hingga ratusan megabita.
 ```bash
 sudo apt clean        # Hapus semua file .deb dari cache
 sudo apt autoremove   # Hapus dependensi yang tidak lagi dibutuhkan
@@ -33,7 +33,7 @@ dpkg -l | grep '^rc' | awk '{print $2}' | sudo xargs dpkg --purge
 Baris kedua akan mendeteksi sisa konfigurasi dari paket yang sudah tidak terinstal, lalu menghapusnya sepenuhnya. Ini mengembalikan ruang yang mungkin tercecer di `/etc`.
 
 ### C. Bersihkan Log Lama
-Log sistem terus bertambah. Anda bisa memangkasnya dengan aman.
+Log sistem terus bertambah. Bisa memangkasnya dengan aman.
 ```bash
 # Periksa penggunaan ruang log
 du -sh /var/log
@@ -53,7 +53,7 @@ File thumbnail dan tempat sampah pengguna bisa tumbuh tanpa disadari.
 rm -rf ~/.cache/thumbnails/*
 rm -rf ~/.local/share/Trash/*
 ```
-Jika sistem memiliki banyak pengguna, Anda bisa menjalankan perintah serupa untuk setiap direktori home.
+Jika sistem memiliki banyak pengguna, bisa menjalankan perintah serupa untuk setiap direktori home.
 
 ### E. Cari File Besar Tidak Terpakai
 Untuk menemukan direktori atau file yang paling banyak memakan ruang:
@@ -61,7 +61,7 @@ Untuk menemukan direktori atau file yang paling banyak memakan ruang:
 # Tampilkan 20 direktori terbesar di root (tanpa mount lain)
 sudo du -ahx / 2>/dev/null | sort -rh | head -20
 ```
-Dari daftar tersebut Anda bisa memutuskan apa yang bisa dihapus. Alternatif yang lebih interaktif: `ncdu` (NCurses Disk Usage) dengan perintah `sudo ncdu -x /`.
+Dari daftar tersebut bisa memutuskan apa yang bisa dihapus. Alternatif yang lebih interaktif: `ncdu` (NCurses Disk Usage) dengan perintah `sudo ncdu -x /`.
 
 ### G. Hapus Docker/Podman (jika ada dan tidak terpakai)
 Jika sebelumnya bereksperimen dengan kontainer, ruang bisa dibersihkan secara agresif.
@@ -79,7 +79,7 @@ Sebelum membersihkan, catat kondisi awal.
 ```bash
 free -h
 ```
-Ini membantu Anda membandingkan sebelum dan sesudah pembersihan.
+Ini membantu membandingkan sebelum dan sesudah pembersihan.
 
 ### B. Bersihkan Cache Memori (Aman)
 Linux menggunakan memori yang tidak terpakai untuk menyimpan cache disk (page cache, dentries, inode) agar akses file lebih cepat. Cache ini akan dilepas otomatis saat aplikasi meminta memori, tetapi dapat dikosongkan secara manual tanpa risiko kehilangan data.
@@ -96,7 +96,7 @@ sync && echo 3 | sudo tee /proc/sys/vm/drop_caches
 Perintah `sync` memastikan semua data tertulis ke disk sebelum cache dihapus. Data yang masih diperlukan akan dimuat ulang dari disk saat diakses kembali. Opsi `3` memberikan hasil paling bersih, tetapi pilih salah satu sesuai kebutuhan.
 
 ### C. Matikan Service Tidak Terpakai
-Beberapa service bawaan mungkin tidak Anda perlukan.
+Beberapa service bawaan mungkin tidak diperlukan.
 ```bash
 # Daftar service yang sedang berjalan
 systemctl list-units --type=service --state=running
@@ -111,17 +111,17 @@ Service yang sering tidak diperlukan pada Raspberry Pi headless:
 - `cups` – layanan pencetakan.
 - `triggerhappy` – menangani tombol input tambahan.
 
-Nonaktifkan hanya service yang Anda yakin tidak akan dipakai.
+Nonaktifkan hanya service yang yakin tidak akan dipakai.
 
 ### D. Identifikasi Proses Pemakan RAM
 Gunakan `htop` untuk melihat proses dengan konsumsi memori tinggi secara real-time.
 ```bash
 htop
 ```
-Dari dalam `htop` Anda bisa mengurutkan berdasarkan kolom `%MEM`, lalu mengakhiri proses dengan `F9` (kill) atau langsung dari terminal dengan `kill [PID]` atau `pkill [nama-proses]`.
+Dari dalam `htop` bisa mengurutkan berdasarkan kolom `%MEM`, lalu mengakhiri proses dengan `F9` (kill) atau langsung dari terminal dengan `kill [PID]` atau `pkill [nama-proses]`.
 
 ### E. Turunkan Alokasi GPU Memory
-Jika Raspberry Pi dioperasikan tanpa monitor (headless), Anda bisa memangkas memori yang dialokasikan ke GPU.
+Jika Raspberry Pi dioperasikan tanpa monitor (headless), bisa memangkas memori yang dialokasikan ke GPU.
 ```bash
 sudo raspi-config
 # Pilih Performance Options → GPU Memory → set ke 16 MB
@@ -135,13 +135,13 @@ sudo apt install zram-tools
 # Edit /etc/default/zramswap, atur PERCENT=50 (alokasi 50% RAM untuk zram)
 sudo systemctl restart zramswap
 ```
-Setelah diaktifkan, Anda akan melihat perangkat swap tambahan (misal `/dev/zram0`). Kernel akan otomatis menyimpan data terkompresi di sini saat RAM utama menipis.
+Setelah diaktifkan, akan terlihat perangkat swap tambahan (misal `/dev/zram0`). Kernel akan otomatis menyimpan data terkompresi di sini saat RAM utama menipis.
 
 ---
 
 ## 3. Menghapus Kernel Lama
 
-Pembaruan sistem sering kali memasang kernel baru tanpa menghapus yang lama. Kernel usang ini mengambil ruang di partisi boot dan direktori modul, sementara bootloader hanya memuat yang terbaru. Menghapusnya aman selama Anda **tidak menghapus kernel yang sedang aktif**.
+Pembaruan sistem sering kali memasang kernel baru tanpa menghapus yang lama. Kernel usang ini mengambil ruang di partisi boot dan direktori modul, sementara bootloader hanya memuat yang terbaru. Menghapusnya aman selama **tidak menghapus kernel yang sedang aktif**.
 
 ### 1. Cek Kernel yang Sedang Berjalan
 Identifikasi kernel aktif dan daftar kernel terinstal.
@@ -193,7 +193,7 @@ Untuk memastikan bootloader menggunakan firmware terbaru, khususnya pada Raspber
 ```bash
 sudo rpi-eeprom-update
 ```
-Jika tersedia pembaruan, Anda dapat mengaplikasikannya dengan `sudo rpi-eeprom-update -a` lalu reboot.
+Jika tersedia pembaruan, dapat mengaplikasikannya dengan `sudo rpi-eeprom-update -a` lalu reboot.
 
 **Reboot untuk memastikan semua berjalan normal:**
 ```bash
@@ -244,7 +244,7 @@ Untuk mengetahui **total daya sebenarnya** yang digunakan seluruh sistem (Pi 5 +
 **Interpretasi untuk beban eksternal:**
 1. Catat daya saat idle (tanpa beban signifikan).
 2. Pasang SSD/HDD eksternal, lalu jalankan operasi berat seperti penyalinan data besar atau akses bersamaan.
-3. Selisih daya yang terukur adalah kontribusi tambahan dari perangkat USB Anda.
+3. Selisih daya yang terukur adalah kontribusi tambahan dari perangkat USB.
 
 Kombinasikan pembacaan meter dengan perintah `vcgencmd pmic_read_adc` untuk membandingkan perkiraan internal vs. total nyata. Ini memberi wawasan berapa besar daya yang disalurkan ke bus USB.
 
@@ -257,4 +257,4 @@ vcgencmd get_throttled
 - `throttled=0x0` → **tidak pernah terjadi under-voltage** (kondisi ideal).
 - Jika hasilnya bukan `0x0`, sistem pernah atau sedang mengalami masalah daya. Detail kode dapat dicek di [dokumentasi resmi](https://www.raspberrypi.com/documentation/computers/os.html#get_throttled).
 
-Mengawasi daya dan tegangan secara rutin membantu mencegah korupsi data dan memastikan masa pakai perangkat yang panjang, khususnya ketika Anda menambahkan penyimpanan eksternal pada Raspberry Pi 5.
+Mengawasi daya dan tegangan secara rutin membantu mencegah korupsi data dan memastikan masa pakai perangkat yang panjang, khususnya ketika menambahkan penyimpanan eksternal pada Raspberry Pi 5.

@@ -16,15 +16,15 @@ Dashboard statis berarti antarmuka web yang hanya terdiri dari file HTML, CSS, d
 Mengapa memilih pendekatan ini?
 
 1. GitHub Pages menyediakan hosting gratis selamanya untuk situs statis.
-2. Setiap kali Anda melakukan `git push`, situs Anda akan otomatis diperbarui.
+2. Setiap kali melakukan `git push`, situs akan otomatis diperbarui.
 3. Dashboard dapat diakses langsung melalui URL `username.github.io`, sangat ideal untuk portofolio atau berbagi proyek.
-4. Memungkinkan Anda untuk fokus pada pengembangan antarmuka pengguna dan logika visualisasi data tanpa terbebani oleh administrasi server.
+4. Memungkinkan pengguna untuk fokus pada pengembangan antarmuka pengguna dan logika visualisasi data tanpa terbebani oleh administrasi server.
 
-Di sini Anda akan belajar tidak hanya bagaimana melakukan setiap langkah, tetapi juga mengapa langkah tersebut penting. Kita akan membangun fondasi yang kuat untuk proyek IoT Anda.
+Di sini akan belajar tidak hanya bagaimana melakukan setiap langkah, tetapi juga mengapa langkah tersebut penting. Akan membangun fondasi yang kuat untuk proyek IoT.
 
 ## Persiapan
 
-Sebelum memulai, pastikan Anda telah menyiapkan beberapa alat penting. Persiapan yang matang akan memperlancar proses pengembangan.
+Sebelum memulai, pastikan telah menyiapkan beberapa alat penting. Persiapan yang matang akan memperlancar proses pengembangan.
 
 ### Prasyarat
 
@@ -38,15 +38,15 @@ Sebelum memulai, pastikan Anda telah menyiapkan beberapa alat penting. Persiapan
 
 Detail Prasyarat:
 
-1. Pastikan Anda sudah memiliki akun di [github.com](https://github.com). Ini adalah syarat mutlak karena kita akan menggunakan layanan hosting mereka.
-2. Buat repository (repo) dengan format `username.github.io`. Ganti `username` dengan nama akun GitHub Anda. Ini adalah aturan baku untuk membuat situs pengguna (user site) di GitHub Pages.
-3. Git Bash. Ini adalah antarmuka baris perintah (CLI) untuk berinteraksi dengan Git. Jika Anda menggunakan Windows, unduh dan instal dari [git-scm.com](https://git-scm.com/downloads). Pengguna Mac/Linux biasanya sudah memiliki terminal yang kompatibel.
-4. Anda memerlukan editor kode untuk menulis file HTML, CSS, dan JS. Pilihan populer antara lain Visual Studio Code (VSCode), Sublime Text, atau Notepad++.
-5. Anda akan membutuhkan tiga file utama: `index.html` (kerangka), `style.css` (tampilan), dan `script.js` (interaktivitas).
+1. Pastikan sudah memiliki akun di [github.com](https://github.com). Ini adalah syarat mutlak karena akan menggunakan layanan hosting mereka.
+2. Buat repository (repo) dengan format `username.github.io`. Ganti `username` dengan nama akun GitHub. Ini adalah aturan baku untuk membuat situs pengguna (user site) di GitHub Pages.
+3. Git Bash. Ini adalah antarmuka baris perintah (CLI) untuk berinteraksi dengan Git. Jika menggunakan Windows, unduh dan instal dari [git-scm.com](https://git-scm.com/downloads). Pengguna Mac/Linux biasanya sudah memiliki terminal yang kompatibel.
+4. Memerlukan editor kode untuk menulis file HTML, CSS, dan JS. Pilihan populer antara lain Visual Studio Code (VSCode), Sublime Text, atau Notepad++.
+5. Akan membutuhkan tiga file utama: `index.html` (kerangka), `style.css` (tampilan), dan `script.js` (interaktivitas).
 
 ### Struktur Folder Proyek
 
-Buat sebuah folder di komputer Anda, misalnya `dashboard-iot`. Di dalam folder ini, buat tiga file dengan struktur berikut:
+Buat sebuah folder di komputer, misalnya `dashboard-iot`. Di dalam folder ini, buat tiga file dengan struktur berikut:
 
 ```
 dashboard-iot/
@@ -59,44 +59,44 @@ Struktur ini adalah fondasi dari setiap situs web statis. `index.html` adalah pi
 
 ### Membuat File Web Dasar
 
-Anda dapat membuat dashboard sederhana dengan meminta bantuan AI: "Buatkan saya dashboard IoT dengan file HTML, CSS, dan JS untuk kebutuhan monitoring". Sesuaikan prompt dengan data yang ingin Anda tampilkan (misalnya: suhu, kelembaban, status perangkat).
+Dapat membuat dashboard sederhana dengan meminta bantuan AI: "Buatkan saya dashboard IoT dengan file HTML, CSS, dan JS untuk kebutuhan monitoring". Sesuaikan prompt dengan data yang ingin ditampilkan (misalnya: suhu, kelembaban, status perangkat).
 
-Atau untuk referensi, Anda bisa melihat contoh file yang sudah tersedia di [sini](https://github.com/sok-anak/sok-anak.github.io/tree/main/dashboard-iot).
+Atau untuk referensi, bisa melihat contoh file yang sudah tersedia di [sini](https://github.com/sok-anak/sok-anak.github.io/tree/main/dashboard-iot).
 
-> File-file ini adalah satu-satunya yang Anda perlukan. Tidak ada bahasa pemrograman server-side (seperti PHP atau Python) yang terlibat. Semua logika berjalan di sisi klien (browser pengguna). Ini yang membuatnya "statis" dan sempurna untuk GitHub Pages.
+> File-file ini adalah satu-satunya yang diperlukan. Tidak ada bahasa pemrograman server-side (seperti PHP atau Python) yang terlibat. Semua logika berjalan di sisi klien (browser pengguna). Ini yang membuatnya "statis" dan sempurna untuk GitHub Pages.
 {: .prompt-info}
 
 ---
 
 ## Panduan Deployment ke GitHub
 
-Setelah file dashboard Anda siap, langkah selanjutnya adalah menghostingnya. Bagian ini akan memandu Anda melalui proses yang benar dan efisien.
+Setelah file dashboard siap, langkah selanjutnya adalah menghostingnya. Bagian ini akan menjelaskan proses yang benar dan efisien.
 
 ### 1. Login dan Buat Repository di GitHub
 
-1. Buka browser dan login ke akun GitHub Anda.
+1. Buka browser dan login ke akun GitHub.
 2. Klik tombol "New" atau ikon "+" di pojok kanan atas, lalu pilih "New repository".
-3. Di kolom "Repository name", masukkan `username.github.io` (ganti `username` dengan nama pengguna GitHub Anda).
-4. Pastikan repository diatur ke Public. Ini penting agar situs Anda dapat diakses publik.
-5. Jangan centang opsi "Add a README file" atau lainnya. Kita akan menginisialisasi repository dari lokal.
+3. Di kolom "Repository name", masukkan `username.github.io` (ganti `username` dengan nama pengguna GitHub).
+4. Pastikan repository diatur ke Public. Ini penting agar situs dapat diakses publik.
+5. Jangan centang opsi "Add a README file" atau lainnya. Akan menginisialisasi repository dari lokal.
 6. Klik "Create repository".
 
 ![alt text](../assets/img/posts/2026-08-08-panduan-membuat-dashboard-iot-statis-dan-hosting-di-github-pages-untuk-pemula/image.webp)
 
-> GitHub memiliki dua jenis situs Pages: **User Site** dan **Project Site**. Dengan menamai repositori `username.github.io`, Anda membuat User Site yang akan menjadi halaman utama Anda di `https://username.github.io`. Anda dapat memiliki banyak Project Site (dengan nama repo lain), tetapi hanya satu User Site per akun.
+> GitHub memiliki dua jenis situs Pages: **User Site** dan **Project Site**. Dengan menamai repositori `username.github.io`, membuat User Site yang akan menjadi halaman utama di `https://username.github.io`. Dapat memiliki banyak Project Site (dengan nama repo lain), tetapi hanya satu User Site per akun.
 {: .prompt-info}
 
 ### 2. Hubungkan Repositori Lokal dengan GitHub
 
-Setelah repository dibuat, GitHub akan menampilkan serangkaian perintah. Kita akan menggunakan Git Bash untuk menjalankannya.
+Setelah repository dibuat, GitHub akan menampilkan serangkaian perintah. Akan menggunakan Git Bash untuk menjalankannya.
 
 ![alt text](../assets/img/posts/2026-08-08-panduan-membuat-dashboard-iot-statis-dan-hosting-di-github-pages-untuk-pemula/image-1.webp)
 
-Buka terminal di VSCode (Terminal > New Terminal) atau buka Git Bash di folder proyek Anda.
+Buka terminal di VSCode (Terminal > New Terminal) atau buka Git Bash di folder proyek.
 
 ![alt text](../assets/img/posts/2026-08-08-panduan-membuat-dashboard-iot-statis-dan-hosting-di-github-pages-untuk-pemula/image-2.webp)
 
-Pastikan terminal Anda sudah diatur untuk menggunakan Git Bash (pilih dari dropdown di sebelah kanan jika menggunakan VSCode).
+Pastikan terminal sudah diatur untuk menggunakan Git Bash (pilih dari dropdown di sebelah kanan jika menggunakan VSCode).
 
 ![alt text](../assets/img/posts/2026-08-08-panduan-membuat-dashboard-iot-statis-dan-hosting-di-github-pages-untuk-pemula/image-3.webp)
 
@@ -123,31 +123,31 @@ git remote add origin https://github.com/username/username.github.io.git
 git push -u origin main
 ```
 
-Ganti `username` dengan nama akun GitHub Anda.
+Ganti `username` dengan nama akun GitHub.
 
 ![alt text](../assets/img/posts/2026-08-08-panduan-membuat-dashboard-iot-statis-dan-hosting-di-github-pages-untuk-pemula/image-4.webp)
 
 ### 3. Verifikasi Web
 
-Setelah proses push selesai, tunggu sekitar 1-2 menit hingga GitHub Pages memproses dan mendeploy situs Anda. Buka browser Anda dan kunjungi URL: `https://username.github.io`.
+Setelah proses push selesai, tunggu sekitar 1-2 menit hingga GitHub Pages memproses dan mendeploy situs. Buka browser dan kunjungi URL: `https://username.github.io`.
 
 ![alt text](../assets/img/posts/2026-08-08-panduan-membuat-dashboard-iot-statis-dan-hosting-di-github-pages-untuk-pemula/image-5.webp)
 
 GitHub Pages memiliki proses build dan deployment otomatis di balik layar:
 
-1. GitHub membaca file-file di repository Anda
+1. GitHub membaca file-file di repository 
 2. Membangun situs statis (khusus untuk situs dengan generator seperti Jekyll)
 3. Mendeploy hasil build ke server publik mereka
 4. Proses ini biasanya memakan waktu 1-2 menit, tergantung ukuran repository
 
-> Secara default, GitHub Pages akan otomatis aktif untuk repository bernama `username.github.io`. Untuk repository lain, Anda perlu mengaktifkan GitHub Pages secara manual melalui Settings > Pages, pilih "Deploy from a branch", dan atur branch ke `main` dengan folder `/ (root)`.
+> Secara default, GitHub Pages akan otomatis aktif untuk repository bernama `username.github.io`. Untuk repository lain, perlu mengaktifkan GitHub Pages secara manual melalui Settings > Pages, pilih "Deploy from a branch", dan atur branch ke `main` dengan folder `/ (root)`.
 {: .prompt-info}
 
 ## Kesimpulan
 
-Selamat! Anda telah berhasil membuat prototype dashboard IoT dan menghostingnya secara gratis di GitHub Pages.
+Selamat! Telah berhasil membuat prototype dashboard IoT dan menghostingnya secara gratis di GitHub Pages.
 
-Apa yang telah Anda pelajari:
+Apa yang telah pelajari:
 
 - Dashboard statis dengan HTML, CSS, dan JS adalah cara yang efektif dan sederhana untuk memvisualisasikan data IoT
 - GitHub Pages menyediakan hosting gratis, otomatis, dan mudah digunakan untuk situs statis
@@ -163,4 +163,4 @@ Langkah selanjutnya yang bisa dieksplorasi:
 | Autentikasi Pengguna | Membatasi akses dashboard                      |
 | Responsive Design    | Dashboard yang nyaman di mobile                |
 
-Ini adalah langkah pertama yang kuat dalam perjalanan Anda di dunia IoT dan pengembangan web. Selamat mencoba dan teruslah belajar!
+Ini adalah langkah pertama yang kuat dalam perjalanan di dunia IoT dan pengembangan web. Selamat mencoba dan teruslah belajar!

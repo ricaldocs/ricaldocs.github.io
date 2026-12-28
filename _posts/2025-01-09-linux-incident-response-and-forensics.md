@@ -149,7 +149,7 @@ Untuk mengelola insiden secara efektif pada sistem Linux, penting untuk mengikut
 ### Deteksi dan Analisis
 - Gunakan alat pemantauan untuk mendeteksi anomali dan potensi insiden keamanan secara *real-time*.
 - Pastikan bahwa *logging* diaktifkan pada semua sistem kritis dan bahwa log dikumpulkan dan dianalisis secara teratur.
-- Tetap terinformasi tentang ancaman dan kerentanan terbaru yang mungkin mempengaruhi sistem Anda.
+- Tetap terinformasi tentang ancaman dan kerentanan terbaru yang mungkin mempengaruhi sistem.
 
 ### Penahanan, Penghapusan, dan Pemulihan
 - Kembangkan strategi untuk menahan insiden dengan cepat untuk mencegah kerusakan lebih lanjut. Ini mungkin termasuk mengisolasi sistem yang terpengaruh atau menonaktifkan akun yang terkompromi.

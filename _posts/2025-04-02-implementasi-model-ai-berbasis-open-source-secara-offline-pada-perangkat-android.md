@@ -15,7 +15,7 @@ Mengapa pendekatan ini penting?
 
 | Alasan        | Penjelasan                                          |
 | ------------- | --------------------------------------------------- |
-| Privasi Data  | Data tidak pernah meninggalkan perangkat Anda       |
+| Privasi Data | Data tidak pernah meninggalkan perangkat |
 | Kemandirian   | Tidak memerlukan koneksi internet untuk beroperasi  |
 | Transparansi  | Kode sumber terbuka dapat diaudit secara independen |
 | Kontrol Penuh | Pengguna dapat memodifikasi sistem sesuai kebutuhan |
@@ -82,7 +82,7 @@ ollama serve
 | --------- | ------------------------------------------------------------ |
 | `serve`   | Menjalankan server API Ollama di latar belakang (background) |
 
-> Proses `ollama serve` harus berjalan terus selama Anda menggunakan model. Jika Anda keluar dari Termux, server akan berhenti dan model tidak bisa dijalankan.
+> Proses `ollama serve` harus berjalan terus selama menggunakan model. Jika keluar dari Termux, server akan berhenti dan model tidak bisa dijalankan.
 {: .prompt-warning}
 
 Inisialisasi Sesi Terminal Baru
@@ -90,7 +90,7 @@ Inisialisasi Sesi Terminal Baru
 ![Sesi Termux](../assets/img/posts/2025-04-02-implementasi-model-ai-berbasis-open-source-secara-offline-pada-perangkat-android/termux-session.webp)
 *Gambar 1: Sesi Terminal Termux*
 
-> `ollama serve` berjalan di foreground. Jika Anda menggunakan satu sesi, Anda tidak bisa menjalankan perintah lain. Buka sesi kedua untuk menjalankan model.
+> `ollama serve` berjalan di foreground. Jika menggunakan satu sesi, tidak bisa menjalankan perintah lain. Buka sesi kedua untuk menjalankan model.
 {: .prompt-tip}
 
 ## Deployment Model AI
@@ -174,9 +174,9 @@ Langkah-Langkah:
 
 | Keuntungan         | Penjelasan                                             | Mengapa Ini Penting                                      |
 | ------------------ | ------------------------------------------------------ | -------------------------------------------------------- |
-| Privasi Data       | Pemrosesan data secara lokal tanpa transmisi eksternal | Tidak ada data Anda yang dikirim ke server perusahaan AI |
+| Privasi Data | Pemrosesan data secara lokal tanpa transmisi eksternal | Tidak ada data yang dikirim ke server perusahaan AI |
 | Kemandirian Sistem | Operasi tanpa ketergantungan koneksi internet          | Dapat digunakan di mana saja, kapan saja                 |
-| Transparansi       | Akses penuh terhadap kode sumber untuk audit keamanan  | Anda bisa memverifikasi tidak ada backdoor atau spyware  |
+| Transparansi | Akses penuh terhadap kode sumber untuk audit keamanan | Bisa memverifikasi tidak ada backdoor atau spyware |
 | Fleksibilitas      | Kemampuan kustomisasi sesuai kebutuhan spesifik        | Modifikasi model, fine-tuning, atau inference parameter  |
 
 ### Perbandingan dengan Solusi Cloud

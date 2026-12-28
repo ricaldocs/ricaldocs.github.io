@@ -11,11 +11,11 @@ last_modified_at: 2026-09-15
 
 Dokumen ini adalah panduan teknis untuk melakukan deployment obfs4 bridge, sebuah jembatan Tor yang dirancang untuk menembus sensor internet, sekaligus memahami mengapa dan bagaimana teknologi ini bekerja.
 
-Deployment obfs4 sangat mudah, hanya 4 langkah. Namun, sangat direkomendasikan memahami bagaimana cara kerja obfs4 agar Anda dapat mengambil keputusan teknis yang tepat ketika menghadapi sensor jaringan.
+Deployment obfs4 sangat mudah, hanya 4 langkah. Namun, sangat direkomendasikan memahami bagaimana cara kerja obfs4 agar dapat mengambil keputusan teknis yang tepat ketika menghadapi sensor jaringan.
 
 ## 2. Deployment Praktis (4 Langkah)
 
-> Deployment ini menggunakan Podman dan skrip otomatis. Pastikan Anda menjalankannya di server Debian yang bersih.
+> Deployment ini menggunakan Podman dan skrip otomatis. Pastikan menjalankannya di server Debian yang bersih.
 {: .prompt-tip}
 
 ### Langkah 1: Clone Repositori
@@ -65,7 +65,7 @@ Apa yang dilakukan skrip ini?
 11. Mengekstrak fingerprint dan bridge line.
 12. Menyimpan log instalasi ke `../logs/obfs4_installation.log`.
 
-Setelah selesai, Anda akan mendapatkan bridge line yang dapat digunakan di Tor Browser.
+Setelah selesai, akan diperoleh bridge line yang dapat digunakan di Tor Browser.
 
 ### 2.1 Bridge Line untuk Tor Browser
 
@@ -84,7 +84,7 @@ Cara menggunakan:
 5. Paste bridge line.
 6. Simpan dan sambungkan.
 
-> Deployment selesai di sini. Bagian selanjutnya dari dokumen ini membahas teori: bagaimana obfs4 bekerja, mengapa ia sulit diblokir, dan apa yang sebenarnya terjadi di balik layar. Pemahaman teori ini sangat direkomendasikan agar Anda dapat mengambil keputusan teknis yang tepat ketika menghadapi sensor jaringan yang semakin canggih.
+> Deployment selesai di sini. Bagian selanjutnya dari dokumen ini membahas teori: bagaimana obfs4 bekerja, mengapa ia sulit diblokir, dan apa yang sebenarnya terjadi di balik layar. Pemahaman teori ini sangat direkomendasikan agar dapat mengambil keputusan teknis yang tepat ketika menghadapi sensor jaringan yang semakin canggih.
 {: .prompt-tip}
 
 ## 3. Apa Itu Obfs4?
@@ -174,7 +174,7 @@ Pada deployment ini:
 
 ### 5.4 Fingerprint
 
-Fingerprint adalah identitas kriptografis bridge Anda, sebuah hash 40 karakter heksadesimal (SHA-1) dari kunci publik relay. Fingerprint digunakan oleh klien untuk memverifikasi bahwa mereka terhubung ke bridge yang benar.
+Fingerprint adalah identitas kriptografis bridge, sebuah hash 40 karakter heksadesimal (SHA-1) dari kunci publik relay. Fingerprint digunakan oleh klien untuk memverifikasi bahwa mereka terhubung ke bridge yang benar.
 
 ### 5.5 IAT Mode (Inter-Arrival Time)
 
@@ -319,7 +319,7 @@ Bagian ini menjelaskan secara teknis mengapa obfs4 efektif melawan sensor.
 
 Obfs4 menggunakan stream cipher (biasanya berbasis AES-CTR atau ChaCha20) untuk mengenkripsi setiap byte data Tor. Karena stream cipher menghasilkan keystream acak, outputnya tidak memiliki pola statistik yang bisa dikenali.
 
-Bayangkan Anda mengirim pesan yang ditulis dengan tinta tidak terlihat. Tanpa kunci, pesan itu terlihat seperti kertas kosong. DPI tidak dapat membaca "kertas kosong".
+Bayangkan mengirim pesan yang ditulis dengan tinta tidak terlihat. Tanpa kunci, pesan itu terlihat seperti kertas kosong. DPI tidak dapat membaca "kertas kosong".
 
 ### 8.2 Handshake Berbasis Kunci Publik
 
@@ -356,7 +356,7 @@ Tor mengirim paket dengan pola waktu tertentu. Obfs4 dengan IAT mode > 0 menamba
 
 Obfs4 sangat efektif, tetapi bukan tanpa kelemahan:
 
-- Tidak menyembunyikan volume lalu lintas: jika Anda mengunduh banyak data, pola volume tetap terlihat.
+- Tidak menyembunyikan volume lalu lintas: jika mengunduh banyak data, pola volume tetap terlihat.
 - Tidak menyembunyikan metadata: ukuran dan waktu paket masih bisa dianalisis dengan teknik canggih.
 - Bergantung pada bridge yang tidak diblokir: jika IP bridge diblokir, koneksi gagal.
 - Membutuhkan distribusi bridge line yang aman: jika bridge line jatuh ke tangan sensor, bridge bisa diblokir.
@@ -405,11 +405,11 @@ cat ../logs/obfs4_installation.log
 
 ### 9.7 Verifikasi Manual
 
-Untuk memverifikasi bahwa bridge Anda berfungsi:
+Untuk memverifikasi bahwa bridge berfungsi:
 
 1. Dapatkan bridge line dari log.
 2. Gunakan Tor Browser dengan bridge tersebut.
-3. Jika terhubung, bridge Anda berfungsi.
+3. Jika terhubung, bridge berfungsi.
 
 ## 10. Referensi
 
@@ -427,4 +427,4 @@ Deployment obfs4 bridge hanya membutuhkan 4 langkah. Namun, memahami mengapa obf
 - Menghadapi sensor yang semakin canggih.
 - Mengambil keputusan teknis yang tepat.
 
-Dengan memahami teori di balik obfs4, Anda tidak hanya menjalankan perintah. Anda memahami mengapa perintah itu ada, dan apa yang sebenarnya terjadi di balik layar.
+Dengan memahami teori di balik obfs4, tidak hanya menjalankan perintah. Memahami mengapa perintah itu ada, dan apa yang sebenarnya terjadi di balik layar.

@@ -1,6 +1,6 @@
 ---
 title: Cara Konfigurasi Sudo di Debian
-description: Pelajari cara mengkonfigurasi sudo di Debian untuk manajemen hak akses yang aman. Panduan lengkap ini mencakup setup dasar, konfigurasi lanjutan, troubleshooting error, dan best practices keamanan untuk sistem Linux Anda.
+description: Pelajari cara mengkonfigurasi sudo di Debian untuk manajemen hak akses yang aman. Panduan lengkap ini mencakup setup dasar, konfigurasi lanjutan, troubleshooting error, dan best practices keamanan untuk sistem Linux.
 categories: [Cybersecurity]
 tags: [linux]
 author: rical

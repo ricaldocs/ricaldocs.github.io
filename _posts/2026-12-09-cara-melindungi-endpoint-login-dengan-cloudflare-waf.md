@@ -29,7 +29,7 @@ Mengapa? Status DNS-only berarti request tidak melewati WAF sama sekali. Tanpa p
 Langkah:
 1. Buka Security → Security rules. Nama menu dapat sedikit berbeda antarversi dashboard.
 2. Cari tab Managed rules.
-3. Deploy ruleset yang tersedia pada paket Anda. Paket Free menyediakan Free Managed Ruleset; paket berbayar memiliki opsi tambahan.
+3. Deploy ruleset yang tersedia pada paket. Paket Free menyediakan Free Managed Ruleset; paket berbayar memiliki opsi tambahan.
 4. Mulai dengan konfigurasi bawaan, lalu pantau event sebelum membuat pengecualian.
 
 Mengapa? Managed rules memberi perlindungan umum terhadap pola serangan yang dikenal tanpa perlu menulis aturan sendiri. Memulai dengan bawaan dan memantau event mengurangi risiko pengecualian yang terlalu luas. Perlu dicatat: managed rules tidak menggantikan perlindungan di sisi aplikasi. Alur login tetap memerlukan kontrol aplikasi sendiri.
@@ -93,7 +93,7 @@ Langkah:
 1. Pastikan IP sumbernya. Di zone `your-domain.com`, buka Security → Analytics → Events. Cari request Kuma yang diblokir dan pastikan IP sumbernya memang `ip-public-kuma`. Gunakan IP yang terlihat di event jika berbeda.
 2. Siapkan nama subdomain dan path. Catat hostname yang benar-benar dipantau Kuma, misalnya `your-domain.com`, `subdomain1.your-domain.com`, `subdomain2.your-domain.com`, dan `subdomain3.your-domain.com`. Jika memungkinkan, catat juga path health-check khusus pada tiap hostname.
 3. Buat custom rule. Pilih zone `your-domain.com` → Security rules → Create rule → Custom rules. Beri nama, misalnya `Uptime Kuma - monitored hosts`. Cloudflare menyediakan tindakan Skip pada Custom Rules untuk request tepercaya yang keliru terkena fitur keamanan.
-4. Masukkan ekspresi. Pilih Edit expression, lalu gunakan ini dengan hostname Anda:
+4. Masukkan ekspresi. Pilih Edit expression, lalu gunakan ini dengan hostname:
 
    ```text
    (ip.src eq ip-public-kuma and

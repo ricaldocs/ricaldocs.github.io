@@ -7,7 +7,7 @@ author: rical
 last_modified_at: 2026-06-01
 ---
 
-VirtualBox merupakan perangkat lunak virtualisasi lintas platform yang banyak digunakan. Untuk mendapatkan fitur terkini dan dukungan penuh, pengguna Linux disarankan memasang langsung dari repository resmi Oracle. Artikel ini memandu Anda melalui proses instalasi VirtualBox 7.2 pada Debian 11/12/13 atau Ubuntu 22.04/24.04/24.10, termasuk penanganan konflik dengan KVM dan pemasangan Extension Pack.
+VirtualBox merupakan perangkat lunak virtualisasi lintas platform yang banyak digunakan. Untuk mendapatkan fitur terkini dan dukungan penuh, pengguna Linux disarankan memasang langsung dari repository resmi Oracle. Artikel ini menjelaskan proses instalasi VirtualBox 7.2 pada Debian 11/12/13 atau Ubuntu 22.04/24.04/24.10, termasuk penanganan konflik dengan KVM dan pemasangan Extension Pack.
 
 ## Prasyarat
 - Sistem Debian/Ubuntu dengan arsitektur `amd64`.
@@ -33,13 +33,13 @@ Agar permanen, tambahkan modul ke blacklist:
 ```bash
 echo "blacklist kvm_intel" | sudo tee -a /etc/modprobe.d/blacklist.conf
 ```
-> Langkah ini hanya diperlukan jika Anda tidak berencana menggunakan KVM bersamaan dengan VirtualBox. Jika Anda memerlukan KVM untuk mesin virtual lain, lewati tahap ini dan pastikan tidak ada mesin KVM berjalan saat menggunakan VirtualBox.
+> Langkah ini hanya diperlukan jika tidak berencana menggunakan KVM bersamaan dengan VirtualBox. Jika memerlukan KVM untuk mesin virtual lain, lewati tahap ini dan pastikan tidak ada mesin KVM berjalan saat menggunakan VirtualBox.
 {: .prompt-info}
 
 ## 3. Menambahkan Repository Oracle
-Oracle menyediakan repository resmi untuk distribusi berbasis Debian. Identifikasi nama kode rilis Anda dan tambahkan baris ke `/etc/apt/sources.list` atau buat file `.list` baru di `/etc/apt/sources.list.d/`.
+Oracle menyediakan repository resmi untuk distribusi berbasis Debian. Identifikasi nama kode rilis dan tambahkan baris ke `/etc/apt/sources.list` atau buat file `.list` baru di `/etc/apt/sources.list.d/`.
 
-- Tentukan `<mydist>` sesuai sistem Anda.**
+- Tentukan `<mydist>` sesuai sistem.**
   - Debian 13: `trixie`
   - Debian 12: `bookworm`
   - Debian 11: `bullseye`
@@ -73,7 +73,7 @@ Sekarang APT mengenali paket dari repository VirtualBox.
 ```bash
 sudo apt search ^virtualbox-
 ```
-Perintah ini menampilkan semua paket dengan awalan `virtualbox-`. Anda akan melihat versi terbaru seperti `virtualbox-7.2`.
+Perintah ini menampilkan semua paket dengan awalan `virtualbox-`. Akan terlihat versi terbaru seperti `virtualbox-7.2`.
 
 ## 7. Menginstal VirtualBox
 ```bash
@@ -100,10 +100,10 @@ Extension Pack menyediakan dukungan untuk perangkat USB 2.0/3.0, enkripsi disk, 
     ```bash
     sudo VBoxManage extpack install Oracle_VirtualBox_Extension_Pack-7.2.8.vbox-extpack
     ```
-    Anda akan diminta menyetujui lisensi Oracle. Setelah itu, Extension Pack langsung aktif.
+    Akan diminta menyetujui lisensi Oracle. Setelah itu, Extension Pack langsung aktif.
 
 ## Penutup
-VirtualBox kini telah terpasang lengkap dengan Extension Pack. Anda dapat mulai membuat dan menjalankan mesin virtual, baik melalui antarmuka grafis (`virtualbox`) maupun baris perintah (`VBoxManage`). Untuk memastikan modul kernel berfungsi, luncurkan VirtualBox dan periksa apakah tidak ada pesan kesalahan.
+VirtualBox kini telah terpasang lengkap dengan Extension Pack. Dapat mulai membuat dan menjalankan mesin virtual, baik melalui antarmuka grafis (`virtualbox`) maupun baris perintah (`VBoxManage`). Untuk memastikan modul kernel berfungsi, luncurkan VirtualBox dan periksa apakah tidak ada pesan kesalahan.
 
-> Jika Anda sebelumnya menonaktifkan KVM dan ingin mengaktifkannya kembali, hapus baris `blacklist kvm_intel` dari `/etc/modprobe.d/blacklist.conf` lalu muat modul dengan `sudo modprobe kvm_intel`.
+> Jika sebelumnya menonaktifkan KVM dan ingin mengaktifkannya kembali, hapus baris `blacklist kvm_intel` dari `/etc/modprobe.d/blacklist.conf` lalu muat modul dengan `sudo modprobe kvm_intel`.
 {: .prompt-tip}

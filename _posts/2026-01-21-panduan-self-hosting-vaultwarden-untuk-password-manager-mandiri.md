@@ -1,6 +1,6 @@
 ---
 title: Panduan Self-Hosting Vaultwarden untuk Password Manager Mandiri
-description: Pelajari cara menginstal Vaultwarden secara mandiri dengan Podman. Tutorial ini memandu Anda langkah demi langkah menyiapkan password manager open-source yang aman dengan kontrol data penuh.
+description: Pelajari cara menginstal Vaultwarden secara mandiri dengan Podman. Tutorial ini memandu langkah demi langkah menyiapkan password manager open-source yang aman dengan kontrol data penuh.
 categories: [Digital Independence, Password Manager]
 tags: [linux, podman, bitwarden, vaultwarden, password-manager, 2fa, totp, self-hosted]
 author: rical
@@ -45,7 +45,7 @@ Vaultwarden adalah implementasi open-source dari server Bitwarden yang ditulis d
 | Ringan & Efisien     | Ditulis dalam Rust, memory footprint kecil (~10-20 MB) |
 | Fitur Lengkap        | Organisasi, koleksi, attachment, 2FA, emergency access |
 | Gratis Selamanya     | Tidak ada batasan pengguna atau fitur                  |
-| Self-Hosted          | Data tetap di infrastruktur Anda                       |
+| Self-Hosted | Data tetap di infrastruktur |
 | Audit Log            | Log aktivitas pengguna untuk keamanan                  |
 
 ### Arsitektur dengan Podman
@@ -184,7 +184,7 @@ dipen update vaultwarden
 
 | Manfaat          | Penjelasan                   |
 | ---------------- | ---------------------------- |
-| Kendali Penuh    | Data password di server Anda |
+| Kendali Penuh | Data password di server |
 | Gratis Selamanya | Tidak ada biaya langganan    |
 | Keamanan Tinggi  | End-to-end encryption, 2FA   |
 | Multi-Device     | Akses dari semua perangkat   |

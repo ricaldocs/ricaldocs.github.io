@@ -82,7 +82,7 @@ r3(config)#
 ```
 
 ## Pengujian Koneksi
-Sekarang, mari kita periksa koneksi dengan melakukan `ping` satu sama lain. Untuk memeriksa koneksi, lakukan `ping` antara *router*.
+Sekarang, mari periksa koneksi dengan melakukan `ping` satu sama lain. Untuk memeriksa koneksi, lakukan `ping` antara *router*.
 
 ### Ping dari R1 ke R3
 ```

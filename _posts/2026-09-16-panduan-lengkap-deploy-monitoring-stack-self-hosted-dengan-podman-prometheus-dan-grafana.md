@@ -10,12 +10,12 @@ last_modified_at: 2026-10-12
 
 ## Pendahuluan
 
-Monitoring adalah fondasi dari infrastruktur self-hosted yang sehat. Tanpa observability, Anda tidak akan tahu kapan disk penuh, container OOM-kill, atau service down hingga user melapor. Artikel ini memandu Anda membangun monitoring stack production-grade di Raspberry Pi menggunakan Podman rootless, dengan fokus pada:
+Monitoring adalah fondasi dari infrastruktur self-hosted yang sehat. Tanpa observability, tidak akan tahu kapan disk penuh, container OOM-kill, atau service down hingga user melapor. Artikel ini memandu proses membangun monitoring stack production-grade di Raspberry Pi menggunakan Podman rootless, dengan fokus pada:
 
 - Prometheus: time-series database & scraper
 - Grafana: visualisasi & dashboard
 - Node Exporter: host metrics (CPU, RAM, disk, network)
-- Podman Exporter: container metrics (44 container Anda)
+- Podman Exporter: container metrics (44 container)
 - Alertmanager: routing alert ke Ntfy
 - Ntfy: push notification
 - Ntfy-Alertmanager Bridge: jembatan webhook Alertmanager → Ntfy
@@ -38,7 +38,7 @@ cd ~/digital-independence
 ./install-podman.sh
 ```
 
-Repository `digital-independence` adalah single source of truth untuk seluruh stack self-hosted Anda. Script `install-podman.sh` mengotomasi instalasi Podman, Podman Compose, dan konfigurasi awal (termasuk enable `podman.socket` untuk rootless mode). Rootless Podman dipilih karena berjalan sebagai user biasa (tanpa daemon root) sehingga mengurangi attack surface secara signifikan.
+Repository `digital-independence` adalah single source of truth untuk seluruh stack self-hosted. Script `install-podman.sh` mengotomasi instalasi Podman, Podman Compose, dan konfigurasi awal (termasuk enable `podman.socket` untuk rootless mode). Rootless Podman dipilih karena berjalan sebagai user biasa (tanpa daemon root) sehingga mengurangi attack surface secara signifikan.
 
 ## Langkah 2: Buat Network Monitoring
 
@@ -309,7 +309,7 @@ alertmanager {
 > `http-address` harus `:8080` atau `0.0.0.0:8080`, bukan `127.0.0.1:8080`. Jika menggunakan `127.0.0.1`, container Alertmanager tidak akan bisa menjangkau bridge.
 {: .prompt-warning}
 
-> `topic` harus berupa URL lengkap ke topik Ntfy, bukan hanya nama topik. Gunakan `http://ntfy-server:80/alertmanager` (sesuaikan port dengan konfigurasi Ntfy Anda). Jangan gunakan `https://` jika Ntfy Anda tidak melayani TLS. Ini akan menyebabkan error `connection refused` ke port 443.
+> `topic` harus berupa URL lengkap ke topik Ntfy, bukan hanya nama topik. Gunakan `http://ntfy-server:80/alertmanager` (sesuaikan port dengan konfigurasi Ntfy). Jangan gunakan `https://` jika Ntfy tidak melayani TLS. Ini akan menyebabkan error `connection refused` ke port 443.
 {: .prompt-tip}
 
 > `token` adalah token akses Ntfy yang bisa dibuat di halaman akun Ntfy.
@@ -335,7 +335,7 @@ Output yang diharapkan (baris untuk topik `alertmanager`):
 * alertmanager write-only
 ```
 
-Mengapa `write-only`? Bridge hanya perlu mengirim notifikasi, tidak perlu membaca. Prinsip least privilege: batasi hak akses seminimal mungkin. Jika token bocor, penyerang tidak bisa membaca topik Anda.
+Mengapa `write-only`? Bridge hanya perlu mengirim notifikasi, tidak perlu membaca. Prinsip least privilege: batasi hak akses seminimal mungkin. Jika token bocor, penyerang tidak bisa membaca topik.
 
 ## Langkah 13: Kirim Alert Uji End-to-End
 
@@ -363,7 +363,7 @@ curl -X POST http://localhost:8504/api/v2/alerts \
 
 ### Alert Uji Kedua (Fingerprint Berbeda)
 
-Alertmanager melakukan deduplikasi berdasarkan fingerprint (kombinasi label). Jika Anda mengirim alert dengan label identik, alert kedua tidak akan memicu notifikasi baru, ini fitur anti-spam. Untuk memicu notifikasi baru, gunakan label yang berbeda:
+Alertmanager melakukan deduplikasi berdasarkan fingerprint (kombinasi label). Jika mengirim alert dengan label identik, alert kedua tidak akan memicu notifikasi baru, ini fitur anti-spam. Untuk memicu notifikasi baru, gunakan label yang berbeda:
 
 ```bash
 curl -X POST http://localhost:8504/api/v2/alerts \
@@ -496,7 +496,7 @@ Menampilkan Prometheus version, TSDB head series, discovered targets, config rel
 
 ## Kesimpulan
 
-Anda telah berhasil membangun monitoring stack lengkap untuk infrastruktur self-hosted:
+Telah berhasil membangun monitoring stack lengkap untuk infrastruktur self-hosted:
 
 - Prometheus scrape 5 target + 44 container
 - Grafana dengan 4 dashboard production-ready
@@ -514,7 +514,7 @@ Yang perlu diingat:
 - Token Ntfy butuh ACL `write-only` ke topik `alertmanager`
 - Deduplikasi Alertmanager mencegah notifikasi duplikat dalam `repeat_interval`
 
-Monitoring stack ini akan menjadi mata dan telinga infrastruktur Anda, mendeteksi masalah sebelum user melapor, dan memberikan data historis untuk capacity planning.
+Monitoring stack ini akan menjadi mata dan telinga infrastruktur, mendeteksi masalah sebelum user melapor, dan memberikan data historis untuk capacity planning.
 
 ## Referensi
 

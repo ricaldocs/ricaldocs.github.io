@@ -1,6 +1,6 @@
 ---
 title: Instalasi dan Konfigurasi Pi-Hole untuk Blokir Iklan di Seluruh Jaringan
-description: Panduan lengkap instalasi Pi-Hole menggunakan Podman di Debian. Pelajari cara mengatur DNS server lokal untuk memblokir iklan dan pelacak di seluruh perangkat jaringan rumah Anda.
+description: Panduan lengkap instalasi Pi-Hole menggunakan Podman di Debian. Pelajari cara mengatur DNS server lokal untuk memblokir iklan dan pelacak di seluruh perangkat jaringan rumah.
 categories: [Digital Independence, Communications]
 tags: [self-hosted, podman, pi-hole, dns, privacy]
 author: rical
@@ -202,7 +202,7 @@ http://<IP-Server>:9514/admin
 
 Contoh: `http://192.168.0.50:9514/admin`
 
-Masukkan password yang sudah Anda atur di file `.env`.
+Masukkan password yang sudah diatur di file `.env`.
 
 ![Pi-Hole Login](../assets/img/posts/2026-03-08-instalasi-dan-konfigurasi-pi-hole-dengan-docker-untuk-blokir-jaringan-iklan-di-seluruh-jaringan/pi-hole-login.webp)
 
@@ -304,7 +304,7 @@ Blocklist adalah kumpulan domain yang diketahui menampilkan iklan, melacak pengg
 
 ### Blocklist Default vs Tambahan
 
-Pi-Hole secara default sudah memiliki daftar domain yang diblokir. Namun untuk perlindungan lebih maksimal, Anda bisa menambahkan blocklist tambahan.
+Pi-Hole secara default sudah memiliki daftar domain yang diblokir. Namun untuk perlindungan lebih maksimal, bisa menambahkan blocklist tambahan.
 
 ### Cara Menambahkan Blocklist
 

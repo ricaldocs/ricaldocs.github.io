@@ -7,20 +7,20 @@ author: rical
 last_modified_at: 2026-10-11
 ---
 
-## Mengapa Authentik? Mengembalikan Kendali atas Identitas Digital Anda
+## Mengapa Authentik? Mengembalikan Kendali atas Identitas Digital 
 
-Di era di mana setiap layanan digital menuntut akun terpisah, kita sering kali menyerahkan kendali identitas kita kepada pihak ketiga. Setiap login baru berarti satu lagi kata sandi yang harus diingat, satu lagi titik data pribadi yang tersimpan di server entah di mana, dan satu lagi ketergantungan pada layanan yang bisa saja berubah kebijakan atau tutup sewaktu-waktu.
+Di era di mana setiap layanan digital menuntut akun terpisah, sering kali menyerahkan kendali identitas kepada pihak ketiga. Setiap login baru berarti satu lagi kata sandi yang harus diingat, satu lagi titik data pribadi yang tersimpan di server entah di mana, dan satu lagi ketergantungan pada layanan yang bisa saja berubah kebijakan atau tutup sewaktu-waktu.
 
-Authentik hadir sebagai jawaban atas masalah ini. Ini adalah Identity Provider (IdP) open-source yang memungkinkan Anda mengelola autentikasi dan otorisasi untuk semua layanan self-hosted Anda dari satu titik terpusat. Dengan Authentik, Anda mendapatkan:
+Authentik hadir sebagai jawaban atas masalah ini. Ini adalah Identity Provider (IdP) open-source yang memungkinkan pengguna mengelola autentikasi dan otorisasi untuk semua layanan self-hosted dari satu titik terpusat. Dengan Authentik, akan diperoleh:
 
 - Single Sign-On (SSO) sejati: login sekali, akses semua layanan yang terintegrasi
-- Kendali penuh atas data identitas: kredensial dan metadata pengguna tetap di infrastruktur Anda
+- Kendali penuh atas data identitas: kredensial dan metadata pengguna tetap di infrastruktur 
 - Dukungan protokol standar: OAuth2, OpenID Connect (OIDC), SAML, LDAP, dan lainnya
 - Manajemen pengguna dan grup: kontrol akses berbasis peran (RBAC) yang granular
 - Multi-factor authentication (MFA): lapisan keamanan tambahan tanpa ketergantungan pihak ketiga
 - Audit log lengkap: lacak setiap upaya autentikasi dan perubahan konfigurasi
 
-Dalam ekosistem Digital Independence, Authentik berfungsi sebagai "gerbang utama" yang menghubungkan puluhan layanan, dari Nextcloud, Immich, hingga Matrix, ke dalam satu sistem identitas yang kohesif. Ini bukan sekadar alat teknis, ini adalah fondasi kedaulatan digital Anda.
+Dalam ekosistem Digital Independence, Authentik berfungsi sebagai "gerbang utama" yang menghubungkan puluhan layanan, dari Nextcloud, Immich, hingga Matrix, ke dalam satu sistem identitas yang kohesif. Ini bukan sekadar alat teknis, ini adalah fondasi kedaulatan digital.
 
 ## Memahami Komponen Inti
 
@@ -108,7 +108,7 @@ Konfigurasi Redis di sini menggunakan autentikasi password (`REDIS_PASSWORD`) da
 
 ## Prasyarat
 
-Sebelum memulai, pastikan sistem Anda memenuhi persyaratan berikut:
+Sebelum memulai, pastikan sistem memenuhi persyaratan berikut:
 
 | Komponen       | Versi Minimum         | Catatan                                           |
 | -------------- | --------------------- | ------------------------------------------------- |
@@ -132,7 +132,7 @@ cd ~/digital-independence
 Script ini akan:
 1. Memperbarui sistem dan menginstal Podman
 2. Menginstal `uidmap`, `slirp4netns`, `dbus-user-session`, dan `fuse-overlayfs`
-3. Mengaktifkan `linger` untuk user Anda (agar container tetap berjalan setelah logout)
+3. Mengaktifkan `linger` untuk user (agar container tetap berjalan setelah logout)
 4. Menginstal `podman-compose`
 5. Mengonfigurasi registri container
 6. Mengaktifkan Podman socket untuk integrasi dengan Portainer dan Homarr
@@ -152,7 +152,7 @@ dipen env authentik
 
 Perintah ini akan:
 - Menyalin `.env.example` menjadi `.env` jika belum ada
-- Membuka editor (default: `nano`) untuk Anda edit
+- Membuka editor (default: `nano`) untuk diedit
 
 Variabel kunci yang wajib dikonfigurasi:
 
@@ -175,7 +175,7 @@ Setelah konfigurasi selesai, mulai layanan dengan:
 dipen up authentik
 ```
 
-Atau jika Anda ingin melihat output secara langsung:
+Atau jika ingin melihat output secara langsung:
 
 ```bash
 dipen up -d
@@ -208,7 +208,7 @@ Atau periksa status container:
 dipen ps authentik
 ```
 
-Anda akan melihat output seperti:
+Akan terlihat output seperti:
 
 ```
 CONTAINER ID  IMAGE                                    COMMAND     CREATED         STATUS                   PORTS
@@ -226,15 +226,15 @@ Buka browser dan akses:
 http://localhost:9500
 ```
 
-Atau jika Anda mengakses dari mesin lain:
+Atau jika mengakses dari mesin lain:
 
 ```
 http://<IP-SERVER>:9500
 ```
 
-Anda akan disambut dengan halaman setup awal Authentik. Ikuti wizard untuk membuat akun administrator pertama.
+Akan muncul halaman setup awal Authentik. Ikuti wizard untuk membuat akun administrator pertama.
 
-> Jika Anda mengakses dari luar localhost, pastikan port 9500 sudah dibuka di firewall menggunakan IPC:
+> Jika mengakses dari luar localhost, pastikan port 9500 sudah dibuka di firewall menggunakan IPC:
 > ```bash
 > sudo ipc enable 9500 both tcp
 > ```
@@ -246,7 +246,7 @@ Digital Independence menyertakan IPC (Iptables Port Controller), alat manajemen 
 
 ### Mengapa Default-Deny?
 
-Pendekatan default-deny adalah prinsip keamanan fundamental: "apa yang tidak diizinkan, dilarang." Dengan hanya membuka port yang benar-benar diperlukan, Anda meminimalkan attack surface secara drastis.
+Pendekatan default-deny adalah prinsip keamanan fundamental: "apa yang tidak diizinkan, dilarang." Dengan hanya membuka port yang benar-benar diperlukan, meminimalkan attack surface secara drastis.
 
 ### Setup Awal IPC
 
@@ -273,7 +273,7 @@ sudo ipc status
 
 Output akan menunjukkan port mana yang terbuka dan aturan aktif lainnya.
 
-Untuk layanan yang terikat ke `127.0.0.1` (localhost), Anda tidak perlu membuka port di firewall. Ini adalah konfigurasi default yang aman untuk layanan yang hanya diakses melalui reverse proxy atau Cloudflare Tunnel.
+Untuk layanan yang terikat ke `127.0.0.1` (localhost), tidak perlu membuka port di firewall. Ini adalah konfigurasi default yang aman untuk layanan yang hanya diakses melalui reverse proxy atau Cloudflare Tunnel.
 
 ## Integrasi dengan Layanan Lain
 
@@ -340,7 +340,7 @@ Gunakan Chantik, alat backup terenkripsi yang disertakan dalam ekosistem Digital
 0 2 * * * /path/to/digital-independence/chantik backup
 ```
 
-Chantik menggunakan enkripsi ChaCha20-Poly1305 dengan derivasi kunci PBKDF2 (600.000 iterasi), memastikan data backup Anda aman bahkan jika disimpan di penyimpanan eksternal.
+Chantik menggunakan enkripsi ChaCha20-Poly1305 dengan derivasi kunci PBKDF2 (600.000 iterasi), memastikan data backup aman bahkan jika disimpan di penyimpanan eksternal.
 
 ## Cron Jobs untuk Pemeliharaan
 
@@ -446,7 +446,7 @@ podman exec -it authentik-server ak change_password --username admin
 
 ## Kesimpulan
 
-Authentik bukan sekadar alat teknis. Ini adalah fondasi kedaulatan digital Anda. Dengan mengelola identitas secara mandiri, Anda:
+Authentik bukan sekadar alat teknis. Ini adalah fondasi kedaulatan digital. Dengan mengelola identitas secara mandiri:
 
 - Memutus ketergantungan pada penyedia identitas pihak ketiga (Google, Facebook, GitHub)
 - Mengontrol penuh data pribadi dan metadata pengguna
@@ -454,16 +454,16 @@ Authentik bukan sekadar alat teknis. Ini adalah fondasi kedaulatan digital Anda.
 - Menyederhanakan pengalaman pengguna dengan SSO yang mulus
 - Membangun keterampilan DevOps melalui praktik langsung
 
-Dalam ekosistem Digital Independence yang lebih luas, Authentik adalah simpul yang menghubungkan semua layanan menjadi satu sistem yang kohesif. Dikombinasikan dengan Podman rootless, firewall IPC, backup terenkripsi Chantik, dan otomatisasi cron, Anda memiliki infrastruktur digital yang sepenuhnya mandiri, aman, dan dapat diandalkan.
+Dalam ekosistem Digital Independence yang lebih luas, Authentik adalah simpul yang menghubungkan semua layanan menjadi satu sistem yang kohesif. Dikombinasikan dengan Podman rootless, firewall IPC, backup terenkripsi Chantik, dan otomatisasi cron, memiliki infrastruktur digital yang sepenuhnya mandiri, aman, dan dapat diandalkan.
 
 Langkah selanjutnya:
 1. Jelajahi layanan lain dalam ekosistem Digital Independence (`dipen list`)
-2. Integrasikan Authentik dengan layanan yang Anda gunakan
+2. Integrasikan Authentik dengan layanan yang digunakan
 3. Aktifkan MFA untuk semua akun
 4. Setup backup rutin dengan Chantik
 5. Pantau dengan Wazuh dan Uptime Kuma
 
-Kedaulatan digital bukan tentang menolak teknologi. Ini tentang memilih siapa yang mengendalikannya. Dan dengan Authentik, kendali itu ada di tangan Anda.
+Kedaulatan digital bukan tentang menolak teknologi. Ini tentang memilih siapa yang mengendalikannya. Dan dengan Authentik, kendali itu ada di tangan pengguna.
 
 ## Referensi
 

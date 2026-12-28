@@ -201,7 +201,7 @@ exit
 
 ### User Mapping Configuration
 
-Pada pengaturan default, Nextcloud memakai nilai `sub` (UUID dari Authentik) sebagai identifier. Jika Anda ingin memakai `preferred_username` agar lebih mudah saat melakukan debugging, caranya adalah dengan menghilangkan centang pada opsi "Use unique user ID".
+Pada pengaturan default, Nextcloud memakai nilai `sub` (UUID dari Authentik) sebagai identifier. Jika ingin memakai `preferred_username` agar lebih mudah saat melakukan debugging, caranya adalah dengan menghilangkan centang pada opsi "Use unique user ID".
 
 | `sub`                 | `preferred_username`       |
 | --------------------- | -------------------------- |
@@ -316,4 +316,4 @@ Tambahkan di array `$CONFIG`:
 | Admin        | Manajemen terpusat, provisioning otomatis                   |
 | Skalabilitas | Siap integrasi dengan aplikasi lain (GitLab, Grafana, Jira) |
 
-Dengan fondasi ini, Anda memiliki infrastruktur identitas yang siap menghadapi tantangan keamanan dan skala di masa depan.
+Dengan fondasi ini, memiliki infrastruktur identitas yang siap menghadapi tantangan keamanan dan skala di masa depan.

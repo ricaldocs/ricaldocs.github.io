@@ -1,6 +1,6 @@
 ---
 title: Cara Instal dan Konfigurasi Django untuk Pemula
-description: Pelajari cara instal Django dan buat aplikasi web pertama Anda dengan mudah. Panduan langkah demi langkah untuk pemula mulai dari setup proyek hingga menjalankan server development.
+description: Pelajari cara instal Django dan buat aplikasi web pertama dengan mudah. Panduan langkah demi langkah untuk pemula mulai dari setup proyek hingga menjalankan server development.
 categories: [no categories]
 tags: [python, python django]
 author: rical
@@ -65,7 +65,7 @@ urlpatterns = [
 ]
 ```
 
-Kemudian, buka file `urls.py` di dalam folder `myproject` dan tambahkan rute untuk aplikasi Anda:
+Kemudian, buka file `urls.py` di dalam folder `myproject` dan tambahkan rute untuk aplikasi:
 ```python
 from django.contrib import admin
 from django.urls import path, include

@@ -132,7 +132,7 @@ Kitty menawarkan berbagai gaya untuk bilah tab.
 
 ## 6. Mengubah Shell Default untuk Instance Kitty
 
-Anda dapat mengatur shell khusus untuk Kitty tanpa mengubah shell default sistem.
+Dapat mengatur shell khusus untuk Kitty tanpa mengubah shell default sistem.
 
 12. Identifikasi path shell yang diinginkan (contoh: Zsh):
     ```bash

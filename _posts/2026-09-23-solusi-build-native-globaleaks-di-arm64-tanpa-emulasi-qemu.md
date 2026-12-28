@@ -35,7 +35,7 @@ Namun, ekosistem container masih didominasi oleh image x86_64. Inilah akar masal
 
 ### Konsep Multi-Architecture Build
 
-Container image modern mengikuti spesifikasi OCI (Open Container Initiative) yang mendukung manifest list, sebuah indeks yang memetakan arsitektur (linux/amd64, linux/arm64, linux/arm/v7) ke image spesifik. Ketika Anda menjalankan `podman pull globaleaks/globaleaks:latest`, container runtime akan memilih image yang sesuai dengan arsitektur host.
+Container image modern mengikuti spesifikasi OCI (Open Container Initiative) yang mendukung manifest list, sebuah indeks yang memetakan arsitektur (linux/amd64, linux/arm64, linux/arm/v7) ke image spesifik. Ketika menjalankan `podman pull globaleaks/globaleaks:latest`, container runtime akan memilih image yang sesuai dengan arsitektur host.
 
 Masalahnya, jika upstream hanya menyediakan manifest untuk amd64, runtime di ARM64 tidak akan menemukan image yang cocok. Ada dua solusi:
 
@@ -191,7 +191,7 @@ Instalasi selesai. Platform siap menerima submission.
 
 ## Domain Publik (Opsional)
 
-Jika Anda memiliki domain publik dan ingin mengakses GlobaLeaks melalui clearnet (bukan hanya Tor):
+Jika memiliki domain publik dan ingin mengakses GlobaLeaks melalui clearnet (bukan hanya Tor):
 
 ### Langkah 1: Login Admin
 
@@ -206,7 +206,7 @@ http://abcdefghijkl1234.onion/login
 1. Navigasi ke Network → HTTPS
 2. Masukkan domain yang diinginkan (contoh: `leaks.example.com`)
 3. Pilih metode certificate:
-   - Manual configuration: upload sertifikat X.509 dan private key Anda sendiri
+   - Manual configuration: upload sertifikat X.509 dan private key sendiri
    - Automatic configuration: GlobaLeaks akan request dan renew certificate
      ![alt text](<../assets/img/posts/2026-09-23-solusi-build-native-globaleaks-di-arm64-tanpa-emulasi-qemu/Screenshot From 2026-09-23 17-39-12.webp>)
 

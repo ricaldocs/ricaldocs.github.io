@@ -15,7 +15,7 @@ Integrasi Docker dengan Amazon Web Services (AWS) menciptakan solusi yang powerf
 
 ## Prasyarat dan Persiapan
 
-Sebelum memulai, pastikan Anda memiliki:
+Sebelum memulai, pastikan memiliki:
 - Akun AWS dengan akses ke layanan EC2
 - Basic understanding tentang command line interface
 - Pengetahuan dasar tentang konsep networking dan web server
@@ -388,7 +388,7 @@ Implementasi NGINX dalam container Docker pada AWS EC2 memberikan fondasi yang s
 
 Untuk project production, pertimbangkan menggunakan Amazon ECS atau EKS untuk container orchestration yang lebih robust, serta implementasi security best practices yang komprehensif.
 
-Dengan menguasai fundamental Docker pada AWS EC2 ini, Anda telah membangun foundation yang kuat untuk mengeksplorasi advanced container technologies dan cloud-native application development.
+Dengan menguasai fundamental Docker pada AWS EC2 ini, telah membangun foundation yang kuat untuk mengeksplorasi advanced container technologies dan cloud-native application development.
 
 ## Referensi 
 - [Docker Official Documentation](https://docs.docker.com)

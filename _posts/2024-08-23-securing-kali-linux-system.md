@@ -13,7 +13,7 @@ Pengaturan bawaan Kali Linux seringkali rentan, dan Kali Linux tidak dirancang k
 > Kali Linux memang dirancang dengan fokus pada serangan, bukan pertahanan. Keamanan itu luas dan kompleks. Meskipun banyak yang menggunakan Kali untuk menguji sistem, melindungi Kali itu sendiri juga sangat krusial.
 {: .prompt-info}
 
-Meskipun Kali berbasis [Debian](https://www.debian.org/) yang menawarkan dasar keamanan yang solid, ada kalanya kita memerlukan tingkat keamanan yang lebih ketat.
+Meskipun Kali berbasis [Debian](https://www.debian.org/) yang menawarkan dasar keamanan yang solid, ada kalanya memerlukan tingkat keamanan yang lebih ketat.
 
 ## Mengubah Kata Sandi Bawaan
 Untuk mengubah kata sandi bawaan, gunakan perintah berikut:

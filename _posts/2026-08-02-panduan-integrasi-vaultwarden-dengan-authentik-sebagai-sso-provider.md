@@ -21,7 +21,7 @@ OIDC merupakan standar industri yang didukung luas, menyediakan lapisan identita
 
 ## Prasyarat
 
-Sebelum memulai, pastikan Anda telah memenuhi persyaratan berikut:
+Sebelum memulai, pastikan telah memenuhi persyaratan berikut:
 - Authentik terinstal dan berjalan dengan akses admin
 - Vaultwarden terinstal dan berjalan dengan akses ke file konfigurasi (`.env`)
 - Domain/subdomain yang sudah terkonfigurasi untuk kedua layanan (contoh: `authentik.domain.com` dan `vault.domain.com`)
@@ -70,7 +70,7 @@ Penjelasan Kode:
 
 ## Bagian 2: Membuat Aplikasi di Authentik
 
-Di Authentik, "Aplikasi" merepresentasikan layanan yang akan menggunakan Authentik sebagai penyedia identitas. Dengan membuat aplikasi, kita mendefinisikan:
+Di Authentik, "Aplikasi" merepresentasikan layanan yang akan menggunakan Authentik sebagai penyedia identitas. Dengan membuat aplikasi, mendefinisikan:
 - Identitas unik untuk Vaultwarden dalam ekosistem Authentik
 - Kebijakan akses yang akan diterapkan (dalam kasus ini menggunakan mode "any")
 - Provider yang akan menangani protokol autentikasi
@@ -91,7 +91,7 @@ Mode Policy Engine:
    | Application name   | `Vault`                        | Nama display untuk identifikasi di UI Authentik                                                 |
    | Slug               | `vault`                        | Digunakan dalam URL endpoint (`/application/o/vault/`); harus unik                              |
    | Policy engine mode | `any`                          | Mode "any" memberikan fleksibilitas maksimal; user dengan akses ke group manapun akan diizinkan |
-   | Provider           | Pilih "OAuth2/OpenID Provider" | Kita akan mengkonfigurasi provider di langkah berikutnya                                        |
+   | Provider | Pilih "OAuth2/OpenID Provider" | Akan mengkonfigurasi provider di langkah berikutnya |
 
 ## Bagian 3: Konfigurasi Provider OAuth2/OpenID
 
@@ -99,7 +99,7 @@ Mode Policy Engine:
 
 ![alt text](../assets/img/posts/2026-08-02-panduan-integrasi-vaultwarden-dengan-authentik-sebagai-sso-provider/4.webp)
 
-Provider adalah inti dari konfigurasi OIDC. Di sinilah kita mendefinisikan:
+Provider adalah inti dari konfigurasi OIDC. Di sinilah mendefinisikan:
 - Endpoint autentikasi yang akan digunakan Vaultwarden
 - Parameter keamanan seperti client ID dan secret
 - Scope yang tersedia
@@ -149,12 +149,12 @@ Scope yang dipilih menentukan data apa yang akan dikirimkan dari Authentik ke Va
 | ✅ `authentik default OAuth Mapping: OpenID 'openid'`         | Scope dasar untuk OIDC; selalu diperlukan untuk mengidentifikasi user           |
 | ✅ `authentik default OAuth Mapping: OpenID 'profile'`        | Mengirim informasi profil (username, name, preferred_username)                  |
 | ✅ `Verify Email Scope` (custom)                              | Mengirim email dengan status verifikasi (`email_verified: True`)                |
-| ❌ `authentik default OAuth Mapping: OpenID 'email'`          | **Hapus** - diganti dengan custom scope kita                                    |
+| ❌ `authentik default OAuth Mapping: OpenID 'email'` | **Hapus** - diganti dengan custom scope |
 
 Mengapa menghapus scope default email?
 - Scope default hanya mengirim atribut `email` tanpa status verifikasi
 - Vaultwarden akan menganggap email belum terverifikasi
-- Custom scope kita override dengan menambahkan `email_verified: True`
+- Custom scope override dengan menambahkan `email_verified: True`
 - Ini krusial untuk auto-provisioning akun Vaultwarden
 
 ## Bagian 4: Konfigurasi di Vaultwarden
@@ -220,7 +220,7 @@ SSO_SIGNUPS_ALLOWED=true
 2. Verifikasi SSO Identifier:
    - Buka halaman admin Vaultwarden
    - Cari bagian "Organization" - ini akan menjadi identifier untuk SSO
-   - Pastikan Anda memiliki organization yang aktif
+   - Pastikan memiliki organization yang aktif
 
 3. Cek Halaman Login:
    - Buka `https://vault.domain.com`
@@ -308,7 +308,7 @@ Setelah konfigurasi berhasil, berikut adalah alur login yang terjadi secara tekn
 
 ## Kesimpulan
 
-Integrasi Vaultwarden dengan Authentik melalui OpenID Connect adalah implementasi yang elegan dari arsitektur identitas terpusat. Dengan mengikuti panduan ini, Anda telah membangun:
+Integrasi Vaultwarden dengan Authentik melalui OpenID Connect adalah implementasi yang elegan dari arsitektur identitas terpusat. Dengan mengikuti panduan ini, telah membangun:
 1. Mudah menambahkan aplikasi lain di masa depan
 2. Menggunakan protokol OIDC yang telah teruji
 3. Satu sumber kebenaran untuk data user

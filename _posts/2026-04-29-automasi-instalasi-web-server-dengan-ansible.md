@@ -253,7 +253,7 @@ Apache terinstal, `mod_rewrite` diaktifkan, dan layanan direstart.
 ```bash
 ansible-playbook -v install_apache_playbook.yaml --ask-become-pass
 ```
-Anda akan diminta memasukkan kata sandi sudo pengguna remote.
+Akan diminta memasukkan kata sandi sudo pengguna remote.
 {: .prompt-tip}
 
 Verifikasi layanan pada server target:
@@ -266,7 +266,7 @@ Buka browser dan akses `http://192.168.1.103`. Halaman default Apache akan terli
 
 ## 10. Mengganti Port Apache ke 8081
 
-Untuk mendemonstrasikan perubahan konfigurasi, kita akan mengubah port listen dari 80 menjadi 8081 melalui playbook.
+Untuk mendemonstrasikan perubahan konfigurasi, akan mengubah port listen dari 80 menjadi 8081 melalui playbook.
 
 Buat playbook `install_apache_options_playbook.yaml`:
 ```bash
@@ -357,7 +357,7 @@ Sekarang Apache berjalan pada port 8081. Akses melalui browser dengan `http://19
 
 ## Penutup
 
-Kita telah berhasil mengotomatiskan instalasi dan konfigurasi Apache2 menggunakan Ansible, mulai dari setup dasar, pengujian koneksi, hingga penyesuaian port mendengarkan. Pendekatan deklaratif Ansible memungkinkan konfigurasi server yang konsisten, mudah diulang, dan terdokumentasi dalam kode.
+Telah berhasil mengotomatiskan instalasi dan konfigurasi Apache2 menggunakan Ansible, mulai dari setup dasar, pengujian koneksi, hingga penyesuaian port mendengarkan. Pendekatan deklaratif Ansible memungkinkan konfigurasi server yang konsisten, mudah diulang, dan terdokumentasi dalam kode.
 
 Untuk pengembangan lebih lanjut, pertimbangkan:
 - Mengganti kata sandi plaintext dengan autentikasi kunci SSH.
@@ -365,4 +365,4 @@ Untuk pengembangan lebih lanjut, pertimbangkan:
 - Menambahkan roles untuk struktur yang lebih modular.
 - Menerapkan templates untuk file konfigurasi yang lebih kompleks.
 
-Dengan fondasi ini, Anda siap mengelola infrastruktur server secara otomatis dan efisien.
+Dengan fondasi ini, siap mengelola infrastruktur server secara otomatis dan efisien.

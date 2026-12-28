@@ -11,7 +11,7 @@ last_modified_at: 2026-08-21
 
 Threat hunting (perburuan ancaman) adalah pendekatan proaktif dalam keamanan siber untuk mengidentifikasi indikator kompromi (IoC) dan aktivitas mencurigakan yang mungkin luput dari deteksi otomatis. Wazuh menyediakan antarmuka Threat Hunting yang memungkinkan analis keamanan untuk melakukan pencarian, filter, dan analisis event secara real-time.
 
-Dokumen teknis ini akan memandu Anda dalam:
+Dokumen teknis ini akan memandu proses dalam:
 1. Mengakses dan menggunakan fitur Threat Hunting di Wazuh.
 2. Melakukan simulasi serangan autentikasi SSH gagal.
 3. Membuat dan menyesuaikan custom rule Wazuh untuk mengelompokkan berbagai event autentikasi.
@@ -21,7 +21,7 @@ Dokumen teknis ini akan memandu Anda dalam:
 Sebelum memulai, pastikan:
 - Instalasi Wazuh (manager + indexer + dashboard) berjalan dengan baik (direferensikan pada [artikel sebelumnya](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-dan-konfigurasi-wazuh/)).
 - [Agent Wazuh telah terpasang](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-dan-konfigurasi-wazuh/#deployment-wazuh-agent) pada endpoint Linux yang menjalankan layanan SSH.
-- Anda memiliki akses ke Wazuh dashboard dengan peran administratif (misalnya, `administrator` atau `wazuh-admin`).
+- Memiliki akses ke Wazuh dashboard dengan peran administratif (misalnya, `administrator` atau `wazuh-admin`).
 
 ## Langkah 1: Mengakses Modul Threat Hunting
 
@@ -44,12 +44,12 @@ Sebelum membuat simulasi serangan, pastikan event internal Wazuh terdeteksi deng
    > Rule ID 502 adalah rule bawaan Wazuh dengan deskripsi "Wazuh server started." Rule ini mengindikasikan bahwa service Wazuh manager baru saja dijalankan ulang.
    {: .prompt-info}
 
-2. Tekan **Enter** atau klik ikon pencarian. Anda akan melihat event dengan deskripsi "Wazuh server started." Hal ini menandakan bahwa pipeline deteksi bekerja normal.
+2. Tekan **Enter** atau klik ikon pencarian. Akan terlihat event dengan deskripsi "Wazuh server started." Hal ini menandakan bahwa pipeline deteksi bekerja normal.
   ![alt text](../assets/img/posts/2026-04-19-panduan-threat-hunting-dan-kustomisasi-rule-wazuh-untuk-deteksi-autentikasi-ssh-gagal/wazuh-server-started.webp)
 
 ## Langkah 3: Simulasi Autentikasi SSH Gagal
 
-Untuk memicu event keamanan yang akan kita tangkap, lakukan percobaan login SSH dengan password yang salah dari mesin klien (bisa dari server lain atau dari mesin yang sama jika SSH service aktif).
+Untuk memicu event keamanan yang akan ditangkap, lakukan percobaan login SSH dengan password yang salah dari mesin klien (bisa dari server lain atau dari mesin yang sama jika SSH service aktif).
 
 **Contoh perintah simulasi dari klien:**
 ```bash
@@ -74,7 +74,7 @@ Setelah percobaan:
 
 ## Langkah 4: Membuat Custom Rule di `local_rules.xml`
 
-Secara default, Wazuh menggunakan rule yang terpisah-pisah untuk berbagai jenis event autentikasi. Agar memudahkan threat hunting dan correlation, kita dapat membuat custom rule yang menggabungkan beberapa rule ID sekaligus dengan overwrite.
+Secara default, Wazuh menggunakan rule yang terpisah-pisah untuk berbagai jenis event autentikasi. Agar memudahkan threat hunting dan correlation, dapat membuat custom rule yang menggabungkan beberapa rule ID sekaligus dengan overwrite.
 
 ### 4.1 Buka Konfigurasi Rule Wazuh
 
@@ -136,7 +136,7 @@ Setelah file `local_rules.xml` tersimpan:
 1. Lakukan simulasi ulang percobaan login SSH dengan password salah (minimal 1 kali percobaan baru setelah restart).
 2. Buka kembali **Threat Hunting > Events**.
 3. Filter event dengan `rule.id:100001`.
-4. Anda seharusnya melihat event baru dengan deskripsi:
+4. Seharusnya melihat event baru dengan deskripsi:
    ```
    Wazuh server started./authentication failed
    ```
@@ -149,7 +149,7 @@ Setelah file `local_rules.xml` tersimpan:
 
 ## Analisis Lebih Lanjut
 
-Setelah custom rule aktif, Anda dapat melakukan:
+Setelah custom rule aktif, dapat melakukan:
 
 1. Membuat alert real-time dengan mengaitkan rule ini ke **Wazuh-Integrator** (contoh: kirim notifikasi ke Slack, email, atau TheHive).
 2. Membuat dashboard khusus yang menampilkan statistik `rule.id:100001` untuk memonitor tingkat percobaan autentikasi gagal dari waktu ke waktu.
@@ -174,7 +174,7 @@ Setelah custom rule aktif, Anda dapat melakukan:
 
 ## Kesimpulan
 
-Dengan mengikuti panduan ini, Anda telah berhasil:
+Dengan mengikuti panduan ini, telah berhasil:
 - Menggunakan modul Threat Hunting Wazuh untuk menemukan event autentikasi.
 - Mensimulasikan percobaan login SSH gagal sebagai sumber event nyata.
 - Membuat dan menerapkan custom rule Wazuh yang menggabungkan beberapa event autentikasi menjadi satu ID rule terpusat (100001).

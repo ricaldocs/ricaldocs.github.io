@@ -372,7 +372,7 @@ sudo cat /mnt/storage/nextcloud/test.txt
 
 ### Value Proposition
 
-Dengan implementasi external storage, Anda mendapatkan:
+Dengan implementasi external storage, akan diperoleh:
 
 | Keuntungan      | Dampak                                       |
 | --------------- | -------------------------------------------- |

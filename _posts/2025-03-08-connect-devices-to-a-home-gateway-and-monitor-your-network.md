@@ -14,11 +14,11 @@ last_modified_at: 2026-06-01
 - [Bagian 4: Menambahkan Perangkat Bluetooth](https://docs.ricalnet.my.id/posts/connect-devices-to-a-home-gateway-and-monitor-your-network/#bagian-4-menambahkan-perangkat-bluetooth)
 
 ## Latar Belakang / Skenario
-Dalam kegiatan ini, Anda akan menambahkan sebuah Home Gateway dan beberapa perangkat Internet of Things (IoT) ke jaringan rumah yang sudah ada, serta memantau perangkat-perangkat tersebut melalui Home Gateway.
+Dalam kegiatan ini, akan menambahkan sebuah Home Gateway dan beberapa perangkat Internet of Things (IoT) ke jaringan rumah yang sudah ada, serta memantau perangkat-perangkat tersebut melalui Home Gateway.
 
 ![Connect_Devices_to_a_Home_Gateway_and_Monitor_Your_Network](assets/img/posts/2025-03-08-connect-devices-to-a-home-gateway-and-monitor-your-network/Connect_Devices_to_a_Home_Gateway_and_Monitor_Your_Network_pka.webp)
 
-> Kegiatan ini akan dinilai. Pastikan Anda mengubah Nama Tampilan (Display Name) sesuai petunjuk yang diberikan, atau penilaian tidak akan akurat. Klik "Periksa Hasil" (Check Results) kapan saja untuk melihat kemajuan Anda.
+> Kegiatan ini akan dinilai. Pastikan mengubah Nama Tampilan (Display Name) sesuai petunjuk yang diberikan, atau penilaian tidak akan akurat. Klik "Periksa Hasil" (Check Results) kapan saja untuk melihat kemajuan.
 {: .prompt-info}
 
 ## Instruksi
@@ -50,7 +50,7 @@ _Device-Type Selection_
 ### Langkah 2: Menghubungkan Tablet ke Jaringan Home Gateway.
 Perhatikan bahwa **Tablet** sudah terhubung ke jaringan seluler. Sinyal nirkabel berwarna biru terhubung ke **Internet** cloud di mana penyedia seluler berada.
 - Untuk menghubungkan Tablet ke jaringan Wi-Fi rumah, klik pada Antarmuka Wireless0 di panel kiri pada tab Konfigurasi.
-- Ubah SSID dari **Default** menjadi **HomeGateway**. **Tablet** akan terhubung ke jaringan Wi-Fi rumah. Mungkin diperlukan satu atau dua menit untuk pengalamatan IP berubah menjadi alamat dari jaringan 192.168.25.x. Anda dapat mengklik **Fast Forward Time** (Alt+D) untuk mempercepat proses.
+- Ubah SSID dari **Default** menjadi **HomeGateway**. **Tablet** akan terhubung ke jaringan Wi-Fi rumah. Mungkin diperlukan satu atau dua menit untuk pengalamatan IP berubah menjadi alamat dari jaringan 192.168.25.x. Dapat mengklik **Fast Forward Time** (Alt+D) untuk mempercepat proses.
 
 
 ![langkah-2](assets/img/posts/2025-03-08-connect-devices-to-a-home-gateway-and-monitor-your-network/langkah-2.webp)
@@ -64,13 +64,13 @@ Dari Tablet, klik tab **Desktop** > **IoT Monitor**. Perhatikan bahwa Alamat Ser
 
 ![IoT Monitor](assets/img/posts/2025-03-08-connect-devices-to-a-home-gateway-and-monitor-your-network/iot-monitor.webp)
 
-Ini memverifikasi bahwa Anda dapat mengakses Home Gateway IoT Server. Perhatikan bahwa belum ada perangkat yang muncul dalam daftar **Home Gateway IoT Server - Devices**.
+Ini memverifikasi bahwa dapat mengakses Home Gateway IoT Server. Perhatikan bahwa belum ada perangkat yang muncul dalam daftar **Home Gateway IoT Server - Devices**.
 
 ## Bagian 3: Menambahkan Perangkat IoT ke Jaringan
-Dalam bagian ini, Anda akan menambahkan tiga perangkat IoT baru ke jaringan dan mendaftarkannya ke server Home Gateway.
+Dalam bagian ini, akan menambahkan tiga perangkat IoT baru ke jaringan dan mendaftarkannya ke server Home Gateway.
 
 ### Langkah 1: Menambahkan Perangkat IoT ke Jaringan Berkabel.
-Dalam langkah ini, Anda akan menghubungkan perangkat IoT baru ke jaringan berkabel.
+Dalam langkah ini, akan menghubungkan perangkat IoT baru ke jaringan berkabel.
 
 - Dalam kotak **Device-Type Selection**, klik **End Devices** > **Home**, kemudian klik pada **Lampu** dan tambahkan ke ruang kerja.
 - Klik pada perangkat **Lampu**, kemudian klik pada tab **Advanced** untuk menampilkan lebih banyak tab.
@@ -85,12 +85,12 @@ Dalam langkah ini, Anda akan menghubungkan perangkat IoT baru ke jaringan berkab
 ![Bagian 3 - Langkah 1](assets/img/posts/2025-03-08-connect-devices-to-a-home-gateway-and-monitor-your-network/bagian3-langkah1.webp)
 
 ### Langkah 2: Menambahkan Perangkat IoT ke Jaringan Nirkabel HomeGateway.
-Dalam langkah ini, Anda akan menghubungkan dua perangkat IoT baru ke jaringan nirkabel.
+Dalam langkah ini, akan menghubungkan dua perangkat IoT baru ke jaringan nirkabel.
 
 - Dalam kotak **Device-Type Selection**, klik **End Devices** > **Home**. Tambahkan **Fan** dan **Door** ke ruang kerja.
 - Ubah nama tampilan kipas menjadi **Fan**.
 - Ubah nama tampilan pintu menjadi **Door**.
-- Dalam konfigurasi **Wireless0** untuk masing-masing perangkat, perhatikan bahwa SSID sudah diatur ke **HomeGateway** dan bahwa setiap perangkat telah menerima alamat IP dari jaringan 192.168.25.x. Anda mungkin perlu mengklik **Fast Forward Time** untuk mempercepat proses.
+- Dalam konfigurasi **Wireless0** untuk masing-masing perangkat, perhatikan bahwa SSID sudah diatur ke **HomeGateway** dan bahwa setiap perangkat telah menerima alamat IP dari jaringan 192.168.25.x. Mungkin perlu mengklik **Fast Forward Time** untuk mempercepat proses.
 
 ![Bagian 3 - Langkah 2](assets/img/posts/2025-03-08-connect-devices-to-a-home-gateway-and-monitor-your-network/bagian3-langkah2.webp)
 
@@ -100,7 +100,7 @@ Untuk masing-masing dari tiga perangkat IoT, klik tab **Config**, kemudian **Set
 ![IoT Server](assets/img/posts/2025-03-08-connect-devices-to-a-home-gateway-and-monitor-your-network/iot-server.webp)
 
 ### Langkah 4: Memverifikasi bahwa perangkat sekarang terdaftar dengan server Home Gateway.
-Dari **Tablet**, klik tab **Desktop** > **IoT Monitor**, kemudian klik **Login**. Anda seharusnya melihat entri untuk ketiga perangkat IoT baru. Perluas entri untuk melihat detail perangkat. Cobalah mengontrol perangkat dan lihat hasilnya di ruang kerja.
+Dari **Tablet**, klik tab **Desktop** > **IoT Monitor**, kemudian klik **Login**. Seharusnya melihat entri untuk ketiga perangkat IoT baru. Perluas entri untuk melihat detail perangkat. Cobalah mengontrol perangkat dan lihat hasilnya di ruang kerja.
 
 ![IoT Monitor](assets/img/posts/2025-03-08-connect-devices-to-a-home-gateway-and-monitor-your-network/desktop-iot-monitor.webp)
 
@@ -108,7 +108,7 @@ Dari **Tablet**, klik tab **Desktop** > **IoT Monitor**, kemudian klik **Login**
 {: .prompt-info}
 
 ## Bagian 4: Menambahkan Perangkat Bluetooth
-Dalam bagian ini, Anda akan menambahkan sebuah speaker Bluetooth ke jaringan nirkabel. Anda akan menghubungkan pemutar musik portabel ke speaker tersebut.
+Dalam bagian ini, akan menambahkan sebuah speaker Bluetooth ke jaringan nirkabel. Akan menghubungkan pemutar musik portabel ke speaker tersebut.
 
 ### Langkah 1: Menambahkan Speaker Bluetooth ke Jaringan Nirkabel.
 - Dalam kotak **Device-Type Selection**, klik **End Devices** > **Home**. Tambahkan perangkat **Bluetooth Speaker** ke ruang kerja.
@@ -128,7 +128,7 @@ Dalam bagian ini, Anda akan menambahkan sebuah speaker Bluetooth ke jaringan nir
 
 ![IoT Monitor](assets/img/posts/2025-03-08-connect-devices-to-a-home-gateway-and-monitor-your-network/bluetooth-paired.webp)
 
-> Pastikan speaker pada komputer fisik Anda dalam keadaan menyala.
+> Pastikan speaker pada komputer fisik dalam keadaan menyala.
 {: .prompt-tip} 
 
 ### Langkah 4: Menjelajahi Jaringan.
@@ -137,7 +137,7 @@ Silakan tambahkan lebih banyak perangkat berkabel dan nirkabel ke jaringan.
 > Untuk perangkat IoT, tahan tombol Alt dan klik perangkat-perangkat tersebut untuk berinteraksi dengan mereka.
 {: .prompt-tip} 
 
-> Dengan tombol Alt ditekan, Anda dapat menyalakan Pemutar Musik, membuka Pintu, serta menyalakan Lampu dan Kipas.
+> Dengan tombol Alt ditekan, dapat menyalakan Pemutar Musik, membuka Pintu, serta menyalakan Lampu dan Kipas.
 {: .prompt-info} 
 
-Jangan lupa bahwa Anda juga dapat mengontrol perangkat IoT dari aplikasi IoT Monitor di Smartphone atau Tablet.
+Jangan lupa bahwa juga dapat mengontrol perangkat IoT dari aplikasi IoT Monitor di Smartphone atau Tablet.

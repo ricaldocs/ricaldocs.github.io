@@ -92,7 +92,7 @@ Cabut fisik USB setelah notifikasi sistem.
    > Pastikan untuk melakukan backup data penting sebelum melakukan langkah-langkah ini, karena semua data di USB akan terhapus.
    {: .prompt-info}
 
-Setelah selesai, kita dapat menggunakan USB tersebut untuk booting ke sistem operasi yang akan digunakan.
+Setelah selesai, dapat menggunakan USB tersebut untuk booting ke sistem operasi yang akan digunakan.
 
 ## Mengembalikan USB ke Fungsi Penyimpanan Normal
 Setelah selesai sebagai bootable device, ikuti langkah untuk menghapus partisi dan memformat USB sebagai media penyimpanan reguler.

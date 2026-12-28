@@ -187,7 +187,7 @@ Wazuh Agent bertugas mengumpulkan data keamanan dari endpoint (log sistem, file 
 
 ### Metode 1: Deployment Menggunakan Docker
 
-Langkah-langkah berikut mengasumsikan Anda telah memiliki direktori hasil kloning repositori `wazuh-docker`.
+Langkah-langkah berikut mengasumsikan telah memiliki direktori hasil kloning repositori `wazuh-docker`.
 
 1. Masuk ke direktori konfigurasi agent:
    ```bash

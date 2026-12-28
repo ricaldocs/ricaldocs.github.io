@@ -1,6 +1,6 @@
 ---
 title: Panduan Enkripsi Folder dengan gocryptfs
-description: Pelajari cara mengamankan data sensitif Anda dengan gocryptfs - sistem enkripsi filesystem yang powerful dan mudah digunakan. 
+description: Pelajari cara mengamankan data sensitif dengan gocryptfs - sistem enkripsi filesystem yang powerful dan mudah digunakan. 
 categories: [Cybersecurity, Cryptography] 
 tags: [cryptography, privacy, gocryptfs]
 author: rical
@@ -37,7 +37,7 @@ Sistem ini bekerja dengan membuat dua folder terpisah:
 sudo apt update && sudo apt install -y gocryptfs
 ```
 
-> Pastikan sistem Anda memenuhi persyaratan minimum dan terhubung dengan internet yang stabil selama proses instalasi.
+> Pastikan sistem memenuhi persyaratan minimum dan terhubung dengan internet yang stabil selama proses instalasi.
 {: .prompt-info}
 
 #### Persiapan Struktur Folder
@@ -78,7 +78,7 @@ gocryptfs -init ~/encrypted_data
 gocryptfs ~/encrypted_data ~/decrypted_data
 ```
 
-Setelah perintah ini, Anda dapat:
+Setelah perintah ini, dapat:
 - Menyalin file ke `~/decrypted_data`
 - Membuka dan mengedit file secara normal
 - Semua perubahan otomatis terenkripsi

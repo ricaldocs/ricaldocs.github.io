@@ -1,6 +1,6 @@
 ---
 title: UU PDP No. 27 Tahun 2022
-description: Pelajari UU PDP No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Panduan lengkap hak Anda sebagai pemilik data, kewajiban perusahaan, denda hingga 2% pendapatan, dan ancaman pidana penjara.
+description: Pelajari UU PDP No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Panduan lengkap hak sebagai pemilik data, kewajiban perusahaan, denda hingga 2% pendapatan, dan ancaman pidana penjara.
 categories: [Cybersecurity, Sumber Daya Hukum]
 tags: [sumber daya hukum, uu pdp]
 author: rical
@@ -14,9 +14,9 @@ last_modified_at: 2026-06-07
 
 ## Mengapa Data Pribadi Perlu Dilindungi?
 
-Setiap kali Anda mengisi formulir online, mendaftar aplikasi, atau bertransaksi digital, Anda meninggalkan jejak data. Data ini bisa berupa nama, alamat, nomor telepon, hingga riwayat pembelian. Tanpa perlindungan yang jelas, data tersebut berisiko disalahgunakan, mulai dari spam hingga pencurian identitas.
+Setiap kali mengisi formulir online, mendaftar aplikasi, atau bertransaksi digital, meninggalkan jejak data. Data ini bisa berupa nama, alamat, nomor telepon, hingga riwayat pembelian. Tanpa perlindungan yang jelas, data tersebut berisiko disalahgunakan, mulai dari spam hingga pencurian identitas.
 
-UU PDP hadir untuk menjawab itu. Undang-undang ini mengatur bagaimana data pribadi harus dikelola, siapa yang bertanggung jawab, dan apa hak Anda sebagai pemilik data.
+UU PDP hadir untuk menjawab itu. Undang-undang ini mengatur bagaimana data pribadi harus dikelola, siapa yang bertanggung jawab, dan apa hak sebagai pemilik data.
 
 ## 1. Apa Itu Data Pribadi?
 
@@ -29,20 +29,20 @@ Data Pribadi adalah informasi yang dapat digunakan untuk mengidentifikasi seseor
 
 Mengapa dibedakan? Data spesifik memiliki dampak lebih besar jika bocor. Misalnya, data biometrik tidak bisa diganti seperti kata sandi. Oleh karena itu, perlakuannya lebih ketat.
 
-## 2. Hak Anda sebagai Pemilik Data
+## 2. Hak sebagai Pemilik Data
 
-Sebagai pemilik data, Anda memiliki 9 hak utama:
+Sebagai pemilik data, memiliki 9 hak utama:
 
 | Hak                                              | Penjelasan Singkat                                                                                                                | Batas Waktu Respons |
 | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| Tahu (Pasal 5)                                   | Anda berhak tahu siapa yang mengumpulkan data, untuk apa, dan bagaimana penggunaannya                                             | -                   |
-| Perbaiki (Pasal 6)                               | Jika data Anda salah, Anda bisa minta diperbaiki                                                                                  | Maks. 3×24 jam      |
-| Akses (Pasal 7)                                  | Anda bisa melihat dan mendapatkan salinan data Anda                                                                               | Maks. 3×24 jam      |
-| Hapus & Hentikan Pemrosesan (Pasal 8-9)          | Anda bisa minta data dihapus atau pemrosesan dihentikan, termasuk menarik izin yang pernah diberikan                              | Maks. 3×24 jam      |
-| Keberatan terhadap Keputusan Otomatis (Pasal 10) | Anda bisa menolak keputusan yang hanya dibuat oleh sistem (misalnya, algoritma menolak pinjaman Anda tanpa campur tangan manusia) | -                   |
-| Batasi Pemrosesan (Pasal 11)                     | Anda bisa minta pemrosesan data ditunda atau dibatasi                                                                             | Maks. 3×24 jam      |
-| Gugat & Ganti Rugi (Pasal 12)                    | Jika data Anda disalahgunakan, Anda bisa menggugat dan meminta ganti rugi                                                         | -                   |
-| Pindahkan Data (Portabilitas) (Pasal 13)         | Anda bisa memindahkan data dari satu layanan ke layanan lain (misalnya, dari bank A ke bank B)                                    | -                   |
+| Tahu (Pasal 5) | Berhak tahu siapa yang mengumpulkan data, untuk apa, dan bagaimana penggunaannya | - |
+| Perbaiki (Pasal 6) | Jika data salah, bisa minta diperbaiki | Maks. 3×24 jam |
+| Akses (Pasal 7) | Bisa melihat dan mendapatkan salinan data | Maks. 3×24 jam |
+| Hapus & Hentikan Pemrosesan (Pasal 8-9) | Bisa minta data dihapus atau pemrosesan dihentikan, termasuk menarik izin yang pernah diberikan | Maks. 3×24 jam |
+| Keberatan terhadap Keputusan Otomatis (Pasal 10) | Bisa menolak keputusan yang hanya dibuat oleh sistem (misalnya, algoritma menolak pinjaman tanpa campur tangan manusia) | - |
+| Batasi Pemrosesan (Pasal 11) | Bisa minta pemrosesan data ditunda atau dibatasi | Maks. 3×24 jam |
+| Gugat & Ganti Rugi (Pasal 12) | Jika data disalahgunakan, bisa menggugat dan meminta ganti rugi | - |
+| Pindahkan Data (Portabilitas) (Pasal 13) | Bisa memindahkan data dari satu layanan ke layanan lain (misalnya, dari bank A ke bank B) | - |
 | Ajukan Permohonan (Pasal 14)                     | Semua hak di atas diajukan melalui permohonan tertulis, baik elektronik maupun non-elektronik                                     | -                   |
 
 ### Pengecualian (Pasal 15)
@@ -76,14 +76,14 @@ Pemrosesan data mencakup seluruh siklus: pengumpulan, penyimpanan, analisis, pen
 
 Pengendali data (perusahaan, instansi, dll.) tidak boleh memproses data pribadi tanpa dasar hukum. Pasal 20 menyebutkan 6 dasar yang sah:
 
-1. Persetujuan eksplisit dari Anda (untuk satu atau beberapa tujuan tertentu)
-2. Pemenuhan perjanjian di mana Anda adalah salah satu pihak
+1. Persetujuan eksplisit dari pemilik data (untuk satu atau beberapa tujuan tertentu)
+2. Pemenuhan perjanjian di mana pemilik data menjadi salah satu pihak
 3. Pemenuhan kewajiban hukum sesuai peraturan perundang-undangan
-4. Pelindungan kepentingan vital Anda (misalnya, darurat medis)
+4. Pelindungan kepentingan vital (misalnya, darurat medis)
 5. Kepentingan umum atau pelaksanaan kewenangan berdasarkan peraturan
-6. Kepentingan sah lainnya dengan tetap memperhatikan keseimbangan antara kepentingan pengendali dan hak Anda
+6. Kepentingan sah lainnya dengan tetap memperhatikan keseimbangan antara kepentingan pengendali dan hak pemilik data 
 
-Mengapa daftar ini penting? Tanpa salah satu dasar di atas, pemrosesan data dianggap ilegal. Anda tidak bisa "dipaksa" memberikan data hanya karena perusahaan menginginkannya.
+Mengapa daftar ini penting? Tanpa salah satu dasar di atas, pemrosesan data dianggap ilegal. Tidak bisa "dipaksa" memberikan data hanya karena perusahaan menginginkannya.
 
 ### Aturan Khusus untuk Anak dan Disabilitas (Pasal 25-26)
 - Data anak hanya boleh diproses dengan persetujuan orang tua atau wali.
@@ -91,7 +91,7 @@ Mengapa daftar ini penting? Tanpa salah satu dasar di atas, pemrosesan data dian
 
 ## 5. Kewajiban Pengendali Data
 
-Jika Anda mengelola data pribadi (sebagai perusahaan atau instansi), berikut kewajiban teknis yang harus dipenuhi:
+Jika mengelola data pribadi (sebagai perusahaan atau instansi), berikut kewajiban teknis yang harus dipenuhi:
 
 ### Kecepatan Tanggap (Pasal 30, 32, 40, 41)
 Semua permintaan dari pemilik data harus diproses dalam maksimal 3×24 jam:
@@ -128,7 +128,7 @@ Tugasnya: memastikan kepatuhan, memberi saran, dan menjadi narahubung.
 
 ## 6. Transfer Data ke Luar Negeri (Pasal 56)
 
-Anda boleh mentransfer data pribadi ke luar negeri, tetapi dengan syarat:
+Boleh mentransfer data pribadi ke luar negeri, tetapi dengan syarat:
 
 1. Prioritas utama: Negara penerima harus memiliki tingkat perlindungan data setara atau lebih tinggi dari UU PDP Indonesia.
 2. Jika tidak terpenuhi: Harus ada perlindungan yang memadai dan bersifat mengikat (misalnya, melalui kontrak baku yang disetujui lembaga).
@@ -199,7 +199,7 @@ Apa yang harus dilakukan? Dalam 2 tahun itu, setiap organisasi harus:
 
 | Pihak             | Pesan Utama                                                                                                                                                   |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Individu          | Data pribadi adalah hak asasi. Anda berhak tahu, akses, perbaiki, hapus, dan pindahkan data Anda. Jangan ragu untuk menuntut hak-hak Anda.                    |
+| Individu | Data pribadi adalah hak asasi. Berhak tahu, akses, perbaiki, hapus, dan pindahkan data. Jangan ragu untuk menuntut hak-hak. |
 | Bisnis/Organisasi | Kumpulkan data hanya yang perlu, dengan izin jelas, gunakan sesuai tujuan, lindungi dengan baik, dan tanggapi permintaan subjek data dengan cepat (3×24 jam). |
 | Pemerintah        | Bentuk lembaga pengawas yang independen dan berwenang. Tegakkan aturan dengan sanksi yang tegas (denda 2% pendapatan hingga pidana penjara).                  |
 | Prinsip utama     | Transparansi, akuntabilitas, dan keseimbangan antara kepentingan individu dan publik.                                                                         |

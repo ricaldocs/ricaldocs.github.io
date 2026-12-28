@@ -1,6 +1,6 @@
 ---
 title: Panduan Lengkap Membangun VoIP Server dengan Asterisk di Linux
-description: Tutorial cara instalasi dan konfigurasi server VoIP sendiri menggunakan Asterisk. Pelajari langkah detail untuk Linux Mint (pemula) dan kompilasi dari source di Debian 12 (lanjutan), termasuk konfigurasi SIP, ekstensi, keamanan, dan troubleshooting. Raih kedaulatan teknologi komunikasi Anda!
+description: Tutorial cara instalasi dan konfigurasi server VoIP sendiri menggunakan Asterisk. Pelajari langkah detail untuk Linux Mint (pemula) dan kompilasi dari source di Debian 12 (lanjutan), termasuk konfigurasi SIP, ekstensi, keamanan, dan troubleshooting. Raih kedaulatan teknologi komunikasi!
 categories: [Digital Independence, Telecommunications]
 tags: [self-hosted, asterisk, linux]
 author: rical
@@ -342,7 +342,7 @@ Berikut adalah beberapa masalah umum yang sering terjadi beserta solusinya.
   ```
 
 - **Masalah Izin**: 
-  Pastikan pengguna Asterisk memiliki izin yang tepat pada semua direktori dan file yang relevan. Anda dapat memeriksa dan mengubah izin dengan perintah `chown` dan `chmod`.
+  Pastikan pengguna Asterisk memiliki izin yang tepat pada semua direktori dan file yang relevan. Dapat memeriksa dan mengubah izin dengan perintah `chown` dan `chmod`.
 
 - **Kegagalan Registrasi SIP**: 
   Periksa pengaturan firewall dan pastikan bahwa port UDP 5060 terbuka untuk lalu lintas SIP. Gunakan perintah seperti `ufw allow 5060/udp` untuk mengizinkan akses.

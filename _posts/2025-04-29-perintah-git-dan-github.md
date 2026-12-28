@@ -29,7 +29,7 @@ git config --list
 Perintah ini menampilkan semua konfigurasi Git yang telah diatur.
 
 ### 4. Mengatur Editor Teks
-Jika ingin menggunakan editor teks tertentu untuk menulis pesan commit, Anda dapat mengaturnya dengan perintah berikut:
+Jika ingin menggunakan editor teks tertentu untuk menulis pesan commit, dapat mengaturnya dengan perintah berikut:
 ```bash
 git config --global core.editor "your_editor"
 ```

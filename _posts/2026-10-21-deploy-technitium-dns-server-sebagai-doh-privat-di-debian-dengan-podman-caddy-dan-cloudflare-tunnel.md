@@ -19,7 +19,7 @@ Pendekatan ini dipilih karena beberapa alasan teknis:
 - Caddy menangani TLS otomatis dan meneruskan header IP asli klien yang dibutuhkan Technitium untuk ACL.
 - Cloudflare Tunnel membuat koneksi outbound-only, sehingga server tidak perlu IP publik statis maupun port forwarding, cocok untuk lingkungan di balik NAT/CGNAT.
 
-> Perlu dipahami sejak awal bahwa Cloudflare Tunnel melindungi kueri DNS Anda dari ISP, tetapi Cloudflare sebagai titik akhir TLS dapat melihat kueri tersebut. Jika privasi terhadap pihak ketiga menjadi prioritas mutlak, pertimbangkan VPS dengan IP publik dan TLS langsung, atau akses melalui VPN.
+> Perlu dipahami sejak awal bahwa Cloudflare Tunnel melindungi kueri DNS dari ISP, tetapi Cloudflare sebagai titik akhir TLS dapat melihat kueri tersebut. Jika privasi terhadap pihak ketiga menjadi prioritas mutlak, pertimbangkan VPS dengan IP publik dan TLS langsung, atau akses melalui VPN.
 {: .prompt-warning}
 
 ## Prasyarat
@@ -187,13 +187,13 @@ Mengapa menggunakan forwarder DoH? Alih-alih melakukan rekursi penuh dari root, 
 
 DNS4EU (https://protective.joindns4.eu/dns-query, IP 86.54.11.1 dan 86.54.11.201) dipilih karena merupakan resolver publik yang dikelola di Uni Eropa dengan fokus privasi (alamat IP klien dianonimkan sebelum dicatat), tidak ada data pribadi yang dikumpulkan, dan sepenuhnya selaras dengan GDPR. Varian Protective yang digunakan di sini memblokir domain berbahaya (phishing, malware, C2) di lapisan DNS, sehingga menambah lapisan pertahanan tanpa mengorbankan privasi.
 
-Perlu diperhatikan bahwa DNS4EU Public Service ditujukan untuk penggunaan individu dan memiliki pembatasan laju (rate limit), sehingga tidak cocok untuk organisasi atau penggunaan bersama dalam skala besar. Selain itu, karena infrastrukturnya terpusat di Eropa, latensi dari Indonesia akan lebih tinggi dibandingkan resolver dengan PoP di Jakarta. Jika latensi menjadi prioritas utama, Cloudflare (1.1.1.1) tetap dapat dipertimbangkan dengan catatan bahwa Cloudflare dapat melihat kueri Anda. Pilihan lainnya adalah Quad9, yang juga menganonimkan IP klien dan memiliki jangkauan PoP lebih luas
+Perlu diperhatikan bahwa DNS4EU Public Service ditujukan untuk penggunaan individu dan memiliki pembatasan laju (rate limit), sehingga tidak cocok untuk organisasi atau penggunaan bersama dalam skala besar. Selain itu, karena infrastrukturnya terpusat di Eropa, latensi dari Indonesia akan lebih tinggi dibandingkan resolver dengan PoP di Jakarta. Jika latensi menjadi prioritas utama, Cloudflare (1.1.1.1) tetap dapat dipertimbangkan dengan catatan bahwa Cloudflare dapat melihat kueri. Pilihan lainnya adalah Quad9, yang juga menganonimkan IP klien dan memiliki jangkauan PoP lebih luas
 
 Simpan pengaturan.
 
 ## 9. Konfigurasi Port Forwarding DNS (Opsional)
 
-> Bagian ini hanya diperlukan jika Anda ingin melayani DNS plaintext di port 53 untuk klien di jaringan lokal. Jika hanya DoH, lewati bagian ini dan pastikan port 5353 tetap terikat ke `127.0.0.1`.
+> Bagian ini hanya diperlukan jika ingin melayani DNS plaintext di port 53 untuk klien di jaringan lokal. Jika hanya DoH, lewati bagian ini dan pastikan port 5353 tetap terikat ke `127.0.0.1`.
 {: .prompt-warning}
 
 ### Mengapa Perlu Port Forwarding?
@@ -271,11 +271,11 @@ https://technitium.yourdomain.com/dns-query
 
 ## 11. Proteksi Endpoint DoH via Cloudflare WAF
 
-Jika endpoint DoH Anda terekspos ke publik (meskipun URL-nya hanya dibagikan secara terbatas), sangat disarankan untuk menambahkan lapisan keamanan di sisi Cloudflare. Tujuannya adalah memfilter bot atau alat pemindai otomatis yang mencoba menyalahgunakan server DNS Anda untuk serangan DDoS atau amplifikasi.
+Jika endpoint DoH terekspos ke publik (meskipun URL-nya hanya dibagikan secara terbatas), sangat disarankan untuk menambahkan lapisan keamanan di sisi Cloudflare. Tujuannya adalah memfilter bot atau alat pemindai otomatis yang mencoba menyalahgunakan server DNS untuk serangan DDoS atau amplifikasi.
 
-Kita akan menggunakan fitur Custom Rules dari Cloudflare WAF (tersedia gratis hingga 5 aturan per zona).
+Akan menggunakan fitur Custom Rules dari Cloudflare WAF (tersedia gratis hingga 5 aturan per zona).
 
-1. Buka Dashboard Cloudflare Anda.
+1. Buka Dashboard Cloudflare.
 2. Masuk ke menu Security > Security rules.
 3. Pilih tab Custom rules dan klik Create rule.
    ![alt text](<../assets/img/posts/2026-10-20-deploy-technitium-dns-server-sebagai-doh-privat-di-debian-dengan-podman-caddy-dan-cloudflare-tunnel/Screenshot From 2026-10-22 01-15-14.webp>)
@@ -297,7 +297,7 @@ Mengapa aturan ini penting? Aturan ini bertindak sebagai "satpam" yang memeriksa
 
 ### Verifikasi Pengujian WAF
 
-Setelah aturan di-Deploy, Anda dapat menguji apakah WAF bekerja dengan dua skenario `curl` berikut:
+Setelah aturan di-Deploy, dapat menguji apakah WAF bekerja dengan dua skenario `curl` berikut:
 
 #### Skenario 1: Mensimulasikan Bot (Harus Diblokir)
 Jalankan perintah `curl` standar tanpa menyertakan User-Agent khusus. 
@@ -306,7 +306,7 @@ Jalankan perintah `curl` standar tanpa menyertakan User-Agent khusus.
 curl -i 'https://technitium.yourdomain.com/dns-query?dns=AAABAAABAAAAAAAABmdvb2dsZQNjb20AAAEAAQ'
 ```
 
-Output yang diharapkan: Anda akan menerima respons `HTTP/2 403` dengan header `cf-mitigated: challenge` dan respons HTML berisi `<title>Just a moment...</title>`. Ini membuktikan Cloudflare berhasil menahan bot di gerbang depan.
+Output yang diharapkan: Akan menerima respons `HTTP/2 403` dengan header `cf-mitigated: challenge` dan respons HTML berisi `<title>Just a moment...</title>`. Ini membuktikan Cloudflare berhasil menahan bot di gerbang depan.
 
 #### Skenario 2: Mensimulasikan Klien Sah (Harus Berhasil)
 Jalankan perintah `curl` dengan menyertakan parameter `-A` (User-Agent) yang menyerupai browser atau aplikasi sah.
@@ -315,7 +315,7 @@ Jalankan perintah `curl` dengan menyertakan parameter `-A` (User-Agent) yang men
 curl -i -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" 'https://technitium.yourdomain.com/dns-query?dns=AAABAAABAAAAAAAABmdvb2dsZQNjb20AAAEAAQ'
 ```
 
-Output yang diharapkan: Anda akan menerima respons `HTTP/2 200` dengan header `content-type: application/dns-message` dan `via: 1.1 Caddy`. Jika muncul peringatan Binary output can mess up your terminal di bagian bawah, itu artinya Technitium berhasil mengirimkan jawaban DNS biner yang valid.
+Output yang diharapkan: Akan menerima respons `HTTP/2 200` dengan header `content-type: application/dns-message` dan `via: 1.1 Caddy`. Jika muncul peringatan Binary output can mess up your terminal di bagian bawah, itu artinya Technitium berhasil mengirimkan jawaban DNS biner yang valid.
 
 ## Pertimbangan Keamanan dan Produksi
 

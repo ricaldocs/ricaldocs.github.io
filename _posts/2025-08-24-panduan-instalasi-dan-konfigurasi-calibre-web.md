@@ -1,6 +1,6 @@
 ---
 title: Panduan Instalasi dan Konfigurasi Calibre-Web
-description: Langkah mudah install Calibre-Web di Linux. Artikel ini mencakup persyaratan sistem, cara menjalankan server, dan login pertama untuk mengelola database perpustakaan digital Anda.
+description: Langkah mudah install Calibre-Web di Linux. Artikel ini mencakup persyaratan sistem, cara menjalankan server, dan login pertama untuk mengelola database perpustakaan digital.
 categories: [Digital Independence, Library]
 tags: [self-hosted, docker, calibre]
 author: rical
@@ -70,7 +70,7 @@ git clone https://github.com/janeczku/calibre-web.git
 cd calibre-web
 ```
 
-Dengan git, Anda bisa `git pull` untuk update di kemudian hari.
+Dengan git, bisa `git pull` untuk update di kemudian hari.
 
 #### 2. Buat lingkungan virtual Python:
 
@@ -154,7 +154,7 @@ Mengunduh contoh database:
 wget https://github.com/janeczku/calibre-web/raw/master/library/metadata.db
 ```
 
-Atau Anda bisa menggunakan database dari instalasi Calibre desktop Anda (biasanya di `~/Calibre Library/metadata.db`).
+Atau bisa menggunakan database dari instalasi Calibre desktop (biasanya di `~/Calibre Library/metadata.db`).
 
 Pindahkan ke lokasi aman:
 ```bash

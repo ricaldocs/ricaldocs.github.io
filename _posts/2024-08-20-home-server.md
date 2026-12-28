@@ -1,13 +1,13 @@
 ---
 title: Home Server
-description: Bangun home server untuk mengoptimalkan keamanan dan privasi data pribadi. Dengan cara ini, kita dapat mengendalikan sepenuhnya penyimpanan dan akses informasi tanpa harus bergantung pada layanan cloud pihak ketiga yang dapat menjadi titik lemah.
+description: Bangun home server untuk mengoptimalkan keamanan dan privasi data pribadi. Dengan cara ini, dapat mengendalikan sepenuhnya penyimpanan dan akses informasi tanpa harus bergantung pada layanan cloud pihak ketiga yang dapat menjadi titik lemah.
 categories: [Digital Independence, Cloud]
 tags: [self-hosted, nextcloud]
 author: rical
 last_modified_at: 2026-06-01
 ---
 
-> Dokumentasi ini telah kedaluwarsa dan tidak lagi mencerminkan praktik terbaik yang direkomendasikan. Untuk implementasi terkini, kami merujuk Anda pada artikel "[Panduan Lengkap Instalasi Nextcloud untuk Digital Independence](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-nextcloud-untuk-digital-independence/)" sebagai acuan utama dalam proses deployment. Panduan tersebut memuat prosedur terbaru yang mencakup penerapan keamanan berlapis (layered security) serta penguatan prinsip kemandirian digital (digital sovereignty) dalam pengelolaan infrastruktur Anda.
+> Dokumentasi ini telah kedaluwarsa dan tidak lagi mencerminkan praktik terbaik yang direkomendasikan. Untuk implementasi terkini, silakan merujuk pada artikel "[Panduan Lengkap Instalasi Nextcloud untuk Digital Independence](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-nextcloud-untuk-digital-independence/)" sebagai acuan utama dalam proses deployment. Panduan tersebut memuat prosedur terbaru yang mencakup penerapan keamanan berlapis (layered security) serta penguatan prinsip kemandirian digital (digital sovereignty) dalam pengelolaan infrastruktur.
 {: .prompt-warning}
 
 ## Persiapan

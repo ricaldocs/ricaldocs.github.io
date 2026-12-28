@@ -35,7 +35,7 @@ Sebelum memulai, silakan periksa [persyaratan pembukaan kunci](https://github.co
 2. Instal aplikasi tersebut di perangkat menggunakan pengelola file.
 
 ## Eksekusi Proses Pembukaan Kunci
-1. Hubungkan ponsel Anda ke PC menggunakan kabel USB.
+1. Hubungkan ponsel ke PC menggunakan kabel USB.
 2. Arahkan ke direktori `C:\php` dan jalankan file `Bypass.cmd`.
 3. Pada ponsel, centang opsi `always allow USB debugging from this computer` dan tekan OK.
 4. Tunggu dan ikuti petunjuk yang diberikan oleh skrip.

@@ -75,7 +75,7 @@ Dokumen ini memandu langkah demi langkah integrasi kedua layanan, dengan penjela
 
 ![Daftar Redirect URIs](../assets/img/posts/2026-08-01-panduan-integrasi-immich-dengan-authentik/4.webp)
 
-Untuk mendukung login dari web dan mobile, tambahkan ketiga URL berikut (ganti `immich.domainanda.com` dengan domain Immich Anda):
+Untuk mendukung login dari web dan mobile, tambahkan ketiga URL berikut (ganti `immich.domainanda.com` dengan domain Immich):
 
 ```
 app.immich:///oauth-callback
@@ -146,9 +146,9 @@ Klik Save di bagian bawah halaman untuk menyimpan semua pengaturan.
 3. Klik tombol "Login dengan OAuth"
     ![Tombol Login OAuth](../assets/img/posts/2026-08-01-panduan-integrasi-immich-dengan-authentik/7.webp)
 
-4. Anda diarahkan ke halaman login Authentik
+4. Diarahkan ke halaman login Authentik
 5. Masukkan kredensial pengguna Authentik
-6. Setelah berhasil, Anda kembali ke Immich
+6. Setelah berhasil, kembali ke Immich
 
 ### Hasil yang Diharapkan:
 
@@ -158,7 +158,7 @@ Klik Save di bagian bawah halaman untuk menyimpan semua pengaturan.
 
 ## Kesimpulan
 
-Integrasi Immich dengan Authentik selesai. Dengan konfigurasi ini, Anda mendapatkan:
+Integrasi Immich dengan Authentik selesai. Dengan konfigurasi ini, akan diperoleh:
 
 - Seluruh pengguna dari Authentik dapat mengakses Immich
 - Auto Register menghilangkan administrasi akun manual

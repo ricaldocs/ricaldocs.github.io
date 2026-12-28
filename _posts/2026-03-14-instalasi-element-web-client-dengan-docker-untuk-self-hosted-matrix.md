@@ -12,9 +12,9 @@ last_modified_at: 2026-07-01
 
 ## Pendahuluan
 
-Element Web adalah klien web untuk protokol Matrix yang memungkinkan komunikasi real‑time terenkripsi secara end‑to‑end. Dengan menjalankan Element Web sendiri di server, Anda mempertahankan kendali penuh atas antarmuka komunikasi tim atau komunitas, sekaligus memperkuat privasi dan kedaulatan data.
+Element Web adalah klien web untuk protokol Matrix yang memungkinkan komunikasi real‑time terenkripsi secara end‑to‑end. Dengan menjalankan Element Web sendiri di server, mempertahankan kendali penuh atas antarmuka komunikasi tim atau komunitas, sekaligus memperkuat privasi dan kedaulatan data.
 
-Artikel ini akan memandu Anda menginstal Element Web menggunakan Docker, dengan konfigurasi yang sudah dioptimalkan untuk penggunaan pribadi atau organisasi.
+Artikel ini akan memandu proses menginstal Element Web menggunakan Docker, dengan konfigurasi yang sudah dioptimalkan untuk penggunaan pribadi atau organisasi.
 
 ## Prasyarat
 
@@ -71,7 +71,7 @@ docker compose logs -f
 
 ## Mengakses Element Web
 
-Jika Anda menggunakan pemetaan port `8009:80` langsung, buka browser dan akses:
+Jika menggunakan pemetaan port `8009:80` langsung, buka browser dan akses:
 
 ```
 http://localhost:8009
@@ -89,4 +89,4 @@ http://localhost:8009
 
 ## Kesimpulan
 
-Dengan mengikuti panduan ini, Anda telah berhasil memasang Element Web, klien Matrix yang elegan dan aman, di server Anda sendiri. Seluruh konfigurasi dapat disesuaikan dengan kebutuhan, termasuk tampilan dan opsi privasi. Kombinasikan dengan homeserver Matrix seperti Synapse untuk membangun platform komunikasi yang sepenuhnya berada dalam kendali Anda.
+Dengan mengikuti panduan ini, telah berhasil memasang Element Web, klien Matrix yang elegan dan aman, di server sendiri. Seluruh konfigurasi dapat disesuaikan dengan kebutuhan, termasuk tampilan dan opsi privasi. Kombinasikan dengan homeserver Matrix seperti Synapse untuk membangun platform komunikasi yang sepenuhnya berada dalam kendali.

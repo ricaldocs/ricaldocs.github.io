@@ -460,7 +460,7 @@ Atau buka di browser:
 
 ### 5.3 Output Telemetri
 
-Saat aplikasi berjalan, Anda akan melihat output telemetri di console:
+Saat aplikasi berjalan, akan terlihat output telemetri di console:
 
 Contoh trace output:
 ```

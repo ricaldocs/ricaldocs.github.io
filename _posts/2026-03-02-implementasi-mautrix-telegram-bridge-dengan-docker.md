@@ -14,7 +14,7 @@ last_modified_at: 2026-07-02
 
 mautrix-telegram bridge adalah alat yang menghubungkan homeserver Matrix (misalnya Synapse) dengan jaringan Telegram. Jembatan ini memungkinkan pengguna Matrix berkomunikasi langsung dengan kontak, grup, dan saluran Telegram tanpa harus meninggalkan klien Matrix mereka.
 
-Dengan mengikuti panduan ini, Anda akan:
+Dengan mengikuti panduan ini, akan:
 
 - Memahami arsitektur jembatan.
 - Menyiapkan jaringan Docker khusus untuk komunikasi antar‑kontainer.
@@ -48,11 +48,11 @@ Diagram berikut menggambarkan interaksi antar komponen:
 
 ## Prasyarat
 
-Sebelum memulai, pastikan Anda memiliki:
+Sebelum memulai, pastikan memiliki:
 
 - Synapse yang berjalan di Docker (lihat [artikel sebelumnya](https://docs.ricalnet.my.id/posts/cara-instal-matrix-synapse-dengan-docker-untuk-komunikasi-yang-aman-dan-privat/) jika perlu).
 - Docker dan Docker Compose terinstal di host.
-- Nama domain untuk server Matrix Anda (misalnya `matrix.domain.my.id`).
+- Nama domain untuk server Matrix (misalnya `matrix.domain.my.id`).
 - Kredensial API Telegram:
   - `api_id` dan `api_hash` – dapatkan dari [my.telegram.org/apps](https://my.telegram.org/apps).
   - (Opsional) Token Bot Telegram dari [@BotFather](https://t.me/BotFather) jika ingin menggunakan fitur bot.
@@ -64,7 +64,7 @@ Sebelum memulai, pastikan Anda memiliki:
 | Synapse          | `synapse`          | `matrixdotorg/synapse:latest`          | Homeserver Matrix utama.          |
 | mautrix-telegram | `mautrix-telegram` | `dock.mau.dev/mautrix/telegram:latest` | Menjembatani Matrix dan Telegram. |
 
-Kedua kontainer harus dapat berkomunikasi. Kita akan menempatkannya pada jaringan Docker yang sama.
+Kedua kontainer harus dapat berkomunikasi. Akan menempatkannya pada jaringan Docker yang sama.
 
 ## Instalasi dan Konfigurasi
 
@@ -94,7 +94,7 @@ Edit file konfigurasi yang telah dibuat:
 nano mautrix-telegram-data/config.yaml
 ```
 
-Ubah bagian-bagian penting seperti di bawah ini. Ganti placeholder dengan nilai aktual Anda.
+Ubah bagian-bagian penting seperti di bawah ini. Ganti placeholder dengan nilai aktual.
 
 ```yaml
 # Homeserver details
@@ -199,7 +199,7 @@ Periksa log untuk konfirmasi bahwa bridge berhasil berjalan:
 docker compose logs -f
 ```
 
-Anda akan melihat pesan seperti `Startup actions complete in... seconds, now running forever`.
+Akan terlihat pesan seperti `Startup actions complete in... seconds, now running forever`.
 
 ## Manajemen Bridge
 
@@ -215,7 +215,7 @@ Anda akan melihat pesan seperti `Startup actions complete in... seconds, now run
 
 ### Perintah di Ruang Matrix
 
-Setelah bridge berjalan, undang bot bridge ke ruang Matrix (biasanya pengguna bot adalah `@telegrambot:domainanda`). Kemudian Anda dapat mengirim perintah di ruang tersebut. Perintah umum:
+Setelah bridge berjalan, undang bot bridge ke ruang Matrix (biasanya pengguna bot adalah `@telegrambot:domainanda`). Kemudian dapat mengirim perintah di ruang tersebut. Perintah umum:
 
 | Perintah                | Deskripsi                                             |
 | ----------------------- | ----------------------------------------------------- |
@@ -230,7 +230,7 @@ Setelah bridge berjalan, undang bot bridge ke ruang Matrix (biasanya pengguna bo
 | `join https://t.me/...` | Bergabung ke grup atau saluran Telegram.              |
 | `create Nama Grup`      | Membuat grup Telegram baru.                           |
 
-Setelah login, bridge akan secara otomatis menyinkronkan obrolan Telegram Anda, dan Anda akan melihatnya sebagai ruang di klien Matrix.
+Setelah login, bridge akan secara otomatis menyinkronkan obrolan Telegram, dan akan melihatnya sebagai ruang di klien Matrix.
 
 ## Pemecahan Masalah
 
@@ -341,7 +341,7 @@ Pemantauan rutin membantu memastikan bridge berjalan lancar.
 - Jaga kerahasiaan kredensial API Telegram (`api_id`, `api_hash`). Mereka setara dengan kata sandi.
 - Cadangkan secara rutin database SQLite dan file konfigurasi bridge.
 - Pantau log untuk aktivitas mencurigakan, seperti upaya login gagal berulang.
-- Gunakan firewall untuk membatasi lalu lintas keluar jika memungkinkan; bridge hanya perlu akses ke server Telegram dan Synapse Anda.
+- Gunakan firewall untuk membatasi lalu lintas keluar jika memungkinkan; bridge hanya perlu akses ke server Telegram dan Synapse.
 
 ## Cadangan dan Pemulihan
 
@@ -379,9 +379,9 @@ docker compose up -d
 
 ## Kesimpulan
 
-Menerapkan mautrix-telegram bridge dengan Docker dan Synapse memberikan cara yang andal untuk mengintegrasikan Matrix dan Telegram. Panduan ini telah memandu Anda melalui seluruh proses, dari penyiapan jaringan dan konfigurasi hingga manajemen dan pemecahan masalah. Dengan jembatan ini, pengguna Matrix Anda dapat berkomunikasi dengan lancar dengan kontak, grup, dan saluran Telegram.
+Menerapkan mautrix-telegram bridge dengan Docker dan Synapse memberikan cara yang andal untuk mengintegrasikan Matrix dan Telegram. Panduan ini telah menjelaskan seluruh proses, dari penyiapan jaringan dan konfigurasi hingga manajemen dan pemecahan masalah. Dengan jembatan ini, pengguna Matrix dapat berkomunikasi dengan lancar dengan kontak, grup, dan saluran Telegram.
 
-Arsitektur yang digunakan memastikan pemisahan perhatian, kemudahan perawatan, dan skalabilitas. Dengan mengikuti rekomendasi keamanan dan pencadangan, Anda dapat mempertahankan jembatan yang stabil dan aman dalam jangka panjang.
+Arsitektur yang digunakan memastikan pemisahan perhatian, kemudahan perawatan, dan skalabilitas. Dengan mengikuti rekomendasi keamanan dan pencadangan, dapat mempertahankan jembatan yang stabil dan aman dalam jangka panjang.
 
 ## Pranala Luar
 

@@ -10,7 +10,7 @@ last_modified_at: 2026-06-01
 ## Prasyarat Konfigurasi
 
 ### 1. Persiapan Domain di Cloudflare
-Pastikan domain Anda telah terdaftar di Cloudflare dengan status **Active** dan menggunakan nameserver Cloudflare. Verifikasi di dashboard Cloudflare untuk memastikan domain aktif sepenuhnya.
+Pastikan domain telah terdaftar di Cloudflare dengan status **Active** dan menggunakan nameserver Cloudflare. Verifikasi di dashboard Cloudflare untuk memastikan domain aktif sepenuhnya.
 
 ![Status Domain Cloudflare](assets/img/posts/2026-01-23-panduan-lengkap-mengonfigurasi-cloudflare-tunnel-untuk-ekspos-layanan-lokal/image.webp)
 
@@ -49,7 +49,7 @@ sudo apt-get update && sudo apt-get install cloudflared -y
 ## Autentikasi dan Inisialisasi Tunnel
 
 ### 1. Login ke Akun Cloudflare
-Autentikasi cloudflared dengan akun Cloudflare Anda:
+Autentikasi cloudflared dengan akun Cloudflare:
 
 ```bash
 cloudflared tunnel login
@@ -57,7 +57,7 @@ cloudflared tunnel login
 
 Perintah ini akan:
 - Membuka browser otomatis ke halaman login Cloudflare
-- Meminta izin untuk mengakses akun Anda
+- Meminta izin untuk mengakses akun 
 - Membuat file sertifikat `cert.pem` di `~/.cloudflared/`
 
 Jika browser tidak terbuka otomatis, salin URL yang ditampilkan ke browser manual.

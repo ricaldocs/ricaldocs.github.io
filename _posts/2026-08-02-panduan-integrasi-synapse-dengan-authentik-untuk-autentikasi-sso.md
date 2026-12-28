@@ -131,7 +131,7 @@ Parameter Penting:
 - `backchannel_logout_enabled: true` - Mendukung logout terpusat dari Authentik
 - `user_mapping_provider` - Memetakan atribut Authentik ke akun Matrix
 
-> Anda dapat menggunakan kombinasi atribut atau transformasi data sesuai kebutuhan
+> Dapat menggunakan kombinasi atribut atau transformasi data sesuai kebutuhan
 {: .prompt-tip}
 
 ### Konfigurasi Tambahan yang Direkomendasikan
@@ -185,4 +185,4 @@ Integrasi Synapse dengan Authentik melalui OIDC memberikan solusi autentikasi ya
 4. Audit Log Terpusat untuk kepatuhan regulasi  
 5. Zero Trust Architecture setiap akses diautentikasi independen  
 
-Dengan implementasi ini, Anda tidak hanya mengintegrasikan dua sistem tetapi membangun fondasi Identity and Access Management (IAM) yang scalable dan siap menghadapi tantangan keamanan masa depan.
+Dengan implementasi ini, tidak hanya mengintegrasikan dua sistem tetapi membangun fondasi Identity and Access Management (IAM) yang scalable dan siap menghadapi tantangan keamanan masa depan.

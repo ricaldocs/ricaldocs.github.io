@@ -12,9 +12,9 @@ last_modified_at: 2026-08-14
 
 ## Pendahuluan
 
-Matrix adalah protokol komunikasi open-source yang dirancang untuk interoperabilitas dan privasi. Dengan self-hosting Synapse (homeserver Matrix), Anda mendapatkan kendali penuh atas data komunikasi Anda, bebas dari ketergantungan pada penyedia pihak ketiga. Artikel ini akan memandu Anda menginstal dan mengonfigurasi Matrix Synapse dengan PostgreSQL serta mengintegrasikannya dengan Element Web Client menggunakan Docker dan Docker Compose.
+Matrix adalah protokol komunikasi open-source yang dirancang untuk interoperabilitas dan privasi. Dengan self-hosting Synapse (homeserver Matrix), akan diperoleh kendali penuh atas data komunikasi, bebas dari ketergantungan pada penyedia pihak ketiga. Artikel ini akan memandu proses menginstal dan mengonfigurasi Matrix Synapse dengan PostgreSQL serta mengintegrasikannya dengan Element Web Client menggunakan Docker dan Docker Compose.
 
-> Docker menyediakan isolasi lingkungan yang sempurna untuk Synapse. Dengan kontainer, Anda mendapatkan konsistensi di semua sistem, bebas konflik aplikasi, kemudahan pembaruan, dan kemampuan rollback instan.
+> Docker menyediakan isolasi lingkungan yang sempurna untuk Synapse. Dengan kontainer, akan diperoleh konsistensi di semua sistem, bebas konflik aplikasi, kemudahan pembaruan, dan kemampuan rollback instan.
 {: .prompt-info }
 
 ## 1. Instalasi Docker
@@ -73,7 +73,7 @@ Salin output-nya, lalu tempelkan sebagai nilai di file `.env`. Contoh:
 SYNAPSE_POSTGRES_PASSWORD=a1b2c3d4e5f67890abcdef1234567890
 ```
 
-> Password yang kuat sangat penting untuk keamanan database Anda. Gunakan `openssl rand --hex 32` untuk menghasilkan password acak yang aman.
+> Password yang kuat sangat penting untuk keamanan database. Gunakan `openssl rand --hex 32` untuk menghasilkan password acak yang aman.
 {: .prompt-warning }
 
 ## 3. Generate Konfigurasi Awal Synapse

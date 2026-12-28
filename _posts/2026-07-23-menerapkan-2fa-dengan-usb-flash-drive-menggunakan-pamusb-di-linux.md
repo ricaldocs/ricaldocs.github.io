@@ -11,7 +11,7 @@ last_modified_at: 2026-07-23
 
 Ancaman siber semakin canggih, mengandalkan password saja sebagai satu-satunya lapisan keamanan sudah tidak lagi cukup. Serangan phishing, keylogger, dan credential stuffing terus meningkat. Di sinilah konsep two-factor authentication (2FA) menjadi sangat relevan.
 
-`pam_usb` adalah modul PAM (Pluggable Authentication Modules) yang memungkinkan kita menggunakan USB flash drive biasa sebagai token autentikasi hardware. Dengan pendekatan ini, akses ke sistem Linux tidak hanya bergantung pada sesuatu yang diketahui (password), tetapi juga sesuatu yang dimiliki (USB flash drive fisik), menciptakan lapisan keamanan yang jauh lebih kuat.
+`pam_usb` adalah modul PAM (Pluggable Authentication Modules) yang memungkinkan pengguna menggunakan USB flash drive biasa sebagai token autentikasi hardware. Dengan pendekatan ini, akses ke sistem Linux tidak hanya bergantung pada sesuatu yang diketahui (password), tetapi juga sesuatu yang dimiliki (USB flash drive fisik), menciptakan lapisan keamanan yang jauh lebih kuat.
 
 ### Mengapa Pendekatan Ini Penting untuk Keamanan?
 
@@ -23,13 +23,13 @@ Ancaman siber semakin canggih, mengandalkan password saja sebagai satu-satunya l
 
 Sebelum melanjutkan, penting untuk menyadari beberapa risiko keamanan yang terkait dengan implementasi ini:
 
-1. Jika flash drive jatuh ke tangan yang salah dan Anda menggunakan mode autentikasi tanpa password, maka siapa pun yang memiliki drive tersebut bisa mengakses sistem Anda. Selalu pertimbangkan untuk menggunakan mode 2FA penuh (password + token).
-2. Beberapa versi `pam_usb` di bawah 0.9.0 memiliki kerentanan yang diketahui, termasuk [CVE-2026-47274](https://nvd.nist.gov/vuln/detail/CVE-2026-47274) terkait Uncontrolled Search Path dan [CVE-2026-44712](https://nvd.nist.gov/vuln/detail/CVE-2026-44712) terkait Command Injection. **Pastikan Anda menggunakan versi terbaru untuk menghindari eksploitasi ini.**
+1. Jika flash drive jatuh ke tangan yang salah dan menggunakan mode autentikasi tanpa password, maka siapa pun yang memiliki drive tersebut bisa mengakses sistem. Selalu pertimbangkan untuk menggunakan mode 2FA penuh (password + token).
+2. Beberapa versi `pam_usb` di bawah 0.9.0 memiliki kerentanan yang diketahui, termasuk [CVE-2026-47274](https://nvd.nist.gov/vuln/detail/CVE-2026-47274) terkait Uncontrolled Search Path dan [CVE-2026-44712](https://nvd.nist.gov/vuln/detail/CVE-2026-44712) terkait Command Injection. **Pastikan menggunakan versi terbaru untuk menghindari eksploitasi ini.**
 3. Saat konfigurasi, sistem akan menawarkan opsi untuk menambahkan pengguna ke grup `input`. **Hindari ini jika memungkinkan**, karena memberikan akses baca ke semua perangkat input (termasuk keyboard), yang secara efektif setara dengan kemampuan keylogger. Gunakan metode alternatif yang direkomendasikan jika tersedia.
 
 ## Prasyarat
 
-Sebelum memulai, pastikan Anda memiliki:
+Sebelum memulai, pastikan memiliki:
 
 - Sistem Linux dengan hak akses root atau `sudo`.
 - Flash drive USB yang akan dijadikan token (kosongkan atau backup datanya terlebih dahulu).
@@ -76,10 +76,10 @@ Hubungkan flash drive ke komputer, lalu jalankan perintah berikut untuk mendafta
 sudo pamusb-conf --add-device [YOUR_DEVICE_NAME]
 ```
 
-> Ganti `[YOUR_DEVICE_NAME]` dengan nama yang Anda inginkan, misalnya `my-key` atau `security-token`.
+> Ganti `[YOUR_DEVICE_NAME]` dengan nama yang diinginkan, misalnya `my-key` atau `security-token`.
 {: .prompt-tip}
 
-Sistem akan mendeteksi perangkat yang terhubung dan menampilkan daftar. Pilih nomor yang sesuai dengan flash drive Anda (contoh output):
+Sistem akan mendeteksi perangkat yang terhubung dan menampilkan daftar. Pilih nomor yang sesuai dengan flash drive (contoh output):
 
 ```
 Please select the device you wish to add.
@@ -147,7 +147,7 @@ Jika muncul pesan `Access granted`, berarti konfigurasi dasar berhasil.
 
 ## Integrasi dengan PAM
 
-Ini adalah langkah paling krusial. Pastikan untuk membuat backup sebelum mengubah file konfigurasi PAM. Kesalahan di sini bisa mengunci akses ke sistem Anda.
+Ini adalah langkah paling krusial. Pastikan untuk membuat backup sebelum mengubah file konfigurasi PAM. Kesalahan di sini bisa mengunci akses ke sistem.
 
 ```bash
 sudo cp /etc/pam.d/common-auth /etc/pam.d/common-auth.backup
@@ -192,7 +192,7 @@ auth required pam_unix.so nullok_secure
 
 ### Hasil Akhir Konfigurasi
 
-Setelah diedit, file `/etc/pam.d/common-auth` Anda akan terlihat seperti ini:
+Setelah diedit, file `/etc/pam.d/common-auth` akan terlihat seperti ini:
 
 ```
 # /etc/pam.d/common-auth
@@ -225,11 +225,11 @@ sudo chmod -R g+rwx .pamusb
 
 ### 2. Aplikasi Tertentu Tidak Menggunakan `pam_usb`
 
-Beberapa aplikasi (seperti `su`) mungkin memiliki file konfigurasi PAM terpisah. Jika Anda ingin `pam_usb` berlaku untuk aplikasi tersebut, tambahkan baris yang sama ke `/etc/pam.d/su`.
+Beberapa aplikasi (seperti `su`) mungkin memiliki file konfigurasi PAM terpisah. Jika ingin `pam_usb` berlaku untuk aplikasi tersebut, tambahkan baris yang sama ke `/etc/pam.d/su`.
 
 ### 3. Remote Desktop (RDP) Tidak Bekerja
 
-`pam_usb` secara default memiliki deteksi untuk sesi remote. Jika Anda menggunakan RDP dan ingin tetap menggunakan token, pastikan konfigurasi `remote_desktop_check` sudah diatur dengan benar. Ikuti petunjuk yang muncul saat menjalankan `pamusb-conf --add-user`.
+`pam_usb` secara default memiliki deteksi untuk sesi remote. Jika menggunakan RDP dan ingin tetap menggunakan token, pastikan konfigurasi `remote_desktop_check` sudah diatur dengan benar. Ikuti petunjuk yang muncul saat menjalankan `pamusb-conf --add-user`.
 
 ## Pertimbangan Keamanan Akhir
 
@@ -238,7 +238,7 @@ Beberapa aplikasi (seperti `su`) mungkin memiliki file konfigurasi PAM terpisah.
 3. Perlakukan flash drive ini seperti kunci fisik. Simpan di tempat aman dan pertimbangkan untuk memiliki backup token.
 4. Selalu simpan backup file `/etc/pam.d/common-auth` dan `/etc/security/pam_usb.conf` di lokasi yang aman.
 
-Dengan implementasi yang tepat, `pam_usb` memberikan peningkatan keamanan yang signifikan untuk sistem Linux Anda, menambah lapisan pertahanan yang sulit ditembus oleh penyerang jarak jauh maupun lokal.
+Dengan implementasi yang tepat, `pam_usb` memberikan peningkatan keamanan yang signifikan untuk sistem Linux, menambah lapisan pertahanan yang sulit ditembus oleh penyerang jarak jauh maupun lokal.
 
 ## Referensi
 - pam_usb: [Install](https://github.com/mcdope/pam_usb/wiki/Install)

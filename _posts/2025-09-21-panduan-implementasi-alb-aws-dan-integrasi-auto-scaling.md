@@ -150,13 +150,13 @@ Setelah instance yang dihentikan diaktifkan kembali, ALB secara otomatis akan me
 
 ### Tugas 1: Membuat AMI untuk Auto Scaling
 
-Dalam tugas ini, Anda akan membuat AMI dari Web Server 1 yang sudah ada. Ini akan menyimpan konten disk boot sehingga instance baru dapat diluncurkan dengan konten yang identik.
+Dalam tugas ini, akan membuat AMI dari Web Server 1 yang sudah ada. Ini akan menyimpan konten disk boot sehingga instance baru dapat diluncurkan dengan konten yang identik.
 
 1.  Di Konsol Manajemen AWS, pada kotak pencarian di samping **Services**, cari dan pilih **EC2**.
 2.  Di panel navigasi kiri, pilih **Instances**.
-3.  Pertama, Anda akan memastikan bahwa instance sedang berjalan.
+3. Pertama, akan memastikan bahwa instance sedang berjalan.
 
-    >  Tunggu hingga **Status Checks** untuk Web Server 1 menampilkan **2/2 checks passed**. Jika perlu, pilih **refresh** untuk memperbarui status. Anda sekarang akan membuat AMI berdasarkan instance ini.
+    > Tunggu hingga **Status Checks** untuk Web Server 1 menampilkan **2/2 checks passed**. Jika perlu, pilih **refresh** untuk memperbarui status. Sekarang akan membuat AMI berdasarkan instance ini.
     {: .prompt-info}
 
 4.  Pilih **Web Server 1**.
@@ -168,18 +168,18 @@ Dalam tugas ini, Anda akan membuat AMI dari Web Server 1 yang sudah ada. Ini aka
         ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 18-54-13.webp>)
 
 6.  Pilih **Create image**
-7.  Spanduk konfirmasi akan menampilkan ID AMI untuk AMI baru Anda.
+7. Spanduk konfirmasi akan menampilkan ID AMI untuk AMI baru.
     ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 18-57-59.webp>)
 
-8.  Anda akan menggunakan AMI ini saat meluncurkan grup Auto Scaling nanti di lab.
+8. Akan menggunakan AMI ini saat meluncurkan grup Auto Scaling nanti di lab.
 
 ### Tugas 2: Membuat Load Balancer
 
-Dalam tugas ini, Anda pertama akan membuat target group dan kemudian membuat load balancer yang dapat menyeimbangkan lalu lintas di beberapa instance EC2 dan Availability Zone.
+Dalam tugas ini, pertama akan membuat target group dan kemudian membuat load balancer yang dapat menyeimbangkan lalu lintas di beberapa instance EC2 dan Availability Zone.
 
 1.  Di panel navigasi kiri, pilih **Target Groups**.
 
-    > Target Group mendefinisikan ke mana lalu lintas yang masuk ke Load Balancer akan dikirim. Application Load Balancer dapat mengirim lalu lintas ke beberapa Target Group berdasarkan URL permintaan yang masuk, seperti mengirim permintaan dari aplikasi seluler ke set server yang berbeda. Aplikasi web Anda akan menggunakan satu Target Group.
+    > Target Group mendefinisikan ke mana lalu lintas yang masuk ke Load Balancer akan dikirim. Application Load Balancer dapat mengirim lalu lintas ke beberapa Target Group berdasarkan URL permintaan yang masuk, seperti mengirim permintaan dari aplikasi seluler ke set server yang berbeda. Aplikasi web akan menggunakan satu Target Group.
     {: .prompt-info}
 
 2.  Pilih **Create target group**
@@ -196,14 +196,14 @@ Dalam tugas ini, Anda pertama akan membuat target group dan kemudian membuat loa
     > Target adalah instance individu yang akan merespons permintaan dari Load Balancer.
     {: .prompt-info}
 
-    > Anda belum memiliki instance aplikasi web, jadi langkah ini dapat dilewati.
+    > Belum memiliki instance aplikasi web, jadi langkah ini dapat dilewati.
     {: .prompt-tip}
 
 5.  Tinjau pengaturan dan pilih **Create target group**
 6.  Di panel navigasi kiri, pilih **Load Balancers**.
 7.  Di bagian atas layar, pilih **Create load balancer**.
     
-    > Beberapa jenis load balancer ditampilkan. Anda akan menggunakan Application Load Balancer yang beroperasi pada tingkat permintaan (layer 7), mengarahkan lalu lintas ke target (instance EC2, container, alamat IP, dan fungsi Lambda) berdasarkan konten permintaan.
+    > Beberapa jenis load balancer ditampilkan. Akan menggunakan Application Load Balancer yang beroperasi pada tingkat permintaan (layer 7), mengarahkan lalu lintas ke target (instance EC2, container, alamat IP, dan fungsi Lambda) berdasarkan konten permintaan.
     {: .prompt-info}
 
     ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 19-04-24.webp>)
@@ -213,13 +213,13 @@ Dalam tugas ini, Anda pertama akan membuat target group dan kemudian membuat loa
 10. Gulir ke bawah ke bagian **Network mapping**, lalu:
     *   Untuk **VPC**, pilih **Lab VPC**
     
-        > Anda akan menentukan subnet mana yang akan digunakan Load Balancer. Load balancer akan bersifat internet facing, jadi Anda akan memilih kedua **Public Subnet**.
+        > Akan menentukan subnet mana yang akan digunakan Load Balancer. Load balancer akan bersifat internet facing, jadi akan memilih kedua **Public Subnet**.
         {: .prompt-tip}
 
     *   Pilih Availability Zone pertama yang ditampilkan, lalu pilih **Public Subnet 1** dari menu drop-down **Subnet** yang muncul di bawahnya.
     *   Pilih Availability Zone kedua yang ditampilkan, lalu pilih **Public Subnet 2** dari menu drop-down **Subnet** yang muncul di bawahnya.
 
-    *   Anda sekarang seharusnya memiliki dua subnet yang dipilih: **Public Subnet 1** dan **Public Subnet 2**.
+    * Sekarang seharusnya memiliki dua subnet yang dipilih: **Public Subnet 1** dan **Public Subnet 2**.
 
         ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 19-06-15.webp>)
 
@@ -242,7 +242,7 @@ Dalam tugas ini, Anda pertama akan membuat target group dan kemudian membuat loa
 
 ### Tugas 3: Membuat Launch Template dan Auto Scaling Group
 
-Dalam tugas ini, Anda akan membuat launch template untuk grup Auto Scaling Anda. Launch template adalah template yang digunakan grup Auto Scaling untuk meluncurkan instance EC2. Saat membuat launch template, Anda menentukan informasi untuk instance seperti AMI, tipe instance, key pair, dan security group.
+Dalam tugas ini, akan membuat launch template untuk grup Auto Scaling. Launch template adalah template yang digunakan grup Auto Scaling untuk meluncurkan instance EC2. Saat membuat launch template, menentukan informasi untuk instance seperti AMI, tipe instance, key pair, dan security group.
 
 1.  Di panel navigasi kiri, pilih **Launch Templates**.
 2.  Pilih **Create launch template**
@@ -271,14 +271,14 @@ Dalam tugas ini, Anda akan membuat launch template untuk grup Auto Scaling Anda.
         {: .prompt-info}
 
     *   Pilih **Create launch template**
-    *   Selanjutnya, Anda akan membuat grup Auto Scaling yang menggunakan launch template ini.
+    * Selanjutnya, akan membuat grup Auto Scaling yang menggunakan launch template ini.
 4.  Dalam dialog **Success**, pilih launch template **LabConfig**.
 5.  Dari menu **Actions**, pilih **Create Auto Scaling group**
     ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 19-16-53.webp>)
 
 6.  Konfigurasikan detail di **Langkah 1 (Choose launch template)**:
     *   **Auto Scaling group name**: `Lab Auto Scaling Group`
-    *   **Launch template**: konfirmasi bahwa template **LabConfig** yang baru saja Anda buat dipilih.
+    * **Launch template**: konfirmasi bahwa template **LabConfig** yang baru saja dibuat dipilih.
         ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 19-18-17.webp>)
 
     *   Pilih **Next**
@@ -323,7 +323,7 @@ Dalam tugas ini, Anda akan membuat launch template untuk grup Auto Scaling Anda.
     *   Pilih **Next**
 10. Konfigurasikan detail di **Langkah 5 (Add notifications - optional)**:
     
-    > Auto Scaling dapat mengirim notifikasi ketika peristiwa scaling terjadi. Anda akan menggunakan pengaturan default.
+    > Auto Scaling dapat mengirim notifikasi ketika peristiwa scaling terjadi. Akan menggunakan pengaturan default.
     {: .prompt-info}
 
     *   Pilih **Next**
@@ -339,19 +339,19 @@ Dalam tugas ini, Anda akan membuat launch template untuk grup Auto Scaling Anda.
 
     *   Pilih **Next**
 12. Konfigurasikan detail di **Langkah 6 (Review)**:
-    *   Tinjau detail grup Auto Scaling Anda.
+    * Tinjau detail grup Auto Scaling.
     *   Pilih **Create Auto Scaling group**
 
-        > Grup Auto Scaling Anda awalnya akan menampilkan jumlah instance nol, tetapi instance baru akan diluncurkan untuk mencapai **Desired count** sebanyak 2 instance.
+        > Grup Auto Scaling awalnya akan menampilkan jumlah instance nol, tetapi instance baru akan diluncurkan untuk mencapai **Desired count** sebanyak 2 instance.
         {: .prompt-info}
 
 ### Tugas 4: Verifikasi bahwa Load Balancing Berfungsi
 
-Dalam tugas ini, Anda akan memverifikasi bahwa Load Balancing berfungsi dengan benar.
+Dalam tugas ini, akan memverifikasi bahwa Load Balancing berfungsi dengan benar.
 
 1.  Di panel navigasi kiri, pilih **Instances**.
     
-    > Anda akan melihat dua instance baru bernama **Lab Instance**. Ini diluncurkan oleh Auto Scaling.
+    > Akan terlihat dua instance baru bernama **Lab Instance**. Ini diluncurkan oleh Auto Scaling.
     {: .prompt-info}
 
     > Jika instance atau nama tidak ditampilkan, tunggu 30 detik dan pilih **refresh** di kanan atas.
@@ -359,7 +359,7 @@ Dalam tugas ini, Anda akan memverifikasi bahwa Load Balancing berfungsi dengan b
 
     ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 19-32-35.webp>)
   
-2.  Selanjutnya, Anda akan memastikan bahwa instance baru telah lulus **Health Check** mereka.
+2. Selanjutnya, akan memastikan bahwa instance baru telah lulus **Health Check** mereka.
 3.  Di panel navigasi kiri, pilih **Target Groups**.
 4.  Pilih **LabGroup**
 5.  Pilih tab **Targets**.
@@ -372,25 +372,25 @@ Dalam tugas ini, Anda akan memverifikasi bahwa Load Balancing berfungsi dengan b
     *   **Healthy** menunjukkan bahwa instance telah lulus health check Load Balancer. Ini berarti Load Balancer akan mengirim lalu lintas ke instance.
         ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 19-34-50.webp>)
 
-7.  Anda sekarang dapat mengakses grup Auto Scaling melalui Load Balancer.
+7. Sekarang dapat mengakses grup Auto Scaling melalui Load Balancer.
 8.  Di panel navigasi kiri, pilih **Load Balancers**.
 9.  Pilih load balancer **LabELB**.
 10. Di panel **Details**, salin **DNS name** load balancer, pastikan untuk menghilangkan "(A Record)".
     *   Seharusnya terlihat seperti: `labelb-480774025.us-east-1.elb.amazonaws.com`
 11. Buka tab browser web baru, tempel **DNS Name** yang baru saja disalin, dan tekan **Enter**.
 
-    > Aplikasi akan muncul di browser Anda. Ini menunjukkan bahwa Load Balancer menerima permintaan, mengirimkannya ke salah satu instance EC2, lalu mengembalikan hasilnya.
+    > Aplikasi akan muncul di browser. Ini menunjukkan bahwa Load Balancer menerima permintaan, mengirimkannya ke salah satu instance EC2, lalu mengembalikan hasilnya.
     {: .prompt-info}
 
     ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 19-37-27.webp>)
 
 ### Tugas 5: Menguji Auto Scaling
 
-Anda membuat grup Auto Scaling dengan minimum dua instance dan maksimum enam instance. Saat ini dua instance sedang berjalan karena ukuran minimum adalah dua dan grup saat ini tidak di bawah beban apa pun. Anda sekarang akan meningkatkan beban untuk menyebabkan Auto Scaling menambah instance tambahan.
+Membuat grup Auto Scaling dengan minimum dua instance dan maksimum enam instance. Saat ini dua instance sedang berjalan karena ukuran minimum adalah dua dan grup saat ini tidak di bawah beban apa pun. Sekarang akan meningkatkan beban untuk menyebabkan Auto Scaling menambah instance tambahan.
 
 1.  Kembali ke Konsol Manajemen AWS.
   
-    > Jangan tutup tab aplikasi, Anda akan kembali segera.
+    > Jangan tutup tab aplikasi, akan kembali segera.
     {: .prompt-tip}
 
 2.  Pada kotak pencarian di samping **Layanan**, cari dan pilih **CloudWatch**.
@@ -403,7 +403,7 @@ Anda membuat grup Auto Scaling dengan minimum dua instance dan maksimum enam ins
 
     ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 19-41-08.webp>)
 
-    *   **Catatan**: Silakan ikuti langkah-langkah ini hanya jika Anda tidak melihat alarm dalam 60 detik.
+    * **Catatan**: Silakan ikuti langkah-langkah ini hanya jika tidak melihat alarm dalam 60 detik.
         *   Pada menu **Layanan**, pilih **EC2**.
         *   Di panel navigasi kiri, pilih **Auto Scaling Groups**.
         *   Pilih **Lab Auto Scaling Group**.
@@ -413,7 +413,7 @@ Anda membuat grup Auto Scaling dengan minimum dua instance dan maksimum enam ins
         *   Ubah **Target Value** menjadi `50`.
         *   Pilih **Update**
         *   Pada menu **Layanan**, pilih **CloudWatch**.
-        *   Di panel navigasi kiri, pilih **All alarms** dan verifikasi Anda melihat dua alarm.
+        * Di panel navigasi kiri, pilih **All alarms** dan verifikasi melihat dua alarm.
 2.  Pilih alarm **OK**, yang memiliki **AlarmHigh** dalam namanya.
     ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 19-46-31.webp>)
 
@@ -423,7 +423,7 @@ Anda membuat grup Auto Scaling dengan minimum dua instance dan maksimum enam ins
     > **OK** menunjukkan bahwa alarm belum terpicu. Ini adalah alarm untuk **CPU Utilization > 60**, yang akan menambah instance ketika CPU rata-rata tinggi. Grafik seharusnya menunjukkan tingkat CPU yang sangat rendah saat ini.
     {: .prompt-info}
 
-3.  Anda sekarang akan memerintahkan aplikasi untuk melakukan kalkulasi yang seharusnya meningkatkan tingkat CPU.
+3. Sekarang akan memerintahkan aplikasi untuk melakukan kalkulasi yang seharusnya meningkatkan tingkat CPU.
 4.  Kembali ke tab browser dengan aplikasi web.
 5.  Pilih **Load Test** di samping logo AWS.
     ![alt text](<../assets/img/posts/cloud/application-load-balancer/aws-lab/Screenshot From 2025-11-09 19-48-06.webp>)
@@ -439,10 +439,10 @@ Anda membuat grup Auto Scaling dengan minimum dua instance dan maksimum enam ins
     > Dalam kurang dari 5 menit, alarm **AlarmLow** harus berubah menjadi **OK** dan status alarm **AlarmHigh** harus berubah menjadi **In alarm**.
     {: .prompt-info}
 
-    > Anda dapat memilih **Refresh** di kanan atas setiap 60 detik untuk memperbarui tampilan.
+    > Dapat memilih **Refresh** di kanan atas setiap 60 detik untuk memperbarui tampilan.
     {: .prompt-tip}
 
-    > Anda akan melihat grafik **AlarmHigh** yang menunjukkan peningkatan persentase CPU. Setelah melewati garis 60% selama lebih dari 3 menit, itu akan memicu Auto Scaling untuk menambah instance tambahan.
+    > Akan terlihat grafik **AlarmHigh** yang menunjukkan peningkatan persentase CPU. Setelah melewati garis 60% selama lebih dari 3 menit, itu akan memicu Auto Scaling untuk menambah instance tambahan.
     {: .prompt-info}
 
 7.  Tunggu hingga alarm **AlarmHigh** memasuki status **In alarm**.
@@ -456,7 +456,7 @@ Anda membuat grup Auto Scaling dengan minimum dua instance dan maksimum enam ins
 
 ### Tugas 6: Menghentikan Web Server 1
 
-Dalam tugas ini, Anda akan menghentikan Web Server 1. Instance ini digunakan untuk membuat AMI yang digunakan oleh grup Auto Scaling Anda, tetapi sudah tidak diperlukan lagi.
+Dalam tugas ini, akan menghentikan Web Server 1. Instance ini digunakan untuk membuat AMI yang digunakan oleh grup Auto Scaling, tetapi sudah tidak diperlukan lagi.
 
 1.  Pilih **Web Server 1** (dan pastikan itu adalah satu-satunya instance yang dipilih).
 2.  Pada menu **Instance state**, pilih **Instance State** > **Terminate Instance**.

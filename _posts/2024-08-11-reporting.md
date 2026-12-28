@@ -32,4 +32,4 @@ last_modified_at: 2026-06-01
 
 Menanggapi setiap laporan, melakukan koreksi secara wajar, dan menjaga transparansi proses. 
 
-**Laporan Anda adalah kontribusi nyata untuk dokumentasi yang lebih baik.**
+**Laporan adalah kontribusi nyata untuk dokumentasi yang lebih baik.**

@@ -7,13 +7,13 @@ author: rical
 last_modified_at: 2026-07-02
 ---
 
-Ntfy adalah layanan notifikasi open-source yang memungkinkan Anda mengirim notifikasi push ke ponsel atau desktop dengan mudah. Dengan menjalankan server ntfy sendiri (**self-hosted**), Anda dapat memiliki kendali penuh atas data, privasi, dan keandalan layanan, tanpa bergantung pada penyedia pihak ketiga.
+Ntfy adalah layanan notifikasi open-source yang memungkinkan pengguna mengirim notifikasi push ke ponsel atau desktop dengan mudah. Dengan menjalankan server ntfy sendiri (**self-hosted**), dapat memiliki kendali penuh atas data, privasi, dan keandalan layanan, tanpa bergantung pada penyedia pihak ketiga.
 
-Artikel ini akan memandu Anda langkah demi langkah untuk memasang dan mengonfigurasi server ntfy menggunakan Docker dan Docker Compose. Tutorial ini dirancang untuk pengguna Linux dengan akses root, namun langkah-langkahnya dapat disesuaikan untuk sistem operasi lain.
+Artikel ini akan memandu langkah demi langkah untuk memasang dan mengonfigurasi server ntfy menggunakan Docker dan Docker Compose. Tutorial ini dirancang untuk pengguna Linux dengan akses root, namun langkah-langkahnya dapat disesuaikan untuk sistem operasi lain.
 
 ## Prasyarat
 
-Sebelum memulai, pastikan sistem Anda telah memenuhi persyaratan berikut:
+Sebelum memulai, pastikan sistem telah memenuhi persyaratan berikut:
 
 - Server atau VPS dengan sistem operasi Linux (Ubuntu 20.04/22.04 direkomendasikan).
 - Domain yang sudah diarahkan ke IP server (untuk akses HTTPS).
@@ -51,7 +51,7 @@ Script ini mengotomatiskan proses yang biasanya memakan waktu dan rawan kesalaha
 5. Install Docker Engine, CLI, dan Containerd
 6. Tambahkan user saat ini ke group docker (menghindari penggunaan `sudo` setiap kali)
 
-> Docker menyediakan isolasi lingkungan yang sempurna untuk SearXNG. Dengan kontainer, Anda mendapatkan:
+> Docker menyediakan isolasi lingkungan yang sempurna untuk SearXNG. Dengan kontainer, akan diperoleh:
 - Berjalan identik di semua sistem
 - Tidak ada konflik dengan aplikasi lain di server
 - Cukup pull image baru dan restart kontainer untuk update
@@ -60,7 +60,7 @@ Script ini mengotomatiskan proses yang biasanya memakan waktu dan rawan kesalaha
 
 ## 2. Memahami Konfigurasi Ntfy
 
-Ntfy menyediakan konfigurator online yang memudahkan pembuatan file konfigurasi. Alat ini akan menghasilkan berkas `docker-compose.yml` yang siap pakai sesuai dengan kebutuhan Anda.
+Ntfy menyediakan konfigurator online yang memudahkan pembuatan file konfigurasi. Alat ini akan menghasilkan berkas `docker-compose.yml` yang siap pakai sesuai dengan kebutuhan.
 
 Kunjungi [halaman resmi config generator ntfy](https://docs.ntfy.sh/config/) dan sesuaikan opsi-opsi berikut:
 
@@ -72,12 +72,12 @@ Pada bagian **General Configuration**, atur parameter berikut:
 
 | Parameter                                                 | Nilai yang Dipilih         | Keterangan                                                                                                                     |
 | --------------------------------------------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **What URL will ntfy be reachable on?**                   | `https://ntfy.example.com` | Ganti `ntfy.example.com` dengan domain Anda.                                                                                   |
-| **Will ntfy run behind a proxy (e.g. nginx, Caddy)?**     | `yes`                      | Pilih `yes` jika Anda akan menggunakan reverse proxy seperti Nginx atau Caddy untuk menangani HTTPS.                           |
+| **What URL will ntfy be reachable on?** | `https://ntfy.example.com` | Ganti `ntfy.example.com` dengan domain. |
+| **Will ntfy run behind a proxy (e.g. nginx, Caddy)?** | `yes` | Pilih `yes` jika akan menggunakan reverse proxy seperti Nginx atau Caddy untuk menangani HTTPS. |
 | **Will this ntfy server be open or private?**             | `private`                  | `private` berarti hanya pengguna terdaftar yang dapat mengirim/menerima notifikasi.                                            |
 | **Will iOS/iPhone users use this server?**                | `yes`                      | Mengaktifkan dukungan untuk perangkat iOS.                                                                                     |
 | **Do you want to use ntfy as a UnifiedPush distributor?** | `yes`                      | Memungkinkan server berfungsi sebagai distributor UnifiedPush (berguna untuk aplikasi Android seperti Element, Forkgram, dll). |
-| **Which database backend would you like to use?**         | `SQLite`                   | Untuk penggunaan sederhana, SQLite sudah cukup. Pilih PostgreSQL jika Anda menginginkan skalabilitas lebih tinggi.             |
+| **Which database backend would you like to use?** | `SQLite` | Untuk penggunaan sederhana, SQLite sudah cukup. Pilih PostgreSQL jika menginginkan skalabilitas lebih tinggi. |
 
 ### Konfigurasi Pengguna dan Akses
 
@@ -120,7 +120,7 @@ Penjelasan variabel lingkungan:
 - `NTFY_REQUIRE_LOGIN`: Memaksa autentikasi untuk semua permintaan.
 - `NTFY_UPSTREAM_BASE_URL`: Sinkronisasi dengan server publik ntfy.sh (opsional).
 - `NTFY_AUTH_USERS`: Daftar pengguna yang telah dibuat beserta hash password bcrypt-nya.
-- `NTFY_AUTH_ACCESS`: Aturan akses ke topik. Contoh `*:up*:write-only` berarti semua topik yang diawali `up` hanya dapat ditulisi (write-only). Sesuaikan dengan kebijakan Anda.
+- `NTFY_AUTH_ACCESS`: Aturan akses ke topik. Contoh `*:up*:write-only` berarti semua topik yang diawali `up` hanya dapat ditulisi (write-only). Sesuaikan dengan kebijakan.
 
 ## 4. Menjalankan Kontainer Ntfy
 
@@ -138,7 +138,7 @@ Log kontainer dapat dilihat dengan:
 docker compose logs -f
 ```
 
-Ntfy akan berjalan pada port 8010 di alamat IP server Anda. Buka browser dan akses:
+Ntfy akan berjalan pada port 8010 di alamat IP server. Buka browser dan akses:
 
 ```
 http://127.0.0.1:8010
@@ -160,7 +160,7 @@ Atau gunakan aplikasi ntfy di ponsel (tersedia di [F-Droid](https://f-droid.org/
 
 ## Kesimpulan
 
-Dengan mengikuti panduan ini, Anda kini memiliki server notifikasi ntfy yang berjalan sendiri, aman, dan dapat diandalkan. Anda dapat menggunakannya untuk berbagai keperluan: notifikasi server, integrasi dengan aplikasi, atau sekadar pengingat pribadi.
+Dengan mengikuti panduan ini, kini memiliki server notifikasi ntfy yang berjalan sendiri, aman, dan dapat diandalkan. Dapat menggunakannya untuk berbagai keperluan: notifikasi server, integrasi dengan aplikasi, atau sekadar pengingat pribadi.
 
 Keuntungan utama self-hosted ntfy:
 - Data notifikasi tidak dikirim ke server pihak ketiga.

@@ -13,8 +13,8 @@ faq:
     a: Hash yang sama dengan nilai dari sumber resmi menunjukkan berkas tidak berubah saat diunduh atau disalin.
   - q: Algoritma mana yang sebaiknya dipakai?
     a: Gunakan SHA-256, SHA-512, SHA3-256, atau BLAKE3. MD5, SHA-1, dan CRC32 tidak aman terhadap manipulasi yang disengaja.
-  - q: Apakah berkas saya diunggah?
-    a: Tidak. Hash dihitung di dalam browser pada perangkat Anda.
+  - q: Apakah berkas diunggah?
+    a: Tidak. Hash dihitung di dalam browser pada perangkat pengguna.
 ---
 ## Cara memverifikasi unduhan
 

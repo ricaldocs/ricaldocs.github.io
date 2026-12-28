@@ -428,7 +428,7 @@ Adjust bandwidth di `/etc/tor/torrc`: `RelayBandwidthRate`
 - Firewall properly configured
 - Monitoring script bekerja
 
-Konfigurasi ini menjadikan Tor bridge Anda mampu membantu pengguna mengatasi pemblokiran DPI dengan efektif dan aman.
+Konfigurasi ini menjadikan Tor bridge mampu membantu pengguna mengatasi pemblokiran DPI dengan efektif dan aman.
 
 ## Testing Plan
 

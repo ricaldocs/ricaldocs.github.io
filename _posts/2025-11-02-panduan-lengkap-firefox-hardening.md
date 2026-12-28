@@ -283,7 +283,7 @@ Path: Extensions & Themes → Find more add-ons → Search "Firefox Multi-Accoun
 > Pendekatan containerization membatasi dampak kebocoran data dan mencegah teknik cross-site tracking yang canggih.
 {: .prompt-info}
 
-Tentu, berikut adalah pembaruan untuk bagian 6.3 dengan gaya dokumentasi teknis profesional yang selaras dengan keseluruhan artikel Anda.
+Tentu, berikut adalah pembaruan untuk bagian 6.3 dengan gaya dokumentasi teknis profesional yang selaras dengan keseluruhan artikel.
 
 ---
 
@@ -306,7 +306,7 @@ Untuk mengaktifkan dan mengonfigurasi ECH, ubah preferensi berikut melalui antar
 | `network.dns.use_https_rr_as_altsvc`                       | `true`       | Diperlukan  | Mengizinkan Firefox menggunakan catatan sumber daya HTTPS (HTTPS RR) dari DNS, yang krusial untuk proses negosiasi ECH.                                                                                                                                |
 | `network.trr.mode`                                         | `3` atau `5` | Disesuaikan | Menentukan mode resolver TRR (Trusted Recursive Resolver). Atur ke `3` untuk memprioritaskan DoH tetapi fallback ke DNS sistem jika gagal. Atur ke `5` untuk menonaktifkan resolver DoH secara eksplisit jika menggunakan proxy lokal (mis., Pi-hole). |
 
-> Jika Anda menggunakan Pi-hole atau resolver DNS lokal serupa, atur `network.trr.mode` ke `5` untuk menonaktifkan DoH di Firefox. Hal ini mencegah Firefox mem-bypass resolver lokal Anda dan tetap memungkinkannya menerima konfigurasi ECH dari catatan DNS lokal jika disediakan, meskipun implementasi ini jarang. Tanpa koneksi DoH yang berfungsi, ECH tidak akan beroperasi. Evaluasi konfigurasi ini secara seksama terhadap model ancaman Anda.
+> Jika menggunakan Pi-hole atau resolver DNS lokal serupa, atur `network.trr.mode` ke `5` untuk menonaktifkan DoH di Firefox. Hal ini mencegah Firefox mem-bypass resolver lokal dan tetap memungkinkannya menerima konfigurasi ECH dari catatan DNS lokal jika disediakan, meskipun implementasi ini jarang. Tanpa koneksi DoH yang berfungsi, ECH tidak akan beroperasi. Evaluasi konfigurasi ini secara seksama terhadap model ancaman.
 {: .prompt-tip}
 
 Setelah menerapkan konfigurasi, lakukan verifikasi fungsionalitas ECH melalui endpoint pengujian berikut:

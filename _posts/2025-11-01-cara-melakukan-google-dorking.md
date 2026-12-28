@@ -1,6 +1,6 @@
 ---
 title: Cara Melakukan Google Dorking | Panduan Teknis untuk OSINT & Penilaian Kerentanan
-description: Pelajari sintaks pencarian spesifik untuk menemukan file konfigurasi, panel login, data sensitif, dan celah keamanan. Dilengkapi contoh kueri dan langkah mitigasi untuk melindungi aset digital Anda.
+description: Pelajari sintaks pencarian spesifik untuk menemukan file konfigurasi, panel login, data sensitif, dan celah keamanan. Dilengkapi contoh kueri dan langkah mitigasi untuk melindungi aset digital.
 categories: [Cybersecurity]
 tags: [information gathering, attacking]
 author: rical
@@ -12,7 +12,7 @@ last_modified_at: 2026-08-17
 
 ## 1. Latar Belakang Teknis
 
-Google Dorking adalah teknik eksploitasi terhadap indeksasi mesin pencari. Setiap halaman yang di-crawl oleh Googlebot akan diparsing dan disimpan dalam indeks terstruktur. Operator pencarian memungkinkan kita mengakses metadata dan konten spesifik dari indeks ini, tanpa harus mengakses server target secara langsung.
+Google Dorking adalah teknik eksploitasi terhadap indeksasi mesin pencari. Setiap halaman yang di-crawl oleh Googlebot akan diparsing dan disimpan dalam indeks terstruktur. Operator pencarian memungkinkan pengguna mengakses metadata dan konten spesifik dari indeks ini, tanpa harus mengakses server target secara langsung.
 
 Dorking adalah bagian dari fase reconnaissance pasif dalam siklus penetrasi testing. Informasi yang terkumpul bisa digunakan untuk:
 
@@ -124,7 +124,7 @@ inurl:viewerframe?mode= OR intitle:"Live View" -youtube
 
 ## 5. Skenario Penggunaan dalam Assessment Keamanan
 
-Anda dapat menggunakan dorking dalam beberapa tahap:
+Dapat menggunakan dorking dalam beberapa tahap:
 
 ### 5.1. Asset Discovery
 - Identifikasi subdomain, path tersembunyi, atau endpoint yang tidak terdokumentasi.
@@ -181,7 +181,7 @@ Berikut adalah pendekatan teknis untuk melindungi aset dari eksposur melalui Goo
 - Gunakan Content Security Policy (CSP) untuk membatasi sumber daya.
 
 ### 7.4. Pemantauan Proaktif
-- Lakukan dorking mandiri secara berkala dengan query khusus organisasi Anda.
+- Lakukan dorking mandiri secara berkala dengan query khusus organisasi.
 - Pantau pastebin dan GitHub untuk kemungkinan kebocoran kredensial.
 - Gunakan layanan Dark Web Monitoring jika diperlukan.
 
@@ -229,7 +229,7 @@ Google Dorking adalah alat reconnaissance yang sangat kuat, baik untuk red team 
 - Apa dampak dari eksposur tersebut.
 - Bagaimana mencegahnya secara sistemik.
 
-Gunakan dorking sebagai bagian dari continuous security assessment dan attack surface monitoring. Integrasikan temuan dari dorking ke dalam program vulnerability management Anda.
+Gunakan dorking sebagai bagian dari continuous security assessment dan attack surface monitoring. Integrasikan temuan dari dorking ke dalam program vulnerability management.
 
-> Google hanya mengindeks apa yang diizinkan oleh server dan kebijakan akses. Jika data Anda terindeks, itu berarti data tersebut secara teknis publik. Oleh karena itu, pendekatan defense-in-depth yang meliputi autentikasi, enkripsi, dan kebijakan indeksasi adalah kunci utama.
+> Google hanya mengindeks apa yang diizinkan oleh server dan kebijakan akses. Jika data terindeks, itu berarti data tersebut secara teknis publik. Oleh karena itu, pendekatan defense-in-depth yang meliputi autentikasi, enkripsi, dan kebijakan indeksasi adalah kunci utama.
 {: .prompt-info}

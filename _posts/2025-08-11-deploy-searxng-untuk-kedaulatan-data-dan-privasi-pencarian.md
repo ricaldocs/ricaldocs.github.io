@@ -1,6 +1,6 @@
 ---
 title: Deploy SearXNG untuk Kedaulatan Data dan Privasi Pencarian
-description: Tingkatkan privasi online Anda dengan memandu sendiri mesin pencari SearXNG menggunakan Podman. Panduan langkah demi langkah ini mencakup instalasi, dua metode deployment (dengan Caddy untuk pemula), manajemen kontainer, dan pembaruan sistem. Bebas dari pelacakan dan sensor.
+description: Tingkatkan privasi online dengan memandu sendiri mesin pencari SearXNG menggunakan Podman. Panduan langkah demi langkah ini mencakup instalasi, dua metode deployment (dengan Caddy untuk pemula), manajemen kontainer, dan pembaruan sistem. Bebas dari pelacakan dan sensor.
 categories: [Digital Independence, Search Engine]
 tags: [self-hosted, podman, searxng]
 author: rical
@@ -189,7 +189,7 @@ http://localhost:9516
 | No Cookies     | Tidak menggunakan tracking cookies                  |
 | HTTPS Support  | Mendukung HTTPS untuk komunikasi terenkripsi        |
 | Open Source    | Kode dapat diaudit publik                           |
-| Disconnect     | Query dilakukan dari server Anda, bukan dari client |
+| Disconnect | Query dilakukan dari server, bukan dari client |
 
 ## 7. Monitoring dan Maintenance
 

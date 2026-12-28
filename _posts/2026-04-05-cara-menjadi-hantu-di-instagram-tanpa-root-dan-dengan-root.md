@@ -7,7 +7,7 @@ author: rical
 last_modified_at: 2026-04-05
 ---
 
-Apakah Anda ingin membaca pesan Instagram tanpa ketahuan, menonton Story secara diam-diam, atau menghilangkan gangguan seperti iklan dan reel? Di dunia teknis, ini disebut **Ghost Mode**. Dokumentasi ini akan memandu Anda menjadi "hantu" di Instagram, baik dengan perangkat **non-root** (tanpa akses superuser) maupun **root** (dengan akses penuh). Panduan ini mengutamakan alur perintah yang presisi dan telah diuji fungsionalitasnya.
+Apakah ingin membaca pesan Instagram tanpa ketahuan, menonton Story secara diam-diam, atau menghilangkan gangguan seperti iklan dan reel? Di dunia teknis, ini disebut **Ghost Mode**. Dokumentasi ini akan memandu proses menjadi "hantu" di Instagram, baik dengan perangkat**non-root** (tanpa akses superuser) maupun **root** (dengan akses penuh). Panduan ini mengutamakan alur perintah yang presisi dan telah diuji fungsionalitasnya.
 
 ## Prasyarat Umum
 
@@ -88,7 +88,7 @@ Shizuku bertindak seperti "jembatan" administratif tanpa root. Pilih salah satu 
    - **Maka akan muncul popup hitam "InstaEclipse"**, ini pertanda modul berhasil aktif.
      ![alt text](../assets/img/posts/2026-04-05-cara-menjadi-hantu-di-instagram/Screenshot_20260405-120315_Instagram~2.webp)
 
-3. Anda sekarang bisa mengakses semua fitur ghost mode.
+3. Sekarang bisa mengakses semua fitur ghost mode.
 
 ## Fitur-Fitur InstaEclipse
 
@@ -97,7 +97,7 @@ Shizuku bertindak seperti "jembatan" administratif tanpa root. Pilih salah satu 
 | Fitur                            | Fungsi                                           |
 | -------------------------------- | ------------------------------------------------ |
 | **Hide Seen**                    | Mencegah status "Seen" pada DM                   |
-| **Hide Typing**                  | Tidak menampilkan "typing..." saat Anda mengetik |
+| **Hide Typing** | Tidak menampilkan "typing..." saat mengetik |
 | **Disable Screenshot Detection** | Bisa screenshot/view once tanpa notifikasi       |
 | **Hide View Once**               | Membuka foto/video view once tanpa terdeteksi    |
 | **Hide Story Seen**              | Menonton Story tanpa masuk ke daftar penonton    |
@@ -132,7 +132,7 @@ Shizuku bertindak seperti "jembatan" administratif tanpa root. Pilih salah satu 
 
 ## Bagian 2: Metode Root (Dengan Akses Root)
 
-Jika perangkat Anda sudah di-root (Magisk/KernelSU), prosesnya jauh lebih sederhana.
+Jika perangkat sudah di-root (Magisk/KernelSU), prosesnya jauh lebih sederhana.
 
 ### Prasyarat Root
 - **Magisk** atau **KernelSU** terinstal.
@@ -162,7 +162,7 @@ Jika perangkat Anda sudah di-root (Magisk/KernelSU), prosesnya jauh lebih sederh
 
 ## Kesimpulan
 
-Dengan mengikuti alur perintah teknis di atas, Anda berhasil mengubah Instagram standar menjadi versi **Ghost Mode** yang:
+Dengan mengikuti alur perintah teknis di atas, berhasil mengubah Instagram standar menjadi versi **Ghost Mode** yang:
 - Tidak meninggalkan jejak baca (seen/typing/story)
 - Bebas iklan dan gangguan
 - Dapat dikustomisasi sesuai kebutuhan privasi

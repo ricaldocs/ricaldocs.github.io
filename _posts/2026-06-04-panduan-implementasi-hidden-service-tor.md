@@ -121,7 +121,7 @@ HiddenServicePort 80 127.0.0.1:9511
 
 `HiddenServicePort 80` adalah port standar HTTP. Client Tor akan terhubung ke alamat `.onion` menggunakan port 80, lalu Tor akan meneruskan ke `127.0.0.1:9502` di server.
 
-Anda bisa menggunakan port lain (misal `HiddenServicePort 443` untuk HTTPS), tetapi client harus menentukan port secara eksplisit (contoh: `http://xxxx.onion:443/`).
+Bisa menggunakan port lain (misal `HiddenServicePort 443` untuk HTTPS), tetapi client harus menentukan port secara eksplisit (contoh: `http://xxxx.onion:443/`).
 
 Setiap direktori `HiddenServiceDir` akan menghasilkan hostname `.onion` yang unik dan independen. Ini ideal untuk menjalankan beberapa aplikasi terisolasi.
 
@@ -162,7 +162,7 @@ Output contoh:
 abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234.onion
 ```
 
-> Hostname ini unik dan tidak bisa diubah. Jika kehilangan direktori `/var/lib/tor/aplikasi_utama/` (termasuk file `hs_ed25519_secret_key`), Anda akan mendapatkan hostname baru yang berbeda dan semua tautan lama akan rusak.
+> Hostname ini unik dan tidak bisa diubah. Jika kehilangan direktori `/var/lib/tor/aplikasi_utama/` (termasuk file `hs_ed25519_secret_key`), akan diperoleh hostname baru yang berbeda dan semua tautan lama akan rusak.
 {: .prompt-info}
 
 ## Langkah 6: Troubleshooting - Izin Direktori
@@ -233,7 +233,7 @@ sudo tail -f /var/log/tor/log
 
 ## Kesimpulan
 
-Dengan ini, Anda telah berhasil mengkonfigurasi hidden service Tor yang berjalan di atas aplikasi web lokal. Prinsip yang sama dapat diterapkan untuk berbagai layanan - mulai dari server SSH (`HiddenServicePort 22 127.0.0.1:22`) hingga server database.
+Dengan ini, telah berhasil mengkonfigurasi hidden service Tor yang berjalan di atas aplikasi web lokal. Prinsip yang sama dapat diterapkan untuk berbagai layanan - mulai dari server SSH (`HiddenServicePort 22 127.0.0.1:22`) hingga server database.
 
 > Ingatlah selalu bahwa kekuatan teknologi ini terletak pada penggunaannya yang bertanggung jawab. Gunakan untuk melindungi privasi, bukan untuk menyembunyikan aktivitas ilegal.
 {: .prompt-warning}

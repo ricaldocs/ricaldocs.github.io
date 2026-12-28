@@ -8,7 +8,7 @@ author: rical
 last_modified_at: 2026-10-11
 ---
 
-> Pastikan Anda memiliki stack monitoring dan Wazuh agent yang berjalan:
+> Pastikan memiliki stack monitoring dan Wazuh agent yang berjalan:
 > 
 > 1. [Panduan Lengkap Deploy Monitoring Stack Self-Hosted dengan Podman, Prometheus, dan Grafana](https://docs.ricalnet.my.id/posts/panduan-lengkap-deploy-monitoring-stack-self-hosted-dengan-podman-prometheus-dan-grafana/)
 > 2. [Panduan Lengkap Instalasi dan Konfigurasi Wazuh](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-dan-konfigurasi-wazuh/)
@@ -286,7 +286,7 @@ Buka Dashboards → Wazuh → Vulnerabilities. Panel harus terisi dengan data ke
 
 ## 8. Hasil Akhir
 
-Setelah semua langkah selesai, Anda memiliki:
+Setelah semua langkah selesai, memiliki:
 
 | Kapabilitas | Sumber Data |
 |---|---|

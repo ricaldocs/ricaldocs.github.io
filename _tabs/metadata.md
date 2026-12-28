@@ -11,8 +11,8 @@ description: "Lihat dan hapus metadata EXIF, lokasi GPS, dan nama penulis dari f
 icon: fas fa-shield-halved
 order: 4
 faq:
-  - q: Apakah berkas saya diunggah ke server?
-    a: Tidak. Berkas dibaca dan dibersihkan di dalam browser pada perangkat Anda.
+  - q: Apakah berkas diunggah ke server?
+    a: Tidak. Berkas dibaca dan dibersihkan di dalam browser pada perangkat pengguna.
   - q: Apa itu metadata EXIF?
     a: EXIF adalah data tambahan pada foto, misalnya merek kamera, waktu pemotretan, dan lokasi GPS.
   - q: Bagaimana cara menghapus lokasi GPS dari foto?

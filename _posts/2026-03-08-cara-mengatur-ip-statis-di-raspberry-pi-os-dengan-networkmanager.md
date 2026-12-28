@@ -11,14 +11,14 @@ last_modified_at: 2026-06-01
 
 Sejak rilis Raspberry Pi OS Bookworm, sistem operasi resmi Raspberry Pi beralih menggunakan `NetworkManager` sebagai pengelola jaringan default, menggantikan `dhcpcd` yang digunakan di versi sebelumnya. Perubahan ini membawa fleksibilitas lebih dalam mengelola koneksi, termasuk pengaturan IP statis yang dapat dilakukan melalui baris perintah atau GUI.
 
-Artikel ini akan memandu Anda menetapkan IP statis pada Raspberry Pi menggunakan perintah `nmcli` (command-line tool dari NetworkManager). Metode ini berlaku untuk antarmuka ethernet (`eth0`) maupun WiFi (`wlan0`).
+Artikel ini akan memandu proses menetapkan IP statis pada Raspberry Pi menggunakan perintah `nmcli` (command-line tool dari NetworkManager). Metode ini berlaku untuk antarmuka ethernet (`eth0`) maupun WiFi (`wlan0`).
 
 ## Prasyarat
 
 - Raspberry Pi dengan Raspberry Pi OS Trixie (atau versi lebih baru) yang sudah terinstal.
 - Akses terminal (lokal atau SSH).
 - Hak akses superuser (`sudo`).
-- Mengetahui detail jaringan Anda:  
+- Mengetahui detail jaringan: 
   - IP address yang diinginkan (misal: `192.168.0.50`)  
   - Gateway/router (misal: `192.168.0.1`)  
   - DNS server (misal: `192.168.0.1` dan `9.9.9.9`)  
@@ -34,7 +34,7 @@ Pertama, identifikasi nama koneksi yang aktif atau akan dikonfigurasi. Gunakan p
 nmcli con show
 ```
 
-Output akan menampilkan daftar koneksi. Perhatikan kolom `NAME` – Anda akan memerlukan nama persis ini untuk langkah berikutnya.  
+Output akan menampilkan daftar koneksi. Perhatikan kolom `NAME` – akan memerlukan nama persis ini untuk langkah berikutnya. 
 Contoh output:
 ```
 NAME                UUID                                  TYPE      DEVICE
@@ -42,12 +42,12 @@ Wired connection 1  xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx  ethernet  eth0
 netplan-wlan0-SSID-WIFI-ANDA      xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx  wifi      wlan0
 ```
 
-> Nama koneksi bisa berbeda. Untuk ethernet biasanya "Wired connection 1", sedangkan WiFi menggunakan SSID jaringan Anda.
+> Nama koneksi bisa berbeda. Untuk ethernet biasanya "Wired connection 1", sedangkan WiFi menggunakan SSID jaringan.
 {: .prompt-info}
 
 ### 2. Set IP Statis untuk Ethernet
 
-Jika Anda ingin mengatur IP statis pada koneksi ethernet (misal: "Wired connection 1"), jalankan perintah berikut:
+Jika ingin mengatur IP statis pada koneksi ethernet (misal: "Wired connection 1"), jalankan perintah berikut:
 
 ```bash
 sudo nmcli con mod "Wired connection 1" \
@@ -59,13 +59,13 @@ sudo nmcli con mod "Wired connection 1" \
 
 Penjelasan parameter:
 - `ipv4.addresses` : Alamat IP yang diinginkan beserta subnet mask (`/24` = 255.255.255.0).
-- `ipv4.gateway` : Alamat gateway/router Anda.
+- `ipv4.gateway`: Alamat gateway/router.
 - `ipv4.dns` : Server DNS (bisa lebih dari satu, dipisah spasi).
 - `ipv4.method manual` : Mengubah metode dari DHCP (otomatis) menjadi manual (statis).
 
 ### 3. Set IP Statis untuk WiFi
 
-Untuk koneksi WiFi, ganti `"Wired connection 1"` dengan nama SSID jaringan Anda. Contoh:
+Untuk koneksi WiFi, ganti `"Wired connection 1"` dengan nama SSID jaringan. Contoh:
 
 ```bash
 sudo nmcli con mod "SSID-WIFI-ANDA" \
@@ -75,7 +75,7 @@ sudo nmcli con mod "SSID-WIFI-ANDA" \
   ipv4.method manual
 ```
 
-> Pastikan nama koneksi WiFi Anda ditulis persis seperti yang muncul di `nmcli con show`, termasuk tanda kutip jika mengandung spasi.
+> Pastikan nama koneksi WiFi ditulis persis seperti yang muncul di `nmcli con show`, termasuk tanda kutip jika mengandung spasi.
 {: .prompt-info}
 
 ### 4. Restart NetworkManager
@@ -98,7 +98,7 @@ Untuk memastikan IP statis telah berfungsi, lakukan pengecekan berikut:
 ip addr show
 ```
 
-Perhatikan antarmuka yang dikonfigurasi (misal `eth0` atau `wlan0`). Pastikan `inet` menampilkan IP yang Anda tetapkan.
+Perhatikan antarmuka yang dikonfigurasi (misal `eth0` atau `wlan0`). Pastikan `inet` menampilkan IP yang ditetapkan.
 
 ### Cek Tabel Routing
 
@@ -115,17 +115,17 @@ ping 9.9.9.9
 ping google.com
 ```
 
-Kedua perintah di atas menguji koneksi ke internet (IP dan DNS). Jika keduanya berhasil, konfigurasi Anda sudah benar.
+Kedua perintah di atas menguji koneksi ke internet (IP dan DNS). Jika keduanya berhasil, konfigurasi sudah benar.
 
 ## Tips Penting
 
-1. Pastikan IP statis yang Anda pilih berada di luar range DHCP router. Biasanya range DHCP dimulai dari `192.168.0.2` hingga `192.168.0.100` atau `192.168.0.200`. Gunakan IP di atas range tersebut, misal `192.168.0.50` (untuk `192.168.0.2`).
+1. Pastikan IP statis yang dipilih berada di luar range DHCP router. Biasanya range DHCP dimulai dari `192.168.0.2` hingga `192.168.0.100` atau `192.168.0.200`. Gunakan IP di atas range tersebut, misal `192.168.0.50` (untuk `192.168.0.2`).
 
-2. `/24` berarti subnet mask `255.255.255.0`. Jika jaringan Anda menggunakan subnet berbeda, sesuaikan angkanya (misal `/16` untuk `255.255.0.0`).
+2. `/24` berarti subnet mask `255.255.255.0`. Jika jaringan menggunakan subnet berbeda, sesuaikan angkanya (misal `/16` untuk `255.255.0.0`).
 
 3. Gantilah nilai berikut sesuai dengan konfigurasi jaringan lokal:
    - `192.168.0.50` → IP yang diinginkan
-   - `192.168.0.1` → Alamat gateway/router Anda
+   - `192.168.0.1` → Alamat gateway/router 
    - `192.168.0.1 9.9.9.9` → DNS server (bisa menggunakan DNS router atau publik)
 
 4. Jika suatu saat ingin kembali ke DHCP, jalankan:
@@ -134,10 +134,10 @@ Kedua perintah di atas menguji koneksi ke internet (IP dan DNS). Jika keduanya b
    sudo systemctl restart NetworkManager
    ```
 
-5. Jika Raspberry Pi Anda terhubung ke ethernet dan WiFi sekaligus, pastikan hanya satu antarmuka yang memiliki gateway default, atau atur metric routing untuk menghindari konflik.
+5. Jika Raspberry Pi terhubung ke ethernet dan WiFi sekaligus, pastikan hanya satu antarmuka yang memiliki gateway default, atau atur metric routing untuk menghindari konflik.
 
 ## Kesimpulan
 
-Dengan NetworkManager, pengaturan IP statis di Raspberry Pi OS menjadi lebih mudah dan terstruktur. Metode `nmcli` yang digunakan di atas memberikan kontrol penuh tanpa perlu mengedit file konfigurasi secara manual. Pastikan Anda selalu memverifikasi pengaturan dan menyesuaikan dengan topologi jaringan agar koneksi berjalan stabil.
+Dengan NetworkManager, pengaturan IP statis di Raspberry Pi OS menjadi lebih mudah dan terstruktur. Metode `nmcli` yang digunakan di atas memberikan kontrol penuh tanpa perlu mengedit file konfigurasi secara manual. Pastikan selalu memverifikasi pengaturan dan menyesuaikan dengan topologi jaringan agar koneksi berjalan stabil.
 
 Jika mengalami kendala, periksa kembali nama koneksi, parameter jaringan, atau restart NetworkManager. Selamat mencoba!

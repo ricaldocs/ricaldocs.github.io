@@ -9,7 +9,7 @@ last_modified_at: 2026-10-28
 
 ## 1. Buat Scope Mapping di Authentik
 
-Scope mapping mendefinisikan klaim (claims) tambahan yang dikirim IdP ke aplikasi klien. Technitium membutuhkan informasi peran (role) pengguna untuk memetakan ke grup lokal, sehingga kita perlu menyuntikkan klaim `roles` ke dalam scope `profile`.
+Scope mapping mendefinisikan klaim (claims) tambahan yang dikirim IdP ke aplikasi klien. Technitium membutuhkan informasi peran (role) pengguna untuk memetakan ke grup lokal, sehingga perlu menyuntikkan klaim `roles` ke dalam scope `profile`.
 
 Langkah:
 
@@ -118,7 +118,7 @@ Mengapa langkah ini penting? Parameter `Issuer` menjadi acuan discovery endpoint
 2. Pilih Login with OpenID Connect.
    ![alt text](<../assets/img/posts/2026-10-28-panduan-integrasi-technitium-dns-dengan-authentik/Screenshot From 2026-10-28 23-27-58.webp>)
 
-3. Anda akan diarahkan ke Authentik untuk autentikasi, kemudian kembali ke Technitium.
+3. Akan diarahkan ke Authentik untuk autentikasi, kemudian kembali ke Technitium.
 4. Pastikan pengguna dengan entitlement `Technitium Admins` mendapatkan grup lokal yang benar.
 
 Dengan konfigurasi ini, Technitium DNS menggunakan Authentik sebagai IdP tunggal, sementara otorisasi peran dikelola secara terpusat melalui entitlement, memisahkan autentikasi dari otorisasi dan menyederhanakan manajemen akses.

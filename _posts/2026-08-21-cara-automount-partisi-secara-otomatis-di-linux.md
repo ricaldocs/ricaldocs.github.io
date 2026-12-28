@@ -9,9 +9,9 @@ last_modified_at: 2026-08-21
 
 ## Mengapa Perlu Automount?
 
-Sistem operasi Linux memperlakukan perangkat penyimpanan (hard disk, SSD, USB) sebagai file blok, bukan sebagai drive letter seperti di Windows. Agar dapat mengakses data di dalam partisi, kita harus melakukan mount, proses menghubungkan perangkat blok ke direktori tertentu (mount point) di pohon sistem file.
+Sistem operasi Linux memperlakukan perangkat penyimpanan (hard disk, SSD, USB) sebagai file blok, bukan sebagai drive letter seperti di Windows. Agar dapat mengakses data di dalam partisi, harus melakukan mount, proses menghubungkan perangkat blok ke direktori tertentu (mount point) di pohon sistem file.
 
-Mount secara manual dengan perintah `mount /dev/sda1 /media/data` memang efektif, tetapi hanya bertahan hingga sistem di-reboot. Untuk kebutuhan server, Raspberry Pi, atau PC yang selalu menggunakan partisi data tertentu, kita memerlukan automount agar partisi terpasang secara otomatis saat boot.
+Mount secara manual dengan perintah `mount /dev/sda1 /media/data` memang efektif, tetapi hanya bertahan hingga sistem di-reboot. Untuk kebutuhan server, Raspberry Pi, atau PC yang selalu menggunakan partisi data tertentu, memerlukan automount agar partisi terpasang secara otomatis saat boot.
 
 File `/etc/fstab` (File System Table) adalah konfigurasi inti yang mengatur mount otomatis. Artikel ini akan membahas secara teknis langkah demi langkah, disertai penjelasan "mengapa" setiap perintah dilakukan.
 
@@ -19,7 +19,7 @@ File `/etc/fstab` (File System Table) adalah konfigurasi inti yang mengatur moun
 
 Sebelum praktik, pahami dua konsep penting:
 
-1. Nama perangkat seperti `/dev/sda1` bisa berubah tergantung urutan koneksi (misal jika colok USB lain, `sda` bisa jadi `sdb`). Oleh karena itu, kita tidak boleh menggunakan nama perangkat secara langsung di fstab.
+1. Nama perangkat seperti `/dev/sda1` bisa berubah tergantung urutan koneksi (misal jika colok USB lain, `sda` bisa jadi `sdb`). Oleh karena itu, tidak boleh menggunakan nama perangkat secara langsung di fstab.
 2. Setiap partisi memiliki UUID unik yang bersifat tetap. Menggunakan UUID menjamin mount point selalu terhubung ke partisi yang benar, tidak peduli bagaimana kernel menamai perangkatnya.
 
 ## Langkah 1: Mendapatkan UUID Partisi
@@ -84,7 +84,7 @@ Anatomi entri fstab (6 kolom):
 ### Penjelasan Mendetail Setiap Kolom:
 
 #### Kolom 1 – Identifikasi Perangkat
-Kita gunakan `UUID=...` bukan `/dev/sda1`. Alternatif lain adalah `LABEL=...` jika partisi memiliki label. Namun UUID lebih unik dan tidak ambigu.
+Gunakan `UUID=...` bukan `/dev/sda1`. Alternatif lain adalah `LABEL=...` jika partisi memiliki label. Namun UUID lebih unik dan tidak ambigu.
 
 #### Kolom 2 – Mount Point
 Direktori absolut tempat partisi akan diakses. Pastikan direktori ini memiliki izin yang sesuai agar pengguna bisa membaca/menulis.
@@ -95,7 +95,7 @@ Direktori absolut tempat partisi akan diakses. Pastikan direktori ini memiliki i
 #### Kolom 4 – Opsi Mount (Paling Kritis)
 `defaults` berarti: `rw, suid, dev, exec, auto, nouser, async`.
 
-Kita tambahkan `nofail` (dipisahkan koma) yang sangat penting:
+Tambahkan `nofail` (dipisahkan koma) yang sangat penting:
 - `defaults,no fail`: Jika partisi tidak ditemukan (misal USB dicabut), sistem tetap bisa boot tanpa error. Tanpa `nofail`, booting akan berhenti di emergency mode jika partisi hilang.
 
 Opsi lain yang sering digunakan:
@@ -111,11 +111,11 @@ Opsi lain yang sering digunakan:
 - `1` = root filesystem (prioritas tertinggi)
 - `2` = filesystem lain yang diperiksa setelah root
 
-Kita gunakan `2` karena ini adalah partisi non-root. Jika kita menggunakan `0`, fsck tidak akan memeriksa partisi ini, yang bisa berisiko jika sistem file rusak.
+Gunakan `2` karena ini adalah partisi non-root. Jika menggunakan `0`, fsck tidak akan memeriksa partisi ini, yang bisa berisiko jika sistem file rusak.
 
 ## Langkah 4: Menerapkan Konfigurasi (Mount -a)
 
-Setelah menyimpan perubahan di fstab, kita bisa menguji tanpa reboot:
+Setelah menyimpan perubahan di fstab, bisa menguji tanpa reboot:
 
 ```bash
 sudo mount -a
@@ -123,7 +123,7 @@ sudo mount -a
 
 Perintah `mount -a` membaca semua entri di fstab dan melakukan mount yang belum terpasang.
 
-Mengapa harus menjalankan ini? Untuk memastikan tidak ada kesalahan sintaks atau konfigurasi sebelum di-reboot. Jika ada error, perintah akan memberikan pesan jelas, sehingga kita bisa memperbaiki sebelum reboot.
+Mengapa harus menjalankan ini? Untuk memastikan tidak ada kesalahan sintaks atau konfigurasi sebelum di-reboot. Jika ada error, perintah akan memberikan pesan jelas, sehingga bisa memperbaiki sebelum reboot.
 
 ## Langkah 5: Verifikasi Mount Berhasil
 
@@ -189,6 +189,6 @@ Mengapa `defaults` mencakup `auto`? Karena `auto` memungkinkan mount saat boot d
 
 ## Kesimpulan
 
-Mengkonfigurasi automount melalui `/etc/fstab` adalah fondasi administrasi penyimpanan di Linux. Dengan memahami setiap kolom dan opsi, Anda dapat mengelola partisi internal maupun eksternal secara andal. Langkah kunci: dapatkan UUID dengan `blkid`, buat mount point, tambahkan entri fstab dengan opsi yang tepat, lalu uji dengan `mount -a` sebelum reboot. Pendekatan ini menjamin ketersediaan data dan menghindari kegagalan boot.
+Mengkonfigurasi automount melalui `/etc/fstab` adalah fondasi administrasi penyimpanan di Linux. Dengan memahami setiap kolom dan opsi, dapat mengelola partisi internal maupun eksternal secara andal. Langkah kunci: dapatkan UUID dengan `blkid`, buat mount point, tambahkan entri fstab dengan opsi yang tepat, lalu uji dengan `mount -a` sebelum reboot. Pendekatan ini menjamin ketersediaan data dan menghindari kegagalan boot.
 
-Dengan panduan ini, Anda tidak hanya mengikuti perintah, tetapi juga mengerti alasan di baliknya, kemampuan yang membedakan administrator sistem yang kompeten.
+Dengan panduan ini, tidak hanya mengikuti perintah, tetapi juga mengerti alasan di baliknya, kemampuan yang membedakan administrator sistem yang kompeten.

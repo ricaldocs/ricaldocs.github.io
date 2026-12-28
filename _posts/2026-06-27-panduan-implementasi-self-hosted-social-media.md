@@ -293,4 +293,4 @@ docker compose logs -f
 
 Instalasi Mastodon dengan Docker Compose memberikan fleksibilitas dan kemudahan dalam deployment self-hosted social media.
 
-Selamat, Anda sekarang memiliki platform social media yang terdesentralisasi dan berada di bawah kendali penuh Anda! 🐘
+Selamat, sekarang memiliki platform social media yang terdesentralisasi dan berada di bawah kendali penuh! 🐘

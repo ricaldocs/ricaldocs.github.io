@@ -9,7 +9,7 @@ last_modified_at: 2026-06-01
 
 ## Pendahuluan
 
-Oracle Cloud Infrastructure (OCI) menyediakan layanan komputasi elastis yang memungkinkan pengguna untuk menyebarkan dan mengelola server virtual. Tutorial ini akan memandu Anda dalam membuat Virtual Cloud Network (VCN) dan compute instance, kemudian mengonfigurasi web server Apache di lingkungan OCI.
+Oracle Cloud Infrastructure (OCI) menyediakan layanan komputasi elastis yang memungkinkan pengguna untuk menyebarkan dan mengelola server virtual. Tutorial ini akan memandu proses dalam membuat Virtual Cloud Network (VCN) dan compute instance, kemudian mengonfigurasi web server Apache di lingkungan OCI.
 
 **Tujuan Pembelajaran:**
 - Memahami konsep Virtual Cloud Network (VCN) di OCI
@@ -53,7 +53,7 @@ Opsi ini secara otomatis akan mengonfigurasi:
 ### 1.3 Konfigurasi Informasi Dasar VCN
 
 Isi informasi dasar VCN yang meliputi:
-- **Nama VCN**: Identifikasi unik untuk VCN Anda
+- **Nama VCN**: Identifikasi unik untuk VCN 
 - **CIDR Block**: Rentang alamat IP untuk VCN (contoh: 10.0.0.0/16)
 
 ![](../assets/img/posts/cloud/oracle/compute/basic-information.webp)
@@ -66,7 +66,7 @@ Isi informasi dasar VCN yang meliputi:
 
 ### 1.4 Konfigurasi Public dan Private Subnet
 
-Konfigurasikan subnet publik dan privat sesuai kebutuhan arsitektur jaringan Anda.
+Konfigurasikan subnet publik dan privat sesuai kebutuhan arsitektur jaringan.
 
 ![](../assets/img/posts/cloud/oracle/compute/configure-public-dan-private-subnet.webp)
 
@@ -240,7 +240,7 @@ ssh -i ssh-key.key opc@168.110.208.247
 **Penjelasan:**
 - Perintah `chmod 400` mengatur permission file private key menjadi read-only untuk owner
 - User default untuk Oracle Linux adalah `opc`
-- Ganti IP address dengan public IP instance Anda
+- Ganti IP address dengan public IP instance 
 - Untuk Windows, gunakan Putty atau Windows SSH client
 
 **Troubleshooting Koneksi:**
@@ -389,7 +389,7 @@ Konfigurasikan aturan inbound dengan parameter berikut:
 
 ## 5. Verifikasi Web Server
 
-Akses web server melalui browser dengan mengunjungi `http://Public-IPAddress` (ganti dengan alamat IP instance Anda).
+Akses web server melalui browser dengan mengunjungi `http://Public-IPAddress` (ganti dengan alamat IP instance).
 
 ![](../assets/img/posts/cloud/oracle/compute/web-server-running.webp)
 
@@ -462,4 +462,4 @@ Untuk konfigurasi lanjutan, pertimbangkan:
    - Configure swap space if needed
    - Regular system updates: `sudo yum update`
 
-Dengan mengikuti panduan ini, Anda seharusnya dapat berhasil membuat dan mengonfigurasi web server Apache yang berjalan di Oracle Cloud Infrastructure.
+Dengan mengikuti panduan ini, seharusnya dapat berhasil membuat dan mengonfigurasi web server Apache yang berjalan di Oracle Cloud Infrastructure.

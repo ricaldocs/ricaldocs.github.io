@@ -27,7 +27,7 @@ Langkah pertama adalah membuka konsol manajemen AWS dan menavigasi ke layanan EC
 
 ### 2. Konfigurasi Dasar: Penamaan dan Sistem Operasi
 
-Pada langkah ini, berikan **Name and Tags** yang deskriptif untuk isntance guna memudahkan identifikasi dan manajemen. Selanjutnya, pilih **Amazon Machine Image (AMI)** yang diinginkan. Untuk panduan ini, AMI berbasis **Ubuntu Server** digunakan. Pemilihan AMI menentukan sistem operasi dan konfigurasi perangkat lunak awal untuk instance Anda.
+Pada langkah ini, berikan **Name and Tags** yang deskriptif untuk isntance guna memudahkan identifikasi dan manajemen. Selanjutnya, pilih **Amazon Machine Image (AMI)** yang diinginkan. Untuk panduan ini, AMI berbasis **Ubuntu Server** digunakan. Pemilihan AMI menentukan sistem operasi dan konfigurasi perangkat lunak awal untuk instance.
 
 ![Konfigurasi Nama dan OS](../assets/img/posts/cloud/membuat-instance-amazon-ec2-dengan-user-data-untuk-mengotomatisasi-penyiapan-server/setup-name-and-os.webp)
 *Gambar 3: Langkah konfigurasi untuk memberikan nama dan memilih Amazon Machine Image (AMI).*

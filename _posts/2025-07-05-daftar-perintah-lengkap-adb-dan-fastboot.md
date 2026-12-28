@@ -180,7 +180,7 @@ Keselamatan Operasi:
 
 ### Prasyarat Teknis
 
-Sebelum memulai, pastikan lingkungan kerja Anda memenuhi kriteria berikut:
+Sebelum memulai, pastikan lingkungan kerja memenuhi kriteria berikut:
 - Perangkat Android dalam mode TWRP Recovery
 - Koneksi USB aktif antara device dan Kali Linux
 - File kunci ADB asli dari Kali Linux (`adbkey` dan `adbkey.pub`)

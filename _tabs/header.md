@@ -12,8 +12,8 @@ faq:
     a: Di Gmail, buka email lalu pilih menu Tampilkan yang asli. Di Outlook web, buka detail pesan. Di Thunderbird, pilih Lihat sumber.
   - q: Apakah lulus SPF, DKIM, dan DMARC berarti email aman?
     a: Tidak. Penipu bisa mengirim dari domain miliknya sendiri yang lulus semua pemeriksaan. Periksa juga domain pengirim dan tautannya.
-  - q: Apakah header saya diunggah?
-    a: Tidak. Header diproses di dalam browser pada perangkat Anda.
+  - q: Apakah header diunggah?
+    a: Tidak. Header diproses di dalam browser pada perangkat pengguna.
 ---
 ## Cara memeriksa email mencurigakan
 

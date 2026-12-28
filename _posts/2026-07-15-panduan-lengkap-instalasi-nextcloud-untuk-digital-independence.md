@@ -19,7 +19,7 @@ Nextcloud adalah platform kolaborasi file dan komunikasi open-source yang member
 | --------------- | -------------------------------------------------------------------- |
 | Keamanan        | Podman mendukung rootless containers, mengurangi attack surface      |
 | Kinerja         | Redis caching meningkatkan throughput hingga 300% untuk operasi baca |
-| Kedaulatan Data | Data tetap di infrastruktur Anda, tidak ada pihak ketiga             |
+| Kedaulatan Data | Data tetap di infrastruktur, tidak ada pihak ketiga |
 | Skalabilitas    | Arsitektur container memungkinkan horizontal scaling                 |
 | Biaya           | Eliminasi biaya berlangganan cloud komersial                         |
 
@@ -280,7 +280,7 @@ EOF"
 >    ```
 {: .prompt-tip}
 
-> Jangan hapus file `apcu.config.php` jika Anda menginginkan performa optimal! File ini sengaja dibuat untuk mengaktifkan APCu sebagai local cache. Hapus hanya jika Anda benar-benar ingin menggunakan Redis untuk semua (kurang optimal).
+> Jangan hapus file `apcu.config.php` jika menginginkan performa optimal! File ini sengaja dibuat untuk mengaktifkan APCu sebagai local cache. Hapus hanya jika benar-benar ingin menggunakan Redis untuk semua (kurang optimal).
 {: .prompt-warning}
 
 ### Testing Redis Connectivity
@@ -304,10 +304,10 @@ echo '✅ Redis connected: ' . \$redis->ping();
 
 ## Kesimpulan
 
-Instalasi Nextcloud dengan Podman dan Redis menggunakan pendekatan Digital Independence memberikan Anda:
+Instalasi Nextcloud dengan Podman dan Redis menggunakan pendekatan Digital Independence memberikan:
 
 ### 1. Infrastruktur Cloud Pribadi
-- Data tetap di infrastruktur Anda, kendali penuh
+- Data tetap di infrastruktur, kendali penuh
 - Tidak ada biaya berlangganan bulanan
 - Privasi data terjamin
 
@@ -328,7 +328,7 @@ Instalasi Nextcloud dengan Podman dan Redis menggunakan pendekatan Digital Indep
 - Secret management dengan `.env`
 - Regular updates via `dipen update`
 
-Dengan menyelesaikan panduan ini, Anda telah membangun fondasi Digital Independence yang kokoh. Sebuah langkah penting menuju kedaulatan data di era digital.
+Dengan menyelesaikan panduan ini, telah membangun fondasi Digital Independence yang kokoh. Sebuah langkah penting menuju kedaulatan data di era digital.
 
 ## Referensi dan Sumber Daya Tambahan
 

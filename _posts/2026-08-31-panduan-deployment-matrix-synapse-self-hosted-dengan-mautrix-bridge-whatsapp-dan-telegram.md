@@ -12,44 +12,44 @@ image:
 
 ## Membangun Infrastruktur Komunikasi Terdesentralisasi dan Mengapa Ini Penting
 
-Komunikasi kita seringkali bergantung pada platform terpusat yang mengontrol data, metadata, dan akses kita. WhatsApp, Telegram, dan platform pesan lainnya memiliki kebijakan privasi yang berubah-ubah dan akses terbatas terhadap data kita. Panduan ini membangun fondasi untuk kemandirian digital, yaitu kemampuan untuk memiliki dan mengontrol infrastruktur komunikasi Anda sendiri.
+Komunikasi seringkali bergantung pada platform terpusat yang mengontrol data, metadata, dan akses. WhatsApp, Telegram, dan platform pesan lainnya memiliki kebijakan privasi yang berubah-ubah dan akses terbatas terhadap data. Panduan ini membangun fondasi untuk kemandirian digital, yaitu kemampuan untuk memiliki dan mengontrol infrastruktur komunikasi sendiri.
 
-### Apa yang Akan Anda Capai?
+### Apa yang Akan Dicapai?
 
-Dengan menyelesaikan panduan ini, Anda akan memiliki:
+Dengan menyelesaikan panduan ini, akan memiliki:
 
-1. Matrix Synapse Homeserver untuk server komunikasi yang sepenuhnya di bawah kendali Anda, dengan federasi ke jaringan Matrix global
-2. Mautrix Bridges sebagai jembatan yang menghubungkan server Anda ke WhatsApp dan Telegram, memungkinkan Anda mengakses kedua platform dari satu antarmuka
-3. Element Web untuk antarmuka pengguna yang elegan untuk mengakses semua komunikasi Anda
+1. Matrix Synapse Homeserver untuk server komunikasi yang sepenuhnya di bawah kendali, dengan federasi ke jaringan Matrix global
+2. Mautrix Bridges sebagai jembatan yang menghubungkan server ke WhatsApp dan Telegram, memungkinkan pengguna mengakses kedua platform dari satu antarmuka
+3. Element Web untuk antarmuka pengguna yang elegan untuk mengakses semua komunikasi 
 
 ### Arsitektur yang Dibangun
 
 ![alt text](../assets/img/posts/2025-09-14-cara-instal-matrix-synapse-dengan-docker-untuk-komunikasi-yang-aman-dan-privat/matrix.webp)
 
-Bayangkan Anda membangun rumah komunikasi digital:
+Bayangkan membangun rumah komunikasi digital:
 
 - Synapse adalah "ruang keluarga" utama tempat semua percakapan terjadi dan data disimpan
 - PostgreSQL adalah "lemari arsip" yang menyimpan semua riwayat percakapan dengan aman
 - Mautrix Bridges adalah "pintu penghubung" ke lingkungan tetangga (WhatsApp dan Telegram)
-- Element Web adalah "jendela" tempat Anda melihat dan berinteraksi dengan semua yang terjadi
+- Element Web adalah "jendela" tempat melihat dan berinteraksi dengan semua yang terjadi
 
 ### Untuk Siapa Panduan Ini?
 
 Panduan ini dirancang untuk dua kelompok audiens:
 
 Untuk Newbie (Pemula):
-- Anda akan memahami konsep dasar komunikasi terdesentralisasi
+- Akan memahami konsep dasar komunikasi terdesentralisasi
 - Setiap perintah dijelaskan dengan analogi dan alasan di baliknya
-- Anda akan belajar tidak hanya bagaimana tetapi mengapa setiap langkah dilakukan
+- Akan belajar tidak hanya bagaimana tetapi mengapa setiap langkah dilakukan
 
 Untuk Profesional (SysAdmin/DevOps):
-- Anda mendapatkan arsitektur production-grade dengan konfigurasi yang dapat disesuaikan
+- Akan diperoleh arsitektur production-grade dengan konfigurasi yang dapat disesuaikan
 - Penjelasan teknis mendalam tentang parameter dan optimasi
 - Struktur yang siap untuk ditingkatkan ke deployment produksi dengan domain dan TLS
 
 ### Prasyarat Sistem
 
-Sebelum memulai, pastikan Anda memiliki:
+Sebelum memulai, pastikan memiliki:
 
 | Komponen | Minimum                 | Rekomendasi                       |
 | -------- | ----------------------- | --------------------------------- |
@@ -122,7 +122,7 @@ Sebelum memulai, pastikan Anda memiliki:
 
 ### Setelah Panduan Selesai
 
-Anda akan memiliki:
+Akan memiliki:
 - [x] Homeserver Matrix yang berjalan dengan database PostgreSQL
 - [x] Akses admin untuk mengelola pengguna dan ruang
 - [x] WhatsApp terintegrasi - semua chat WhatsApp di satu tempat
@@ -133,13 +133,13 @@ Anda akan memiliki:
 
 Panduan ini dibangun di atas tiga pilar:
 
-1. Kemandirian Digital - Anda memiliki kendali penuh atas data dan komunikasi Anda
-2. Privasi by Design - Tidak ada pihak ketiga yang dapat mengakses percakapan Anda
+1. Kemandirian Digital - memiliki kendali penuh atas data dan komunikasi 
+2. Privasi by Design - Tidak ada pihak ketiga yang dapat mengakses percakapan 
 3. Interoperabilitas - Terhubung dengan platform lain tanpa kehilangan kendali
 
-Setelah selesai, Anda akan memiliki platform komunikasi yang dapat dikembangkan lebih lanjut dengan menambahkan bridge untuk Signal, IRC, Discord, atau mengintegrasikan dengan sistem otomatisasi dan bot. Yang terpenting, Anda memulai perjalanan menuju kemandirian digital yang sesungguhnya.
+Setelah selesai, akan memiliki platform komunikasi yang dapat dikembangkan lebih lanjut dengan menambahkan bridge untuk Signal, IRC, Discord, atau mengintegrasikan dengan sistem otomatisasi dan bot. Yang terpenting, memulai perjalanan menuju kemandirian digital yang sesungguhnya.
 
-Sekarang, mari kita mulai membangun! 🚀
+Sekarang, mari mulai membangun! 🚀
 
 ## Mulai Deployment
 

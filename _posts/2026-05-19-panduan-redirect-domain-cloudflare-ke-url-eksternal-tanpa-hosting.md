@@ -13,7 +13,7 @@ Dokumentasi ini menjelaskan prosedur teknis untuk mengonfigurasi pengalihan (red
 
 Sebelum memulai proses konfigurasi, pastikan seluruh kondisi berikut telah terpenuhi:
 
-- Domain telah ditambahkan ke dalam akun Cloudflare Anda.
+- Domain telah ditambahkan ke dalam akun Cloudflare.
 - DNS dikelola sepenuhnya oleh Cloudflare: nameserver domain telah diarahkan ke Cloudflare dan berstatus aktif.
 - Domain tidak memiliki website atau hosting aktif; domain ini secara eksklusif difungsikan sebagai pengalih (redirect).
 

@@ -1,7 +1,7 @@
 ---
 render_with_liquid: false
 title: "Cara Install Homarr: Dashboard Server Modern dan Rapi"
-description: Panduan lengkap instalasi Homarr menggunakan Podman. Homarr adalah dashboard sederhana namun powerful untuk mengelola layanan server Anda dengan tampilan yang terorganisir.
+description: Panduan lengkap instalasi Homarr menggunakan Podman. Homarr adalah dashboard sederhana namun powerful untuk mengelola layanan server dengan tampilan yang terorganisir.
 categories: [Digital Independence, Dashboard]
 tags: [self-hosted, podman, homarr]
 author: rical
@@ -12,7 +12,7 @@ last_modified_at: 2026-10-11
 
 ### Konsep Dasar
 
-Homarr adalah dashboard server modern yang menyediakan antarmuka terpusat untuk mengelola dan memantau semua layanan self-hosted Anda. Bayangkan Homarr sebagai "halaman beranda" untuk infrastruktur digital Anda.
+Homarr adalah dashboard server modern yang menyediakan antarmuka terpusat untuk mengelola dan memantau semua layanan self-hosted. Bayangkan Homarr sebagai "halaman beranda" untuk infrastruktur digital.
 
 ```
 ┌────────────────────────────────────────────────────────┐

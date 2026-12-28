@@ -11,7 +11,7 @@ last_modified_at: 2026-10-11
 
 ### Konsep Dasar
 
-Jellyfin adalah media server open-source yang memungkinkan Anda mengorganisir, mengelola, dan melakukan streaming koleksi media (film, musik, foto) ke berbagai perangkat. Sebagai alternatif gratis untuk Plex dan Emby, Jellyfin memberikan kendali penuh atas data dan infrastruktur Anda.
+Jellyfin adalah media server open-source yang memungkinkan pengguna mengorganisir, mengelola, dan melakukan streaming koleksi media (film, musik, foto) ke berbagai perangkat. Sebagai alternatif gratis untuk Plex dan Emby, Jellyfin memberikan kendali penuh atas data dan infrastruktur.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -197,7 +197,7 @@ dipen update jellyfin
 
 | Manfaat          | Penjelasan                              |
 | ---------------- | --------------------------------------- |
-| Kendali Penuh    | Semua data media di server Anda         |
+| Kendali Penuh | Semua data media di server |
 | Gratis Selamanya | Tidak ada biaya langganan               |
 | Multi-Device     | Akses dari smartphone, TV, laptop, dll. |
 | Transcoding      | Play file di perangkat apa pun          |

@@ -27,7 +27,7 @@ Aktifkan modul SSL dengan menggunakan perintah berikut:
 sudo a2enmod ssl
 ```
 
-Buat direktori untuk sertifikat. Sebagai contoh, kita akan menerapkannya di Nextcloud:
+Buat direktori untuk sertifikat. Sebagai contoh, akan menerapkannya di Nextcloud:
 ```bash
 sudo mkdir /etc/ssl/nextcloud
 ```
@@ -40,7 +40,7 @@ sudo openssl req -x509 -nodes -days 365 -newkey rsa:4096 -keyout /etc/ssl/nextcl
 Perintah di atas akan membuat file `nextcloud.key` dan `nextcloud.crt` di dalam direktori `/etc/ssl/nextcloud`.
 
 Penjelasan parameter:
-- `-x509` menunjukkan bahwa kita ingin membuat sertifikat self-signed, bukan Certificate Signing Request (CSR).
+- `-x509` menunjukkan bahwa ingin membuat sertifikat self-signed, bukan Certificate Signing Request (CSR).
 - `-nodes` menunjukkan bahwa private key tidak akan diproteksi dengan password.
 - `-days 365` menentukan masa berlaku sertifikat selama 365 hari.
 - `-newkey rsa:4096` membuat pasangan kunci baru dengan algoritma RSA dan panjang kunci 4096-bit.

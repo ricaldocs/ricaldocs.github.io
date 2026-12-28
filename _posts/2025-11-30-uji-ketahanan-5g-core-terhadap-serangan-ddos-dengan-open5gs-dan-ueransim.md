@@ -9,7 +9,7 @@ last_modified_at: 2026-08-13
 
 ## Prasyarat Wajib
 
-Sebelum melanjutkan panduan ini, Anda HARUS sudah menyelesaikan instalasi dan konfigurasi jaringan 5G SA dasar dari artikel sebelumnya:
+Sebelum melanjutkan panduan ini, HARUS sudah menyelesaikan instalasi dan konfigurasi jaringan 5G SA dasar dari artikel sebelumnya:
 
 👉 [Panduan Membangun 5G Core Sendiri Menggunakan Open5GS dan UERANSIM](https://docs.ricalnet.my.id/posts/panduan-membangun-5g-core-sendiri-menggunakan-open5gs-dan-ueransim/)
 
@@ -39,7 +39,7 @@ Sebelum simulasi beban tinggi, tambahkan 10 subscriber melalui WebUI Open5GS. Ta
 
 ![Antarmuka WebUI Open5GS untuk Management Subscriber](../assets/img/posts/open5gs/ddos/webui.webp)
 
-Mengapa harus 10 subscriber? Setiap UE butuh data autentikasi (IMSI, K, OPc) yang valid. Untuk simulasi 100 UE, Anda perlu 100 subscriber. Bisa di-generate massal melalui WebUI atau API.
+Mengapa harus 10 subscriber? Setiap UE butuh data autentikasi (IMSI, K, OPc) yang valid. Untuk simulasi 100 UE, perlu 100 subscriber. Bisa di-generate massal melalui WebUI atau API.
 
 ### Inisialisasi Komponen Jaringan
 
@@ -109,7 +109,7 @@ Pantau CPU, memory, dan load system:
 htop
 ```
 
-DDoS menyerang resource. htop menunjukkan real-time CPU usage, memory consumption, dan load average. Saat serangan, Anda akan melihat lonjakan drastis.
+DDoS menyerang resource. htop menunjukkan real-time CPU usage, memory consumption, dan load average. Saat serangan, akan terlihat lonjakan drastis.
 
 ## Simulasi Beban Tinggi dengan Multiple UE
 
@@ -368,7 +368,7 @@ Mengapa SQN resynchronization menjadi masalah? Setiap UE baru memicu resynchroni
 
 ## Kesimpulan
 
-Apa yang kita pelajari?
+Apa yang dipelajari?
 1. AMF adalah single point of failure di 5G core. Jika AMF crash, seluruh jaringan tidak bisa melayani UE baru.
 2. SQN resynchronization adalah mekanisme yang bisa dieksploitasi: setiap UE baru memicu proses kriptografi berat.
 3. Kapasitas AMF terbatas dan crash terjadi jauh sebelum batas teoritis karena memory leak dan overhead protokol.
@@ -381,5 +381,5 @@ Apa yang harus dilakukan di production?
 - Monitoring real-time dengan threshold alert
 - Lakukan stress testing rutin untuk mengetahui kapasitas sebenarnya
 
-> Jaringan 5G adalah infrastruktur kritis. Jika tidak diuji ketahanannya, penyerang akan menemukan lubangnya dulu. Lakukan stress testing sekarang, sebelum mereka melakukannya untuk Anda.
+> Jaringan 5G adalah infrastruktur kritis. Jika tidak diuji ketahanannya, penyerang akan menemukan lubangnya dulu. Lakukan stress testing sekarang, sebelum mereka melakukannya lebih dulu.
 {: .prompt-tip}

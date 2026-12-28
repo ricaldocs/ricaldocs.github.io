@@ -9,7 +9,7 @@ last_modified_at: 2026-06-01
 
 ## Pendahuluan
 
-Remote desktop ke Raspberry Pi memungkinkan Anda mengontrol antarmuka grafis dari jarak jauh. Kombinasi **WayVNC** (VNC server) dan **SSH tunneling** memberikan solusi yang aman untuk akses remote melalui jaringan. Artikel ini akan memandu Anda melalui konfigurasi lengkap dari server hingga client.
+Remote desktop ke Raspberry Pi memungkinkan pengguna mengontrol antarmuka grafis dari jarak jauh. Kombinasi **WayVNC** (VNC server) dan **SSH tunneling** memberikan solusi yang aman untuk akses remote melalui jaringan. Artikel ini akan menjelaskan konfigurasi lengkap dari server hingga client.
 
 ### Prasyarat
 - Raspberry Pi dengan Raspberry Pi OS terinstal
@@ -100,7 +100,7 @@ ssh -L 5901:localhost:5900 username@<IP_ADDRESS> -C -N -v
 - `-N`: Tidak menjalankan remote command
 - `-v`: Verbose output (opsional, untuk debugging)
 
-> Ganti `username` dan `<IP_ADDRESS>` dengan username dan IP Raspberry Pi Anda.
+> Ganti `username` dan `<IP_ADDRESS>` dengan username dan IP Raspberry Pi.
 {: .prompt-tip}
 
 ### 2.3 Koneksi VNC
@@ -163,4 +163,4 @@ Authentication failure
 
 ## Kesimpulan
 
-Konfigurasi VNC dengan SSH tunnel memberikan akses remote yang aman ke Raspberry Pi. Metode ini mengenkapsulasi lalu lintas VNC dalam koneksi SSH terenkripsi, melindungi data dari penyadapan. Dengan panduan ini, Anda dapat mengontrol Raspberry Pi secara grafis dari jarak jauh dengan keamanan optimal.
+Konfigurasi VNC dengan SSH tunnel memberikan akses remote yang aman ke Raspberry Pi. Metode ini mengenkapsulasi lalu lintas VNC dalam koneksi SSH terenkripsi, melindungi data dari penyadapan. Dengan panduan ini, dapat mengontrol Raspberry Pi secara grafis dari jarak jauh dengan keamanan optimal.

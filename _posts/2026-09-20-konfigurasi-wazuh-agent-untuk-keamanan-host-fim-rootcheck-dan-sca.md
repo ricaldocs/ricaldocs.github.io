@@ -7,7 +7,7 @@ author: rical
 last_modified_at: 2026-10-11
 ---
 
-> Panduan ini mengasumsikan Anda telah memiliki Wazuh single-node (manager, indexer, dashboard) yang berjalan. Jika belum, ikuti terlebih dahulu [Panduan Lengkap Instalasi dan Konfigurasi Wazuh](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-dan-konfigurasi-wazuh/).
+> Panduan ini mengasumsikan telah memiliki Wazuh single-node (manager, indexer, dashboard) yang berjalan. Jika belum, ikuti terlebih dahulu [Panduan Lengkap Instalasi dan Konfigurasi Wazuh](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-dan-konfigurasi-wazuh/).
 {: .prompt-tip}
 
 ## Mengapa Fokus pada Keamanan Host?
@@ -21,7 +21,7 @@ Artikel ini membahas agent host secara menyeluruh. Tujuannya untuk menghasilkan 
 
 ## 1. Instalasi Agent via Wazuh Dashboard
 
-Cara paling andal untuk memasang agent adalah melalui Wazuh Dashboard, karena wizard-nya menghasilkan perintah instalasi yang sudah disesuaikan dengan versi manager Anda.
+Cara paling andal untuk memasang agent adalah melalui Wazuh Dashboard, karena wizard-nya menghasilkan perintah instalasi yang sudah disesuaikan dengan versi manager.
 
 Langkah:
 
@@ -29,7 +29,7 @@ Langkah:
 2. Pilih sistem operasi target (Debian/Ubuntu, RHEL/CentOS, Windows, macOS).
 3. Isi konfigurasi yang diminta:
    ![alt text](<../assets/img/posts/2026-09-20-konfigurasi-wazuh-agent-untuk-keamanan-host-fim-rootcheck-dan-sca/Screenshot From 2026-09-20 10-10-55.webp>)
-   - Wazuh Server Address: `127.0.0.1` (atau IP manager Anda)
+   - Wazuh Server Address: `127.0.0.1` (atau IP manager)
    - Agent Name: `my-wazuh-agent` (contoh: `ricalnet-os`)
    - Agent Group: `default` (atau grup kustom)
 
@@ -54,7 +54,7 @@ Verifikasi agent sudah terdaftar di manager:
 podman exec -it wazuh.manager /var/ossec/bin/agent_control -l
 ```
 
-Cari nama agent Anda dengan status Active:
+Cari nama agent dengan status Active:
 
 ```
 Wazuh agent_control. List of available agents:
@@ -103,7 +103,7 @@ Output yang diharapkan:
 
 ## 3. Menyusun Ulang `ossec.conf` untuk Keamanan Host
 
-File `/var/ossec/etc/ossec.conf` adalah jantung konfigurasi agent. Konfigurasi default menyertakan banyak modul yang tidak relevan untuk host (docker-listener, monitoring log web server, dsb). Kita akan menulis ulang agar fokus dan bersih.
+File `/var/ossec/etc/ossec.conf` adalah jantung konfigurasi agent. Konfigurasi default menyertakan banyak modul yang tidak relevan untuk host (docker-listener, monitoring log web server, dsb). Akan menulis ulang agar fokus dan bersih.
 
 ### 3.1 Ganti Isi File
 
@@ -362,7 +362,7 @@ Setiap blok punya alasan teknis yang jelas:
 | `<client_buffer>` | Buffer event | Mencegah kehilangan event saat manager down |
 | `<rootcheck>` | Deteksi rootkit | Memindai file sistem terhadap signature rootkit & trojan yang diketahui |
 | `<wodle name="cis-cat">` | Benchmark CIS | Nonaktif secara default karena butuh Java. Aktifkan bila ingin audit CIS |
-| `<wodle name="osquery">` | Query OS | Nonaktif. Sangat berguna jika Anda ingin SQL-like query ke OS |
+| `<wodle name="osquery">` | Query OS | Nonaktif. Sangat berguna jika ingin SQL-like query ke OS |
 | `<wodle name="syscollector">` | Inventaris | Mengumpulkan HW, OS, paket, port, proses, user, penting untuk vulnerability assessment |
 | `<sca>` | Konfigurasi keamanan | Menjalankan CIS Debian 13 benchmark setiap 12 jam |
 | `<syscheck>` | FIM | Memantau integritas file kritis dengan realtime pada direktori sensitif |
@@ -550,7 +550,7 @@ sudo tail -30 /var/ossec/logs/ossec.log
 
 ## Kesimpulan
 
-Dengan konfigurasi di atas, Anda mendapatkan visibilitas keamanan host yang bersih dan dapat ditindaklanjuti tanpa noise dari monitoring container. Prinsip utamanya:
+Dengan konfigurasi di atas, akan diperoleh visibilitas keamanan host yang bersih dan dapat ditindaklanjuti tanpa noise dari monitoring container. Prinsip utamanya:
 
 1. Pisahkan peran: agent host fokus pada keamanan OS, agent container fokus pada runtime.
 2. Sediakan sumber log yang tepat: rsyslog memastikan ruleset Wazuh dapat bekerja maksimal.
@@ -558,7 +558,7 @@ Dengan konfigurasi di atas, Anda mendapatkan visibilitas keamanan host yang bers
 4. Abaikan yang tidak perlu: socket, PID, log, dan file volatile hanya menghasilkan noise dan error.
 5. Verifikasi berlapis: dari service, log agent, hingga arsip manager.
 
-Setelah semua langkah selesai, agent Anda siap menjadi sensor keamanan host yang andal dalam arsitektur SOC berbasis Wazuh.
+Setelah semua langkah selesai, agent siap menjadi sensor keamanan host yang andal dalam arsitektur SOC berbasis Wazuh.
 
 Langkah Selanjutnya: [Integrasi Wazuh ke Grafana: Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/)
 

@@ -7,7 +7,7 @@ author: rical
 last_modified_at: 2026-10-11
 ---
 
-## Mengapa MediaWiki? Membangun Basis Pengetahuan yang Anda Kendalikan
+## Mengapa MediaWiki? Membangun Basis Pengetahuan yang Kendalikan
 
 Wikipedia adalah salah satu pencapaian terbesar internet, sebuah ensiklopedia yang dibangun oleh jutaan kontributor, bebas diakses siapa saja, dan tidak dimiliki oleh korporasi mana pun. Di baliknya ada MediaWiki, mesin wiki open-source yang telah terbukti skalabilitasnya selama lebih dari dua dekade.
 
@@ -18,9 +18,9 @@ Namun MediaWiki bukan hanya untuk Wikipedia. Ini adalah alat yang sempurna untuk
 - Klaborasi pengetahuan terbuka
 - Sejarah, resep, tradisi yang terdokumentasi
 
-Dengan self-hosting MediaWiki, Anda mendapatkan:
+Dengan self-hosting MediaWiki, akan diperoleh:
 
-- Kendali penuh atas data: tidak ada pihak ketiga yang membaca atau menghapus konten Anda
+- Kendali penuh atas data: tidak ada pihak ketiga yang membaca atau menghapus konten 
 - Tanpa biaya berulang: bayar sekali untuk perangkat keras, gratis selamanya
 - Kustomisasi tak terbatas: instal ekstensi, ubah tampilan, atur hak akses
 - Pembelajaran DevOps nyata: kelola database, web server, dan container sendiri
@@ -77,7 +77,7 @@ File `LocalSettings.php` adalah file konfigurasi utama MediaWiki. Ia berisi:
 - Pengaturan ekstensi
 - Hak akses pengguna
 
-Mengapa file ini penting? Tanpa `LocalSettings.php`, MediaWiki akan selalu masuk ke mode instalasi. File ini tidak dibuat otomatis. Anda harus mengunduhnya dari wizard instalasi dan menempatkannya di direktori yang benar.
+Mengapa file ini penting? Tanpa `LocalSettings.php`, MediaWiki akan selalu masuk ke mode instalasi. File ini tidak dibuat otomatis. Harus mengunduhnya dari wizard instalasi dan menempatkannya di direktori yang benar.
 
 ### Diagram Arsitektur
 
@@ -110,7 +110,7 @@ Mengapa file ini penting? Tanpa `LocalSettings.php`, MediaWiki akan selalu masuk
 
 ## Prasyarat
 
-Sebelum memulai, pastikan sistem Anda memenuhi persyaratan berikut:
+Sebelum memulai, pastikan sistem memenuhi persyaratan berikut:
 
 | Komponen       | Versi Minimum         | Catatan                             |
 | -------------- | --------------------- | ----------------------------------- |
@@ -134,7 +134,7 @@ cd digital-independence/wiki
 Script ini akan:
 1. Memperbarui sistem dan menginstal Podman
 2. Menginstal `uidmap`, `slirp4netns`, `dbus-user-session`, dan `fuse-overlayfs`
-3. Mengaktifkan `linger` untuk user Anda
+3. Mengaktifkan `linger` untuk user 
 4. Menginstal `podman-compose`
 5. Mengonfigurasi registri container
 6. Mengaktifkan Podman socket
@@ -154,7 +154,7 @@ dipen env mediawiki
 
 Perintah ini akan:
 - Menyalin `.env.example` menjadi `.env` jika belum ada
-- Membuka editor (default: `nano`) untuk Anda edit
+- Membuka editor (default: `nano`) untuk diedit
 
 Variabel kunci yang wajib dikonfigurasi:
 
@@ -200,7 +200,7 @@ Atau periksa status container:
 dipen ps mediawiki
 ```
 
-Anda akan melihat output seperti:
+Akan terlihat output seperti:
 
 ```
 CONTAINER ID  IMAGE                      COMMAND     CREATED         STATUS                   PORTS
@@ -216,7 +216,7 @@ Buka browser dan akses:
 http://localhost:9522
 ```
 
-Anda akan disambut dengan halaman setup awal MediaWiki. Ikuti wizard instalasi dengan mengisi informasi berikut:
+Akan muncul halaman setup awal MediaWiki. Ikuti wizard instalasi dengan mengisi informasi berikut:
 
 | Field             | Nilai yang Diisi           | Keterangan                                   |
 | ----------------- | -------------------------- | -------------------------------------------- |
@@ -238,7 +238,7 @@ Di akhir wizard, MediaWiki akan menawarkan file `LocalSettings.php` untuk diundu
 /path/to/digital-independence/wiki/LocalSettings.php
 ```
 
-Mengapa harus diunduh manual? MediaWiki tidak menulis file konfigurasi ke filesystem host secara langsung karena alasan keamanan. File tersebut berisi kredensial database dan secret key, sehingga Anda harus secara eksplisit menempatkannya di lokasi yang benar.
+Mengapa harus diunduh manual? MediaWiki tidak menulis file konfigurasi ke filesystem host secara langsung karena alasan keamanan. File tersebut berisi kredensial database dan secret key, sehingga harus secara eksplisit menempatkannya di lokasi yang benar.
 
 Setelah diunduh, atur izin file:
 
@@ -280,7 +280,7 @@ dipen ps mediawiki
 dipen logs mediawiki
 ```
 
-Sekarang akses kembali `http://localhost:9522`. Anda akan melihat halaman utama wiki, bukan wizard instalasi.
+Sekarang akses kembali `http://localhost:9522`. Akan terlihat halaman utama wiki, bukan wizard instalasi.
 
 ## Konfigurasi Firewall dengan IPC: Keamanan Berlapis
 
@@ -288,7 +288,7 @@ Digital Independence menyertakan IPC (Iptables Port Controller), alat manajemen 
 
 ### Mengapa Default-Deny?
 
-Pendekatan default-deny adalah prinsip keamanan fundamental: "apa yang tidak diizinkan, dilarang." Dengan hanya membuka port yang benar-benar diperlukan, Anda meminimalkan attack surface secara drastis.
+Pendekatan default-deny adalah prinsip keamanan fundamental: "apa yang tidak diizinkan, dilarang." Dengan hanya membuka port yang benar-benar diperlukan, meminimalkan attack surface secara drastis.
 
 ### Setup Awal IPC
 
@@ -312,12 +312,12 @@ sudo ipc enable 9522 both tcp
 sudo ipc status
 ```
 
-> Untuk layanan yang terikat ke `127.0.0.1` (localhost), Anda tidak perlu membuka port di firewall. Ini adalah konfigurasi default yang aman untuk layanan yang hanya diakses melalui reverse proxy atau Cloudflare Tunnel.
+> Untuk layanan yang terikat ke `127.0.0.1` (localhost), tidak perlu membuka port di firewall. Ini adalah konfigurasi default yang aman untuk layanan yang hanya diakses melalui reverse proxy atau Cloudflare Tunnel.
 {: .prompmt-info}
 
 ## Kustomisasi MediaWiki: Menyesuaikan dengan Kebutuhan
 
-Setelah instalasi selesai, Anda dapat menyesuaikan MediaWiki dengan mengedit `LocalSettings.php`. Berikut beberapa konfigurasi umum:
+Setelah instalasi selesai, dapat menyesuaikan MediaWiki dengan mengedit `LocalSettings.php`. Berikut beberapa konfigurasi umum:
 
 ### 1. Mengubah Nama dan Logo Situs
 
@@ -378,23 +378,23 @@ $wgMemCachedServers = [];
 
 ## Kesimpulan
 
-MediaWiki adalah lebih dari sekadar perangkat lunak wiki. Ini adalah fondasi untuk membangun basis pengetahuan yang Anda kendalikan sepenuhnya. Dengan self-hosting MediaWiki:
+MediaWiki adalah lebih dari sekadar perangkat lunak wiki. Ini adalah fondasi untuk membangun basis pengetahuan yang dikendalikan sepenuhnya. Dengan self-hosting MediaWiki:
 
-- Anda memiliki data: tidak ada pihak ketiga yang bisa menghapus atau membaca konten Anda
-- Anda mengontrol akses: atur siapa yang bisa membaca, menulis, dan mengelola
-- Anda membangun warisan: dokumentasi yang akan bertahan selama perangkat keras Anda berfungsi
-- Anda belajar DevOps: kelola database, web server, dan container sendiri
+- Memiliki data: tidak ada pihak ketiga yang bisa menghapus atau membaca konten 
+- Mengontrol akses: atur siapa yang bisa membaca, menulis, dan mengelola
+- Membangun warisan: dokumentasi yang akan bertahan selama perangkat keras berfungsi
+- Belajar DevOps: kelola database, web server, dan container sendiri
 
-Dalam ekosistem Digital Independence yang lebih luas, MediaWiki adalah tempat di mana pengetahuan terstruktur disimpan dan dibagikan. Dikombinasikan dengan Podman rootless, firewall IPC, backup terenkripsi Chantik, dan otomatisasi cron, Anda memiliki infrastruktur pengetahuan yang sepenuhnya mandiri, aman, dan dapat diandalkan.
+Dalam ekosistem Digital Independence yang lebih luas, MediaWiki adalah tempat di mana pengetahuan terstruktur disimpan dan dibagikan. Dikombinasikan dengan Podman rootless, firewall IPC, backup terenkripsi Chantik, dan otomatisasi cron, memiliki infrastruktur pengetahuan yang sepenuhnya mandiri, aman, dan dapat diandalkan.
 
 Langkah selanjutnya:
 1. Jelajahi layanan lain dalam ekosistem Digital Independence (`dipen list`)
 2. Integrasikan MediaWiki dengan Authentik untuk SSO
-3. Instal ekstensi yang Anda butuhkan
+3. Instal ekstensi yang dibutuhkan
 4. Setup backup rutin dengan Chantik
 5. Pantau dengan Uptime Kuma
 
-Pengetahuan adalah kekuatan, dan dengan MediaWiki self-hosted, kekuatan itu ada di tangan Anda.
+Pengetahuan adalah kekuatan, dan dengan MediaWiki self-hosted, kekuatan itu ada di tangan pengguna.
 
 ## Referensi
 

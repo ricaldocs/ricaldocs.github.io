@@ -10,8 +10,8 @@ order: 6
 faq:
   - q: Mengapa memakai blok solid, bukan blur?
     a: Blur dan pikselasi masih menyimpan jejak gambar asli sehingga kadang bisa dipulihkan atau ditebak. Blok solid mengganti piksel sepenuhnya.
-  - q: Apakah gambar saya diunggah?
-    a: Tidak. Gambar diproses di dalam browser pada perangkat Anda.
+  - q: Apakah gambar diunggah?
+    a: Tidak. Gambar diproses di dalam browser pada perangkat pengguna.
   - q: Apakah metadata foto ikut terhapus?
     a: Ya. Hasil unduhan dibuat ulang dari piksel, sehingga EXIF seperti lokasi GPS dan jenis kamera tidak ikut tersimpan.
 ---

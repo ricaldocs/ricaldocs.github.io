@@ -9,11 +9,11 @@ last_modified_at: 2026-06-01
 
 ## Pengantar
 
-SSH Tunnel melalui Cloudflare Tunnel memberikan solusi koneksi SSH yang aman tanpa perlu membuka port firewall secara langsung ke internet. Dengan menggunakan Cloudflare sebagai perantara, koneksi SSH Anda terlindungi oleh infrastruktur global Cloudflare dan dapat diakses dari mana saja.
+SSH Tunnel melalui Cloudflare Tunnel memberikan solusi koneksi SSH yang aman tanpa perlu membuka port firewall secara langsung ke internet. Dengan menggunakan Cloudflare sebagai perantara, koneksi SSH terlindungi oleh infrastruktur global Cloudflare dan dapat diakses dari mana saja.
 
 ## Prasyarat
 
-Sebelum memulai, pastikan Anda memiliki:
+Sebelum memulai, pastikan memiliki:
 - Akun Cloudflare dengan domain terdaftar
 - Cloudflared terinstal di server dan client
 - Akses SSH ke server target
@@ -21,22 +21,22 @@ Sebelum memulai, pastikan Anda memiliki:
 
 ## 1. Konfigurasi DNS Records
 
-Langkah pertama adalah mengarahkan subdomain Anda melalui Cloudflare Tunnel. Pastikan tunnel sudah dibuat sebelumnya melalui dashboard Cloudflare atau CLI.
+Langkah pertama adalah mengarahkan subdomain melalui Cloudflare Tunnel. Pastikan tunnel sudah dibuat sebelumnya melalui dashboard Cloudflare atau CLI.
 
 ```bash
 cloudflared tunnel route dns <tunnel-id> ssh.domain.id
 ```
 
-> Ganti `<tunnel-id>` dengan ID tunnel Anda yang sebenarnya, dan `ssh.domain.id` dengan subdomain yang ingin digunakan.
+> Ganti `<tunnel-id>` dengan ID tunnel yang sebenarnya, dan `ssh.domain.id` dengan subdomain yang ingin digunakan.
 {: .prompt-tip}
 
 ## 2. Konfigurasi SSH Client
 
 ### 2.1 Instalasi Cloudflared
-Pastikan Cloudflared terinstal di komputer client Anda. Untuk sistem berbasis [Debian/Ubuntu](https://docs.ricalnet.my.id/posts/panduan-lengkap-mengonfigurasi-cloudflare-tunnel-untuk-ekspos-layanan-lokal/#instalasi-cloudflared).
+Pastikan Cloudflared terinstal di komputer client. Untuk sistem berbasis [Debian/Ubuntu](https://docs.ricalnet.my.id/posts/panduan-lengkap-mengonfigurasi-cloudflare-tunnel-untuk-ekspos-layanan-lokal/#instalasi-cloudflared).
 
 ### 2.2 Konfigurasi SSH Client
-Edit file konfigurasi SSH di client Anda:
+Edit file konfigurasi SSH di client:
 
 ```bash
 nano ~/.ssh/config
@@ -161,4 +161,4 @@ ssh -o "ProxyCommand=cloudflared access ssh --hostname ssh.domain.id" your_usern
 
 ## 5. Kesimpulan
 
-Implementasi SSH Tunnel melalui Cloudflare Tunnel memberikan solusi koneksi SSH yang aman dan reliabel. Dengan mengikuti panduan ini, Anda dapat mengatur koneksi SSH yang terlindungi oleh infrastruktur Cloudflare, mengurangi exposure server langsung ke internet, dan meningkatkan keamanan keseluruhan.
+Implementasi SSH Tunnel melalui Cloudflare Tunnel memberikan solusi koneksi SSH yang aman dan reliabel. Dengan mengikuti panduan ini, dapat mengatur koneksi SSH yang terlindungi oleh infrastruktur Cloudflare, mengurangi exposure server langsung ke internet, dan meningkatkan keamanan keseluruhan.

@@ -8,7 +8,7 @@ last_modified_at: 2026-06-01
 ---
 
 ## Pendahuluan
-Artikel ini memandu Anda membangun aplikasi routing berbasis Python secara bertahap, mulai dari konversi nama lokasi menjadi koordinat hingga menampilkan petunjuk arah langkah demi langkah. GraphHopper API menyediakan dua layanan utama yang dieksplorasi dalam tutorial ini: Geocoding API untuk menerjemahkan alamat menjadi titik koordinat, dan Directions API untuk menghitung rute optimal antar titik. Dengan mempraktikkan materi ini, Anda akan memperoleh pemahaman fundamental tentang integrasi REST API, penanganan format JSON, serta strategi validasi dan error handling yang esensial dalam pengembangan aplikasi modern.
+Artikel ini memandu proses membangun aplikasi routing berbasis Python secara bertahap, mulai dari konversi nama lokasi menjadi koordinat hingga menampilkan petunjuk arah langkah demi langkah. GraphHopper API menyediakan dua layanan utama yang dieksplorasi dalam tutorial ini: Geocoding API untuk menerjemahkan alamat menjadi titik koordinat, dan Directions API untuk menghitung rute optimal antar titik. Dengan mempraktikkan materi ini, akan memperoleh pemahaman fundamental tentang integrasi REST API, penanganan format JSON, serta strategi validasi dan error handling yang esensial dalam pengembangan aplikasi modern.
 
 ## 1. Inisialisasi Lingkungan Kerja
 
@@ -23,7 +23,7 @@ Langkah pertama adalah menyiapkan direktori proyek dan membuka editor kode. Lang
 
 ## 2. Akuisisi Kredensial GraphHopper API
 
-Untuk mengotentikasi permintaan ke server GraphHopper, Anda memerlukan sebuah API Key. Kunci ini mengidentifikasi akun Anda dan menentukan kuota pemakaian layanan. Tanpa API Key yang valid, seluruh permintaan akan ditolak oleh server.
+Untuk mengotentikasi permintaan ke server GraphHopper, memerlukan sebuah API Key. Kunci ini mengidentifikasi akun dan menentukan kuota pemakaian layanan. Tanpa API Key yang valid, seluruh permintaan akan ditolak oleh server.
 
 1.  Akses portal pengembang GraphHopper di [https://www.graphhopper.com/](https://www.graphhopper.com/).
 2.  Lakukan registrasi akun baru melalui tombol **Sign Up**.
@@ -72,7 +72,7 @@ Eksekusi skrip akan menampilkan struktur JSON mentah yang berisi objek `hits` de
 
 ### 3.2. Pemeriksaan Status HTTP dan Formasi URL
 
-Untuk meningkatkan transparansi operasi, simpan file sebagai `graphhopper_parse-json_2.py` dan lakukan modifikasi untuk menampilkan URL yang dibentuk serta memvalidasi kode status respons. Praktik ini adalah teknik debugging standar saat bekerja dengan API: Anda harus dapat melihat persis URL apa yang dikirim ke server.
+Untuk meningkatkan transparansi operasi, simpan file sebagai `graphhopper_parse-json_2.py` dan lakukan modifikasi untuk menampilkan URL yang dibentuk serta memvalidasi kode status respons. Praktik ini adalah teknik debugging standar saat bekerja dengan API: Harus dapat melihat persis URL apa yang dikirim ke server.
 
 ```python
 json_status = replydata.status_code

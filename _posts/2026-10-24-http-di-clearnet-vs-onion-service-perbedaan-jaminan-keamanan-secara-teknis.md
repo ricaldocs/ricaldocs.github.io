@@ -14,7 +14,7 @@ Dalam arsitektur jaringan modern, "HTTP" hanyalah protokol lapisan aplikasi, tin
 
 ### 1. Keamanan HTTP di Clearnet
 
-Di Clearnet (jaringan internet publik biasa), ketika Anda mengakses `http://example.com`, lalu lintas data ditransmisikan dalam teks polos melalui rantai routing yang tidak terpercaya. Ini berarti:
+Di Clearnet (jaringan internet publik biasa), ketika mengakses `http://example.com`, lalu lintas data ditransmisikan dalam teks polos melalui rantai routing yang tidak terpercaya. Ini berarti:
 
 - Setiap node di jalur (router Wi-Fi, ISP, node transit) dapat menyadap dan membaca konten sepenuhnya.
 - Pihak tengah dapat menyisipkan atau memodifikasi konten halaman tanpa sepengetahuan pengguna.
@@ -29,11 +29,11 @@ Keamanan Onion Service tidak berasal dari protokol lapisan aplikasi, melainkan d
 ![alt text](../assets/img/posts/2026-10-24-http-di-clearnet-vs-onion-service-perbedaan-jaminan-keamanan-secara-teknis/titik-fondasi-onion-service.webp)
 _Fondasi keamanan Onion Service: alamat .onion sebagai kunci publik dan enkripsi end-to-end Tor circuit_
 
-Alamat .onion adalah kunci publik. Alamat Onion versi 3 (56 karakter) bukanlah nama domain yang diberikan oleh otoritas pusat mana pun, melainkan representasi encoding dari kunci publik Ed25519. Ketika klien Tor menginisiasi koneksi, protokol Rendezvous memverifikasi secara kriptografis apakah pihak server memegang kunci privat yang sesuai dengan alamat tersebut. Ini berarti alamat itu sendiri adalah bukti identitas. Jika Anda memasukkan alamat yang benar, koneksi yang Anda bangun secara matematis terjamin hanya dapat mencapai pemegang kunci privat tersebut, tidak ada "pihak tengah" yang dapat menyamar.
+Alamat.onion adalah kunci publik. Alamat Onion versi 3 (56 karakter) bukanlah nama domain yang diberikan oleh otoritas pusat mana pun, melainkan representasi encoding dari kunci publik Ed25519. Ketika klien Tor menginisiasi koneksi, protokol Rendezvous memverifikasi secara kriptografis apakah pihak server memegang kunci privat yang sesuai dengan alamat tersebut. Ini berarti alamat itu sendiri adalah bukti identitas. Jika memasukkan alamat yang benar, koneksi yang dibangun secara matematis terjamin hanya dapat mencapai pemegang kunci privat tersebut, tidak ada "pihak tengah" yang dapat menyamar.
 
 Tor circuit menyediakan enkripsi end-to-end. Lalu lintas dari klien ke Onion Service sepenuhnya ditransmisikan di dalam jaringan Tor, tidak keluar melalui exit node. Data dienkripsi berlapis-lapis antara klien dan layanan, dan node relay perantara hanya bertanggung jawab untuk forwarding, tidak dapat mendekripsi konten. Tor Project secara eksplisit menyatakan bahwa Onion Service sudah menyediakan enkripsi dan autentikasi end-to-end, bahkan jika lapisan aplikasi menggunakan HTTP biasa, tidak rentan terhadap man-in-the-middle atau penyadapan.
 
-Dalam koneksi Onion, "HTTP" hanyalah payload yang dibawa di dalam saluran terenkripsi. Sama seperti Anda menjalankan HTTP melalui SSH tunnel atau VPN, keamanan disediakan oleh protokol transportasi (Tor), bukan oleh HTTP itu sendiri.
+Dalam koneksi Onion, "HTTP" hanyalah payload yang dibawa di dalam saluran terenkripsi. Sama seperti menjalankan HTTP melalui SSH tunnel atau VPN, keamanan disediakan oleh protokol transportasi (Tor), bukan oleh HTTP itu sendiri.
 
 ### 3. Mengapa Onion Service "Tidak Perlu" HTTPS
 
@@ -69,4 +69,4 @@ Selain itu, jika Onion Service menggunakan CDN atau reverse proxy pihak ketiga s
 
 ### Kesimpulan
 
-Perbedaan keamanan antara HTTP di Clearnet dan HTTP di Onion Service, pada intinya adalah perbedaan arsitektur tentang siapa yang menyediakan jaminan keamanan. Clearnet menyerahkan keamanan ke lapisan aplikasi (HTTPS), sehingga HTTP telanjang berarti tanpa pertahanan. Onion Service memigrasikan keamanan ke lapisan jaringan (Tor), sehingga lapisan aplikasi dapat beroperasi dengan ringan. Memahami hal ini, ketika menghadapi alamat `.onion` yang diawali dengan `http://`, Anda tidak akan salah menganggapnya sebagai "tidak aman", juga tidak akan secara membabi buta percaya bahwa "Onion pasti aman" tanpa memeriksa keamanan koneksi internal deployment.
+Perbedaan keamanan antara HTTP di Clearnet dan HTTP di Onion Service, pada intinya adalah perbedaan arsitektur tentang siapa yang menyediakan jaminan keamanan. Clearnet menyerahkan keamanan ke lapisan aplikasi (HTTPS), sehingga HTTP telanjang berarti tanpa pertahanan. Onion Service memigrasikan keamanan ke lapisan jaringan (Tor), sehingga lapisan aplikasi dapat beroperasi dengan ringan. Memahami hal ini, ketika menghadapi alamat `.onion` yang diawali dengan `http://`, tidak akan salah menganggapnya sebagai "tidak aman", juga tidak akan secara membabi buta percaya bahwa "Onion pasti aman" tanpa memeriksa keamanan koneksi internal deployment.

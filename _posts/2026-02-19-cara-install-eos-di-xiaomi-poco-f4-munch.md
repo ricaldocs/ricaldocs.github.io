@@ -13,7 +13,7 @@ last_modified_at: 2026-07-23
 
 Dokumen ini menyediakan panduan teknis langkah-demi-langkah untuk melakukan instalasi sistem operasi /e/OS pada perangkat Xiaomi POCO F4 (dengan kode perangkat: `munch`). Prosedur ini mencakup pembaruan firmware perangkat serta pemasangan image sistem /e/OS. Instalasi ini bertujuan untuk menggantikan sistem operasi bawaan pabrik dengan /e/OS yang berfokus pada privasi dan keterbukaan.
 
-> Proses ini akan menghapus semua data yang tersimpan di perangkat. Pastikan untuk melakukan pencadangan (backup) data pribadi Anda sebelum melanjutkan.
+> Proses ini akan menghapus semua data yang tersimpan di perangkat. Pastikan untuk melakukan pencadangan (backup) data pribadi sebelum melanjutkan.
 {: .prompt-warning}
 
 ## Prasyarat
@@ -24,16 +24,16 @@ Sebelum memulai instalasi, pastikan persyaratan berikut telah terpenuhi:
 | Perangkat             | Xiaomi POCO F4 dengan status **bootloader tidak terkunci (unlocked)**.                                                           |
 | Komputer              | Komputer dengan sistem operasi Windows, macOS, atau Linux. |
 | Koneksi Internet      | Koneksi stabil untuk mengunduh berkas yang diperlukan. |
-| Driver dan Alat Bantu | - Driver USB untuk perangkat Xiaomi/Android telah terinstal dengan benar di komputer.<br>- Alat platform-tools dari Android SDK (ADB dan Fastboot) telah tersedia dan dapat diakses melalui terminal atau command prompt di komputer Anda. |
+| Driver dan Alat Bantu | - Driver USB untuk perangkat Xiaomi/Android telah terinstal dengan benar di komputer.<br>- Alat platform-tools dari Android SDK (ADB dan Fastboot) telah tersedia dan dapat diakses melalui terminal atau command prompt di komputer. |
 
 ## Unduh Berkas yang Diperlukan
 
-1. **/e/OS Build:** [Unduh image sistem /e/OS untuk POCO F4](https://images.ecloud.global/community/munch). Carilah berkas dengan nama yang mengandung `community-munch`. Anda akan memerlukan:
+1. **/e/OS Build:** [Unduh image sistem /e/OS untuk POCO F4](https://images.ecloud.global/community/munch). Carilah berkas dengan nama yang mengandung `community-munch`. Akan memerlukan:
   - Berkas `e-*.zip` (paket instalasi utama /e/OS).
   - Berkas `recovery-*.zip` (misalnya, `recovery-IMG-e-<version>-<android_version>-<date>-community-munch.zip`)
 
 2. Unduh firmware resmi untuk POCO F4. Penggunaan firmware yang sesuai sangat penting untuk memastikan kompatibilitas perangkat keras.
-  - **Perhatikan tipe perangkat Anda**
+  - **Perhatikan tipe perangkat**
     - Untuk POCO F4 Global, disarankan untuk menggunakan Firmware versi **[OS1.0.2.0.ULMMIXM](https://cdnorg.d.miui.com/OS1.0.2.0.ULMMIXM/miui_MUNCHGlobal_OS1.0.2.0.ULMMIXM_9849ffd45c_14.0.zip)**.
     
       > Firmware dapat diperoleh dari sumber terpercaya seperti basis data firmware Xiaomi. Berkas yang diunduh biasanya bernama `miui_MUNCH...zip`.
@@ -65,7 +65,7 @@ Gunakan alat `payload-dumper-go` untuk mengekstrak partisi firmware dari berkas 
 
 1.  Matikan perangkat POCO F4.
 2.  Boot perangkat ke mode `Fastboot` dengan menekan dan menahan tombol `Volume Bawah (-)` dan `Power` secara bersamaan hingga logo "FASTBOOT" muncul, lalu lepaskan kedua tombol. Hubungkan perangkat ke komputer menggunakan kabel USB.
-3.  Buka terminal atau command prompt di komputer Anda dan navigasikan ke direktori yang berisi berkas-berkas `*.img` hasil ekstraksi firmware.
+3. Buka terminal atau command prompt di komputer dan navigasikan ke direktori yang berisi berkas-berkas `*.img` hasil ekstraksi firmware.
 4.  Jalankan serangkaian perintah berikut satu per satu. Setiap perintah akan mem-flash partisi yang sesuai. Tunggu hingga setiap perintah selesai sebelum melanjutkan ke perintah berikutnya.
 
     ```bash
@@ -95,7 +95,7 @@ Gunakan alat `payload-dumper-go` untuk mengekstrak partisi firmware dari berkas 
     ```bash
     fastboot reboot
     ```
-    Perangkat akan menyala normal. Anda dapat mematikannya kembali untuk melanjutkan ke proses instalasi /e/OS.
+    Perangkat akan menyala normal. Dapat mematikannya kembali untuk melanjutkan ke proses instalasi /e/OS.
 
 ## Prosedur Instalasi /e/OS
 
@@ -139,7 +139,7 @@ Lakukan penghapusan data pabrik untuk memastikan instalasi yang bersih.
 2.  Pilih opsi `Factory reset`.
 3.  Pilih opsi `Format data / Factory reset`.
 4.  Konfirmasi dengan memilih `Format data`.
-5.  Tunggu hingga proses selesai. Indikasi kemajuan akan terlihat di pojok kiri bawah layar. Setelah selesai, Anda akan kembali ke menu `Factory Reset`.
+5. Tunggu hingga proses selesai. Indikasi kemajuan akan terlihat di pojok kiri bawah layar. Setelah selesai, akan kembali ke menu `Factory Reset`.
 
 #### 5.2.2 Proses Sideload
 
@@ -162,4 +162,4 @@ Lakukan penghapusan data pabrik untuk memastikan instalasi yang bersih.
 3.  Sistem akan melakukan inisialisasi ulang. Proses booting pertama kali dapat memakan waktu sekitar 5 hingga 10 menit. Harap bersabar.
 4.  Setelah proses booting selesai, layar selamat datang (wizard) /e/OS akan tampil. Ikuti petunjuk di layar untuk melakukan konfigurasi awal perangkat.
 
-**Keberhasilan:** Perangkat Anda kini telah berhasil melakukan booting ke sistem operasi /e/OS dan siap untuk digunakan.
+**Keberhasilan:** Perangkat kini telah berhasil melakukan booting ke sistem operasi /e/OS dan siap untuk digunakan.
