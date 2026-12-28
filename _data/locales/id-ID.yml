@@ -9,6 +9,7 @@ tabs:
   tags: Tag
   archives: Arsip
   about: Tentang
+  metadata: Metadata
 
 search:
   hint: cari dokumentasi

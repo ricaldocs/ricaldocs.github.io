@@ -1,14 +1,12 @@
 ---
 layout: compress
 permalink: '/:path/swconf.js'
-# Note that this file will be fetched by the ServiceWorker, so it will not be cached.
 ---
 
 const swconf = {
   {%- if site.pwa.cache.enabled %}
     cacheName: 'chirpy-{{ "now" | date: "%s" }}',
 
-    {%- comment -%} The specific list of URLs automatically cached during PWA installation. {% endcomment %}
     precacheUrls: [
       '{{ "/assets/css/:THEME.css" | replace: ':THEME', site.theme | relative_url }}',
       '{{ "/" | relative_url }}',
@@ -22,7 +20,6 @@ const swconf = {
       {% endfor -%}
     ],
 
-    {%- comment -%} Define URLs that should be excluded from the cache. {%- endcomment -%}
 
     {%- assign deny_urls = '' -%}
 
@@ -37,7 +34,6 @@ const swconf = {
       {%- endcase -%}
     {%- endif -%}
 
-    {%- comment -%} Analytics & Pageviews providers {% endcomment -%}
 
     {%- if site.analytics.google.id -%}
       {%- assign deny_urls = deny_urls | append: 'googletagmanager\.com::' -%}

@@ -56,7 +56,7 @@
       {%- capture title -%}
         {%- if page.collection == 'tabs' -%}
           {%- assign tab_key = page.title | downcase -%}
-          {{- site.data.locales[include.lang].tabs[tab_key] -}}
+          {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
         {%- else -%}
           {{- page.title -}}
         {%- endif -%}
@@ -105,7 +105,6 @@
     <noscript><link rel="stylesheet" href="{{ site.data.origin[type].glightbox.css | relative_url }}"></noscript>
   {% endif %}
 
-  {%- comment -%} Sengaja tanpa defer agar tema terpasang sebelum halaman digambar. {%- endcomment %}
   <script src="{{ '/assets/js/dist/theme.min.js' | relative_url }}"></script>
 
   {% include js-selector.html lang=lang %}
@@ -150,7 +149,6 @@
 
         var side = document.getElementById('sidebar');
         if (!side) return;
-        // Jeda singkat agar sidebar tidak berkedip saat kursor hanya lewat
         var timer;
         var open = function () {
           clearTimeout(timer);

@@ -1,9 +1,6 @@
-# frozen_string_literal: true
 
-# Memberi deskripsi unik pada halaman kategori dan tag agar tidak memakai deskripsi situs yang sama.
 module Ricaldocs
   class ArchiveDescription < Jekyll::Generator
-    # Harus berjalan setelah jekyll-archives membuat halamannya.
     priority :lowest
 
     def generate(site)

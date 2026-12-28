@@ -637,7 +637,6 @@ footer {
     margin-right: auto;
   }
 
-  // Konten tetap di posisinya; sidebar yang melebar menimpa konten
   #sidebar {
     z-index: 1035;
   }
@@ -867,7 +866,6 @@ div[class^='language-'] .code-header,
   }
 }
 
-
 .row > #search-result-wrapper {
   width: 100%;
 
@@ -879,7 +877,6 @@ div[class^='language-'] .code-header,
   .row > #search-result-wrapper {
     width: 75%;
   }
-
 
   #panel-wrapper {
     position: sticky;
@@ -931,8 +928,6 @@ div[class^='language-'] .code-header,
   }
 }
 
-// Animasi sidebar: posisi ikon dan tinggi tiap elemen sama di kedua keadaan,
-// sehingga hanya lebar, opacity, dan skala avatar yang berubah
 @include bp.lg {
   :root #sidebar {
     $t: 320ms var(--md-ease);
@@ -983,8 +978,6 @@ div[class^='language-'] .code-header,
       }
     }
 
-
-
     .sidebar-bottom {
       flex-wrap: nowrap !important;
       transition:
@@ -1023,7 +1016,6 @@ div[class^='language-'] .code-header,
   }
 }
 
-// Judul dan tagline berada di bawah menu "Tentang"
 #sidebar .sidebar-brand {
   padding: 0 1rem 1rem 2.25rem;
 
@@ -1049,18 +1041,15 @@ div[class^='language-'] .code-header,
   stroke-linejoin: round;
 }
 
-// Menu desktop bergaya daftar: ikon garis, baris lega, avatar sebagai "Profil"
 @include bp.lg {
   :root #sidebar {
     padding-top: 1rem;
-
 
     > nav {
       order: 2;
       flex-grow: 0 !important;
     }
 
-    // tombol Profil menempel di bawah, menunya terbuka ke atas
     .profile-wrapper {
       order: 4;
       width: 100%;
@@ -1074,7 +1063,6 @@ div[class^='language-'] .code-header,
       padding-top: 1.5rem;
     }
 
-    // tema dan tautan sudah ada di menu Profil
     .sidebar-bottom {
       display: none !important;
     }
@@ -1148,12 +1136,9 @@ div[class^='language-'] .code-header,
   }
 }
 
-// Sidebar ringkas: daftar menu, lalu "Lainnya" di dasar
-
 @include bp.lg {
   :root #sidebar {
     padding-block: 0.75rem 0;
-
 
     .nav-svg {
       width: 1.5rem;
@@ -1200,8 +1185,6 @@ div[class^='language-'] .code-header,
 
 }
 
-
-// Di bawah lebar panel kanan, pencarian di topbar berperilaku seperti di mobile
 @include bp.lt(bp.get(xl)) {
   #topbar #search-trigger {
     display: inline-flex;
@@ -1229,18 +1212,16 @@ div[class^='language-'] .code-header,
   }
 }
 
-// Jarak tombol "Lainnya" dari tepi bawah sidebar
 @include bp.lg {
   :root #sidebar .profile-wrapper {
     padding: 0 0.5rem 1.25rem;
   }
 }
 
-// Judul dan tagline sejajar dengan ikon menu
 @include bp.lg {
   :root #sidebar .sidebar-brand {
     align-self: stretch;
-    margin-top: auto; // menempel di dasar, tepat di atas "Lainnya"
+    margin-top: auto;
     padding: 1rem 1rem 0.75rem 2.25rem;
   }
 

@@ -1,0 +1,54 @@
+---
+layout: default
+---
+<article class="px-1">
+  <h1 class="dynamic-title">{{ page.title }}</h1>
+  <div class="content">
+    <p>{{ page.description }}</p>
+    {% include metadata-cleaner.html %}
+    <noscript><p>Aktifkan JavaScript untuk memakai pembersih metadata.</p></noscript>
+    <div id="mc-article">
+      {{ content }}
+      <h2>Pertanyaan umum</h2>
+      {% for item in page.faq %}
+        <h3>{{ item.q }}</h3>
+        <p>{{ item.a }}</p>
+      {% endfor %}
+    </div>
+  </div>
+</article>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": {{ page.title | jsonify }},
+        "description": {{ page.description | jsonify }},
+        "url": {{ page.url | absolute_url | jsonify }},
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "inLanguage": {{ site.lang | jsonify }},
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {% for item in page.faq %}
+            {
+              "@type": "Question",
+              "name": {{ item.q | jsonify }},
+              "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | jsonify }} }
+            }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      }
+    ]
+  }
+</script>
+
+{% assign scripts = 'lib/jszip.min,lib/pdf-lib.min,metadata-inspect,metadata-cleaner' | split: ',' %}
+{% for file in scripts %}
+  <script defer src="{{ '/assets/js/metadata/' | append: file | append: '.js' | relative_url }}"></script>
+{% endfor %}

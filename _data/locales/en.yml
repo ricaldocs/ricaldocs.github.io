@@ -9,6 +9,7 @@ tabs:
   tags: Tags
   archives: Archives
   about: About
+  metadata: Metadata
 
 search:
   hint: search

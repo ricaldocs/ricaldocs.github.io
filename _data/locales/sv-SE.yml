@@ -1,14 +1,14 @@
 layout:
-  post: Inlägg #Post
-  category: Kategori #Category
-  tag: Tagga #Tag
+  post: Inlägg
+  category: Kategori
+  tag: Tagga
 
 tabs:
-  home: Hem #Home
-  categories: Kategorier #Categories
-  tags: Taggar #Tags
-  archives: Arkiv #Archives
-  about: Om #About
+  home: Hem
+  categories: Kategorier
+  tags: Taggar
+  archives: Arkiv
+  about: Om
 
 search:
   hint: sök

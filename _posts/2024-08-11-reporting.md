@@ -16,7 +16,6 @@ last_modified_at: 2026-06-01
 | **Deskripsi masalah** | Bagian yang keliru dan sumber rujukan yang benar |
 
 ### Opsional
-
 - **Saran perbaikan** – usulan teks koreksi
 
 ## Saluran Laporan
@@ -31,6 +30,6 @@ last_modified_at: 2026-06-01
 
 ## Komitmen
 
-Menanggapi setiap laporan, melakukan koreksi secara wajar, dan menjaga transparansi proses.
+Menanggapi setiap laporan, melakukan koreksi secara wajar, dan menjaga transparansi proses. 
 
 **Laporan Anda adalah kontribusi nyata untuk dokumentasi yang lebih baik.**

@@ -1,0 +1,22 @@
+<div id="mc">
+  <label class="drop">
+    <i class="fas fa-cloud-arrow-up" aria-hidden="true"></i>
+    <strong>Pilih atau seret berkas</strong>
+    <small>JPG, PNG, WebP, GIF, SVG, PDF, DOCX, XLSX, PPTX, ODT, ODS, ODP, MP3</small>
+    <input type="file" multiple>
+  </label>
+  <fieldset class="opt">
+    <legend>Opsi pembersihan</legend>
+    <label><span>Mode anonim<small>Bangun ulang foto dan PDF</small></span><input type="checkbox" role="switch" id="mc-anon" checked></label>
+    <label><span>Hapus profil warna<small>Selalu aktif di mode anonim</small></span><input type="checkbox" role="switch" id="mc-icc"></label>
+    <label><span>Pertahankan orientasi JPG<small>Diabaikan di mode anonim</small></span><input type="checkbox" role="switch" id="mc-orient" checked></label>
+    <label><span>Samarkan nama berkas<small>Selalu aktif di mode anonim</small></span><input type="checkbox" role="switch" id="mc-rename"></label>
+  </fieldset>
+  <div class="bar">
+    <input type="search" id="mc-filter" placeholder="Cari di metadata" aria-label="Cari di metadata">
+    <button type="button" id="mc-all" hidden>Unduh semua (ZIP)</button>
+  </div>
+  <p id="mc-total" role="status"></p>
+  <ul aria-live="polite"></ul>
+  <p class="note">Mode anonim mengubah PDF menjadi gambar. Isi yang terlihat, watermark, komentar dokumen, riwayat revisi, pola sensor kamera, dan lampiran yang tidak didukung masih bisa mengungkap identitas. GIF dan animasi hanya dibersihkan metadatanya.</p>
+</div>

@@ -1,44 +1,44 @@
 layout:
-  post: Objava #Post
-  category: Kategorija #Category
-  tag: Oznaka #Tag
+  post: Objava
+  category: Kategorija
+  tag: Oznaka
 
 tabs:
-  home: Domov #Home
-  categories: Kategorije #Categories
-  tags: Oznake #Tags
-  archives: Arhiv #Archives
-  about: O meni #About
+  home: Domov
+  categories: Kategorije
+  tags: Oznake
+  archives: Arhiv
+  about: O meni
 
 search:
-  hint: išči #search
-  cancel: Prekliči #Cancel
-  no_results: Ups! Vsebina ni bila najdena #Oops! No results found.
+  hint: išči
+  cancel: Prekliči
+  no_results: Ups! Vsebina ni bila najdena
 
 panel:
-  lastmod: Nedavno Posodobljeno #Recently Updated
-  trending_tags: Priljubljene Oznake #Trending Tags
-  toc: Vsebina #Contents
+  lastmod: Nedavno Posodobljeno
+  trending_tags: Priljubljene Oznake
+  toc: Vsebina
 
 copyright:
   license:
-    template: Ta objava je licencirana pod :LICENCE_NAME s strani avtorja. #This post is licensed under :LICENSE_NAME by the author.
+    template: Ta objava je licencirana pod :LICENCE_NAME s strani avtorja.
     name: CC BY 4.0
     link: https://creativecommons.org/licenses/by/4.0/
 
-  brief: Nekatere pravice pridržane. #Some rights reserved.
+  brief: Nekatere pravice pridržane.
   verbose: >-
     Razen kjer navedeno drugače, vse objave spletnega dnevnika so licencirane
     pod Creative Commons Attribution 4.0 International (CC BY 4.0) s strani avtorja.
 
-meta: Uporabljena :PLATFORM tema :THEME #Using the :PLATFORM theme :THEME
+meta: Uporabljena :PLATFORM tema :THEME
 
 not_found:
-  statement: Oprostite, hiperpovezava je neustrezna ali vsebina ne obstajata. #Sorry, we've misplaced that URL or it's pointing to something that doesn't exist.
+  statement: Oprostite, hiperpovezava je neustrezna ali vsebina ne obstajata.
 
 notification:
   update_found: Nova vsebina je na voljo
-  update: Posodobi #Update
+  update: Posodobi
 
 theme:
   light: Svetla
@@ -46,25 +46,25 @@ theme:
   system: Sistemska
 
 post:
-  written_by: Od #By
-  posted: Objavljeno #Posted
-  updated: Posodobljeno #Updated
-  words: besede #words
-  pageview_measure: ogledi #views
+  written_by: Od
+  posted: Objavljeno
+  updated: Posodobljeno
+  words: besede
+  pageview_measure: ogledi
   read_time:
     unit: min
-    prompt: beri #read
-  edit: Uredi to objavo #Edit this post
-  relate_posts: Nadaljnje branje #Further Reading
-  share: Deli #Share
+    prompt: beri
+  edit: Uredi to objavo
+  relate_posts: Nadaljnje branje
+  share: Deli
   button:
-    next: Novejše #Newer
-    previous: Starejše #Older
+    next: Novejše
+    previous: Starejše
     copy_code:
-      succeed: Kopirano! #Copied!
+      succeed: Kopirano!
     share_link:
-      title: Kopiraj povezavo #Copy link
-      succeed: Povezava uspešno kopirana! #Link copied successfully!
+      title: Kopiraj povezavo
+      succeed: Povezava uspešno kopirana!
 
 df:
   post:
@@ -76,8 +76,8 @@ df:
 
 categories:
   category_measure:
-    singular: kategorija #category
-    plural: kategorije #categories
+    singular: kategorija
+    plural: kategorije
   post_measure:
-    singular: objava #post
-    plural: objave #posts
+    singular: objava
+    plural: objave

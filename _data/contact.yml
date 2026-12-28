@@ -14,7 +14,7 @@
   label: Status layanan
   icon: "fas fa-heart-pulse"
   url: "https://status.privoss.web.id"
-  noblank: true # open link in current tab
+  noblank: true
 
 - type: website
   label: Repositori Git

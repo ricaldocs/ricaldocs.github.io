@@ -1,8 +1,7 @@
 ---
 description: "Tentang Ricaldocs dan penulisnya, Risnanda Pascal: dokumentasi teknis self-hosted, privasi, dan keamanan siber."
-# the default layout is 'page'
 icon: fas fa-info-circle
-order: 4
+order: 5
 ---
 
 **Penulis: Risnanda Pascal** | **Update terakhir: November 2026**
@@ -50,7 +49,7 @@ Mengapa filosofi ini penting? Karena pengetahuan yang terkunci di balik tembok b
 
 | Kontak                                                                 | Tujuan                                     |
 | ---------------------------------------------------------------------- | ------------------------------------------ |
-| Email: risnanda@privoss.web.id                                         | Pertanyaan umum, saran, kritik             |
+| Email: risnanda@privoss.web.id                                          | Pertanyaan umum, saran, kritik             |
 | Forgejo: [rical/ricaldocs](https://git.privoss.web.id/rical/ricaldocs) | Kontribusi kode, laporan bug, pull request |
 
 Dibangun dengan [Chirpy](https://git.privoss.web.id/rical/ricaldocs/src/branch/main/README.md) | Terima kasih untuk seluruh kontributor dan komunitas sumber terbuka.

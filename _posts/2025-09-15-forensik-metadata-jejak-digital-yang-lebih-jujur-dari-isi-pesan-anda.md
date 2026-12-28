@@ -18,7 +18,6 @@ Rasa aman sering muncul hanya karena tidak pernah menulis status kontroversial a
 Secara definisi, metadata adalah "data tentang data". Definisi itu terdengar steril, seperti keterangan gizi di bungkus mi instan. Padahal, kalau boleh sedikit sinis, metadata adalah pengkhianat paling setia yang pernah diciptakan era digital. Jika konten adalah isi kaleng, metadata adalah labelnya. Ia membocorkan pabrik, tanggal produksi, bahkan prediksi kapan rasa lapar akan datang.
 
 Dalam keseharian digital, metadata bukanlah isi pesan, melainkan informasi yang membungkusnya:
-
 - **Pada foto digital**: waktu, model kamera, hingga koordinat GPS, sehingga seluruh dunia tahu di ranjang mana foto kucing diambil.
 - **Pada email**: siapa mengirim, kepada siapa, subjek, dan jam pengiriman, cukup untuk menyusun ulang jadwal bangun tidur dan lingkar pertemanan.
 - **Pada dokumen**: nama penulis, tanggal modifikasi, ukuran file. Berguna bagi perusahaan, lebih berguna lagi bagi penyidik yang tidak ingin repot membaca isi dokumen.
@@ -28,7 +27,6 @@ Semua ini seakan berbisik, "Biar aku saja yang cerita ke mereka, isinya tidak pe
 ## Birokratisasi Ketelanjangan
 
 Berdasarkan fungsi, para ahli rapi mengelompokkan metadata menjadi tiga:
-
 1. **Deskriptif**: untuk identifikasi (judul, kata kunci). Gunanya agar mesin pencari menemukan, dan tentu saja, agar Big Tech tahu sedang galau soal hubungan.
 2. **Struktural**: mendokumentasikan hubungan antardata, sehingga algoritma bisa memetakan bahwa seseorang adalah mantan si A, teman sekantor si B, dan hobi stalking akun mantan sejak 2019.
 3. **Administratif**: untuk manajemen dan preservasi, alias alasan sopan untuk menyimpan semua jejak selamanya di pusat data yang namanya saja sudah bikin merinding.
@@ -108,7 +106,6 @@ Dua gambar telah disiapkan di cloud: [cloud.privoss.web.id](https://cloud.privos
 **Cara Submit:**
 
 Kirim hasil temuan ke [risnanda@privoss.web.id](mailto:risnanda@privoss.web.id) dengan format bebas:
-
 - Screenshot output tool yang dipakai, atau
 - File teks berisi hasil ekstraksi, atau
 - Tulisan singkat berisi jawaban + penjelasan cara mendapatkannya.
@@ -121,21 +118,21 @@ Peserta yang berhasil menjawab dengan benar dan lengkap, termasuk membedakan AI 
 
 **Spesifikasi VPS:**
 
-| Komponen         | Spesifikasi                                                            |
-| ---------------- | ---------------------------------------------------------------------- |
-| **vCPU**         | 2 Core                                                                 |
-| **RAM**          | 4 GB                                                                   |
-| **Storage**      | 64 GB NVMe SSD                                                         |
-| **Bandwidth**    | 1 TB / bulan                                                           |
-| **Network**      | 1 Gbps                                                                 |
-| **IPv4**         | 1 Dedicated IP                                                         |
-| **IPv6**         | Tersedia                                                               |
-| **OS**           | Debian 12                                                              |
-| **Virtualisasi** | KVM                                                                    |
-| **Lokasi**       | Jakarta                                                                |
-| **Akses**        | Root / Administrator                                                   |
-| **Setup**        | Instan (otomatis setelah klaim)                                        |
-| **Cocok untuk**  | AI agent, bot automation, scraping, API server, model inference ringan |
+| Komponen | Spesifikasi |
+|---|---|
+| **vCPU** | 2 Core |
+| **RAM** | 4 GB |
+| **Storage** | 64 GB NVMe SSD |
+| **Bandwidth** | 1 TB / bulan |
+| **Network** | 1 Gbps |
+| **IPv4** | 1 Dedicated IP |
+| **IPv6** | Tersedia |
+| **OS** | Debian 12 |
+| **Virtualisasi** | KVM |
+| **Lokasi** | Jakarta |
+| **Akses** | Root / Administrator |
+| **Setup** | Instan (otomatis setelah klaim) |
+| **Cocok untuk** | AI agent, bot automation, scraping, API server, model inference ringan |
 
 Kalau berhasil menemukan jejak digitalnya, selamat, forensik metadata sederhana baru saja dilakukan.
 
@@ -146,23 +143,18 @@ Silakan submit hasil temuan. Karena pada akhirnya, satu-satunya cara agar tidak 
 Selamat dan sukses kepada kedua pemenang **Challenge: Ekstrak Metadata Gambar Ini**:
 
 #### 🥇 Pemenang 1
-
 **Antoine**
-
 - 📅 Tanggal submit: **7 Oktober**
 - ⏰ Waktu submit: **02:38 PM**
 
 #### 🥈 Pemenang 2
-
 **Muhammad Rizky**
-
 - 📅 Tanggal submit: **9 Oktober**
 - ⏰ Waktu submit: **04:26 AM**
 
 Kepada **Antoine** dan **Muhammad Rizky**, selamat atas keberhasilan menyelesaikan tantangan forensik metadata ini! 🕵️‍♂️🔍
 
 Kalian telah membuktikan kemampuan dalam:
-
 - Mengunduh dan mengekstrak metadata dari kedua gambar
 - Menganalisis pembuat/generator gambar
 - Mendeteksi apakah gambar hasil AI generatif atau asli
@@ -172,7 +164,6 @@ Kalian telah membuktikan kemampuan dalam:
 - Membedakan antara **AI asli**, **gambar nyata**, dan **manipulasi metadata**
 
 Hadiah untuk masing-masing pemenang:
-
 - 🎁 **15GB encrypted cloud storage selama 1 tahun** dari Privoss
 - 🎁 **1 VPS selama 1 bulan** untuk AI agent (spesifikasi: 2 vCPU, 4GB RAM, 64GB NVMe SSD, 1TB bandwidth, Debian 12, lokasi Jakarta)
 
@@ -180,6 +171,6 @@ Semoga hadiah ini bermanfaat untuk eksplorasi dan pengembangan proyek AI ke depa
 
 **Untuk peserta lain yang belum berhasil,** jangan berkecil hati! Tantangan ini adalah latihan forensik metadata yang sangat baik. Teruslah belajar membaca "label digital" dari setiap gambar, karena di era AI generatif ini, kemampuan tersebut semakin krusial.
 
-_"Satu-satunya cara agar tidak menjadi pameran di museum digital adalah dengan belajar membaca labelnya sendiri."_
+*"Satu-satunya cara agar tidak menjadi pameran di museum digital adalah dengan belajar membaca labelnya sendiri."*
 
 Sampai jumpa di tantangan berikutnya! 👋

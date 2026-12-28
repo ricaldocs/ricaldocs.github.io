@@ -1,6 +1,5 @@
 @use '../abstracts/breakpoints' as bp;
 
-// Menu Profil bergaya daftar: panel membulat, baris ikon + label, pemisah tebal
 @include bp.lg {
   html #sidebar .profile-menu .dropdown-menu {
     width: 16.5rem;
