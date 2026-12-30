@@ -35,4 +35,4 @@ clipboard:
   js: /assets/js/clipboard.min.js
 
 mathjax:
-  js: /assets/js/tex-mml-chtml.js
+  js: /assets/js/mathjax/tex-mml-chtml.js
