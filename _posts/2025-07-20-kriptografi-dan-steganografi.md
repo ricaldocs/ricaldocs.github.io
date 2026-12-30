@@ -4,6 +4,7 @@ description: Implementasi teknik kriptografi modern dan steganografi - Caesar Ci
 categories: [Cybersecurity, Cryptography] 
 tags: [cryptography]
 author: rical
+mermaid: true
 last_modified_at: 2026-08-17
 ---
 
@@ -30,7 +31,23 @@ Mekanisme:
 - Karakter non-alfabet tetap tidak berubah
 - Pergeseran >26 akan wrap-around (modulo 26)
 
-![alt text](../assets/img/posts/2025-07-20-kriptografi-dan-steganografi/shift-3.webp)
+```mermaid
+flowchart TD
+    subgraph Input["Input"]
+        direction LR
+        A["A"] --> D["D"]
+        B["B"] --> E["E"]
+        C["C"] --> F["F"]
+        D1["D"] --> G["G"]
+        E1["E"] --> H["H"]
+        F1["F"] --> I["I"]
+        X["X"] --> A2["A"]
+        Y["Y"] --> B2["B"]
+        Z["Z"] --> C2["C"]
+    end
+
+    style Input fill:none,stroke:currentColor
+```
 
 Implementasi dengan `tr`:
 
@@ -80,7 +97,34 @@ Catatan Penting:
 
 ## 2. Hashing vs. Enkripsi
 
-![Diagram Perbandingan Hashing vs. Enkripsi](/assets/img/posts/2025-07-20-kriptografi-dan-steganografi/hashing_vs_encryption.webp)
+```mermaid
+flowchart LR
+    subgraph Enc["Enkripsi"]
+        direction LR
+        E1["Enkripsi"]
+        E2["Teks Terenkripsi"]
+        E3["Dekripsi"]
+        E4["Plaintext"]
+
+        E1 --> E2
+        E2 --> E3
+        E3 --> E4
+        E4 --> E1
+    end
+
+    subgraph Hash["Hashing"]
+        direction LR
+        H1["Plaintext"]
+        H2["Fungsi Hash"]
+        H3["Hash Teks"]
+
+        H1 --> H2
+        H2 --> H3
+    end
+
+    style Enc fill:none,stroke:currentColor
+    style Hash fill:none,stroke:currentColor
+```
 
 ### Hash Function - One-Way Transformation
 

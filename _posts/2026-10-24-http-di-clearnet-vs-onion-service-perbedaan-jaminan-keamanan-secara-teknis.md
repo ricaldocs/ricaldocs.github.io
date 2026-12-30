@@ -4,11 +4,37 @@ description: Ulasan teknis perbedaan keamanan HTTP di Clearnet dan Onion Service
 categories: [The Onion Router, Dark Web]
 tags: [onion, tor, privacy]
 author: rical
+mermaid: true
 last_modified_at: 2026-10-24
 ---
 
-![alt text](../assets/img/posts/2026-10-24-http-di-clearnet-vs-onion-service-perbedaan-jaminan-keamanan-secara-teknis/pendahuluan.webp)
-_Perbandingan arsitektur keamanan HTTP di Clearnet vs Onion Service_
+```mermaid
+flowchart LR
+    subgraph OS["Onion Service"]
+        direction LR
+        CT["Client Tor"]
+        TC["Tor Circuit<br/>(enkripsi berlapis)"]
+        OSvc["Onion Service"]
+
+        CT -- "HTTP (payload)" --> TC
+        TC -- "HTTP (payload)" --> OSvc
+        TC -. "Enkripsi + auth<br/>disediakan Tor" .-> OSvc
+    end
+
+    subgraph CN["Clearnet"]
+        direction LR
+        C["Client"]
+        R["Router/ISP"]
+        S["Server"]
+
+        C -- "HTTP (plaintext)" --> R
+        R -- "HTTP (plaintext)" --> S
+        C -. "HTTPS = enkripsi + auth" .-> S
+    end
+
+    style OS fill:none,stroke:currentColor
+    style CN fill:none,stroke:currentColor
+```
 
 Dalam arsitektur jaringan modern, "HTTP" hanyalah protokol lapisan aplikasi, tingkat keamanannya sepenuhnya bergantung pada protokol transportasi di bawahnya. Di Clearnet, HTTP telanjang berarti teks polos, tanpa enkripsi dan tanpa autentikasi, namun di Onion Service, meskipun skema yang sama digunakan, lapisan bawahnya telah disediakan oleh jaringan Tor dengan enkripsi end-to-end dan autentikasi mandiri berbasis kriptografi kunci publik. Perbedaan ini berasal dari fakta bahwa Onion Service memigrasikan jaminan keamanan dari lapisan aplikasi (HTTPS/TLS) ke lapisan jaringan (Tor), sehingga HTTP "tidak perlu" dan "tidak seharusnya" untuk menambahkan HTTPS secara paksa dalam sebagian besar skenario.
 
@@ -26,8 +52,46 @@ Dalam skenario ini, HTTPS adalah satu-satunya sarana untuk menambal celah-celah 
 
 Keamanan Onion Service tidak berasal dari protokol lapisan aplikasi, melainkan dibangun ke dalam mekanisme pengalamatan dan routing.
 
-![alt text](../assets/img/posts/2026-10-24-http-di-clearnet-vs-onion-service-perbedaan-jaminan-keamanan-secara-teknis/titik-fondasi-onion-service.webp)
-_Fondasi keamanan Onion Service: alamat .onion sebagai kunci publik dan enkripsi end-to-end Tor circuit_
+```mermaid
+flowchart LR
+    subgraph Addr["Alamat .onion = Kunci Publik Ed25519"]
+        direction TB
+        A1["Alamat .onion<br/>(56 karakter)"]
+        A2["Kunci Publik<br/>Ed25519"]
+        A1 -- "encoding" --> A2
+    end
+
+    subgraph Rendezvous["Verifikasi Kriptografis (Rendezvous)"]
+        direction TB
+        CT["Client Tor"]
+        RP["Rendezvous Point"]
+        OSvc["Onion Service"]
+
+        CT -- "1. Inisiasi koneksi" --> RP
+        RP -- "2. Verifikasi:<br/>Apakah server memegang<br/>private key yang cocok?" --> OSvc
+        OSvc -- "3. Bukti kepemilikan<br/>private key" --> RP
+        RP -- "4. Koneksi terbentuk" --> CT
+    end
+
+    subgraph E2E["Enkripsi End-to-End"]
+        direction TB
+        Cl["Client"]
+        R1["Relay 1"]
+        R2["Relay 2"]
+        OS2["Onion Service"]
+
+        Cl <-- "Enkripsi berlapis<br/>(relay hanya forwarding)" --> R1
+        R1 <-- "Tidak bisa dekripsi" --> R2
+        R2 <-- "Tidak bisa dekripsi" --> OS2
+    end
+
+    Addr --> Rendezvous
+    Rendezvous --> E2E
+
+    style Addr fill:none,stroke:currentColor
+    style Rendezvous fill:none,stroke:currentColor
+    style E2E fill:none,stroke:currentColor
+```
 
 Alamat.onion adalah kunci publik. Alamat Onion versi 3 (56 karakter) bukanlah nama domain yang diberikan oleh otoritas pusat mana pun, melainkan representasi encoding dari kunci publik Ed25519. Ketika klien Tor menginisiasi koneksi, protokol Rendezvous memverifikasi secara kriptografis apakah pihak server memegang kunci privat yang sesuai dengan alamat tersebut. Ini berarti alamat itu sendiri adalah bukti identitas. Jika memasukkan alamat yang benar, koneksi yang dibangun secara matematis terjamin hanya dapat mencapai pemegang kunci privat tersebut, tidak ada "pihak tengah" yang dapat menyamar.
 
@@ -45,15 +109,106 @@ Kedua, penandatanganan sertifikat dapat membocorkan privasi. Jika alamat .onion 
 
 Ketiga, browser telah menyesuaikan perilakunya. Tor Browser memperlakukan koneksi HTTP ke alamat .onion sebagai "aman secara default", tidak menampilkan peringatan "tidak aman", dan ikon onion di bilah alamat juga akan menunjukkan status aman untuk HTTP. Ini bukan kelalaian, melainkan pengakuan atas fakta bahwa keamanan disediakan oleh Tor.
 
-![alt text](../assets/img/posts/2026-10-24-http-di-clearnet-vs-onion-service-perbedaan-jaminan-keamanan-secara-teknis/mengapa-onion-service-tidak-perlu-https.webp)
-_Tiga alasan HTTPS tidak diperlukan di Onion Service_
+```mermaid
+flowchart TD
+    subgraph S1["① REDUNDANSI FUNGSI"]
+        direction TB
+        A1["Tor: enkripsi +<br/>auth + integritas"]
+        A2["HTTPS: enkripsi +<br/>auth + integritas"]
+        A3["→ Sama persis =<br/>MUBAZIR"]
+        A1 --> A3
+        A2 --> A3
+    end
+
+    subgraph S2["② HAMBATAN STRUKTURAL"]
+        direction TB
+        B1["CA tradisional<br/>bergantung DNS"]
+        B2[".onion TIDAK<br/>di sistem DNS"]
+        B3["SOOC / Onion-<br/>only CA<br/>belum adopsi luas"]
+        B4["Self-signed →<br/>PERINGATAN<br/>browser"]
+        B1 --> B4
+        B2 --> B4
+        B3 --> B4
+    end
+
+    subgraph S3["③ KEBOCORAN PRIVASI"]
+        direction TB
+        C1[".onion di CT Log"]
+        C2["Alamat<br/>tersembunyi<br/>jadi PUBLIK"]
+        C3["Bertentangan<br/>dengan<br/>tujuan privasi"]
+        C1 --> C2 --> C3
+    end
+
+    subgraph S4["④ BROWSER MENYESUAIKAN"]
+        direction TB
+        D1["Tor Browser:<br/>HTTP .onion =<br/>AMAN default"]
+        D2["Tidak ada<br/>peringatan 'tidak<br/>aman'"]
+        D3["Ikon onion =<br/>status aman"]
+        D4["Pengakuan:<br/>keamanan<br/>disediakan Tor"]
+        D1 --> D4
+        D2 --> D4
+        D3 --> D4
+    end
+
+    Target["HTTPS di Onion<br/>Service<br/>TIDAK PERLU<br/>(bahkan<br/>kontraproduktif)"]
+
+    S1 --> Target
+    S2 --> Target
+    S3 --> Target
+    S4 --> Target
+
+    style S1 fill:none,stroke:currentColor
+    style S2 fill:none,stroke:currentColor
+    style S3 fill:none,stroke:currentColor
+    style S4 fill:none,stroke:currentColor
+```
 
 ### 4. Pengecualian dan Skenario Khusus
 
 Perlu ditekankan bahwa keamanan Onion Service memiliki batas cakupan, dari Tor Browser hingga proses Tor di sisi server. Jika arsitektur deployment Onion Service adalah "onion tunnel" (yaitu proses Tor berada di host A, sementara server web sebenarnya berada di host B, dan koneksi antara A dan B tidak terenkripsi), maka keamanan dari titik B ke server web akan rusak. Tor Project pernah mengirim email peringatan yang secara eksplisit menyebutkan masalah ini, Tor Browser membuat asumsi keamanan berdasarkan premis bahwa koneksi internal Onion Service aman jika proses Tor dan server web tidak berada di mesin yang sama atau koneksinya tidak terenkripsi, maka asumsi tersebut tidak berlaku.
 
-![alt text](../assets/img/posts/2026-10-24-http-di-clearnet-vs-onion-service-perbedaan-jaminan-keamanan-secara-teknis/pengecualian-dan-skenario-khusus.webp)
-_Batas cakupan keamanan Onion Service_
+```mermaid
+flowchart LR
+    subgraph CDN["CDN/Reverse Proxy (Rentan!)"]
+        direction LR
+        C1["Client"]
+        P1["CDN/Proxy<br/>(third-party)"]
+        O1["Origin Server"]
+
+        C1 -- "Tor (aman)" --> P1
+        P1 -- "Koneksi TIDAK aman<br/>(proxy ke origin)" --> O1
+        P1 -. "RISIKO: Jalur proxy ke origin<br/>tidak terenkripsi" .-> O1
+    end
+
+    subgraph Tunnel["Onion Tunnel (Rentan!)"]
+        direction LR
+        HA["Host A<br/>(Tor Process)"]
+        HB["Host B<br/>(Web Server)"]
+
+        HA -- "Koneksi TIDAK terenkripsi<br/>(jaringan internal)" --> HB
+        HA -. "RISIKO: Titik B ke server<br/>tidak terenkripsi" .-> HB
+    end
+
+    subgraph Safe["Deployment Aman (Normal)"]
+        direction LR
+        HA2["Host A<br/>(Tor Process +<br/>Web Server)"]
+        WS["Web Server"]
+
+        HA2 -- "Koneksi internal<br/>(loopback/terenkripsi)" --> WS
+        HA2 -. "Aman: Tor + Web Server<br/>di mesin yang sama" .-> WS
+    end
+
+    Warn["Peringatan:<br/>Asumsi keamanan<br/>Tor Browser<br/>TIDAK berlaku"]
+    SafeOut["Kesimpulan:<br/>Keamanan end-to-<br/>end terjaga"]
+
+    CDN -- "✗ Rentan" --> Warn
+    Tunnel -- "✗ Rentan" --> Warn
+    Safe -- "✓ Aman" --> SafeOut
+
+    style CDN fill:none,stroke:currentColor
+    style Tunnel fill:none,stroke:currentColor
+    style Safe fill:none,stroke:currentColor
+```
 
 Selain itu, jika Onion Service menggunakan CDN atau reverse proxy pihak ketiga sebagai frontend, dan jalur dari proxy ke server asal tidak aman, maka keamanan end-to-end juga akan terputus. Ini adalah jebakan implementasi, bukan cacat desain protokol.
 
