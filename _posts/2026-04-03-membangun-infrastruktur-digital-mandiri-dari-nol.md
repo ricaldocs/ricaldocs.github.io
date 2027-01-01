@@ -4,7 +4,7 @@ description: "Ingin lepas dari raksasa teknologi? Pelajari cara membangun infras
 categories: [Digital Independence]
 tags: [self-hosted, docker, podman, privacy, firewall, chantik, chacha20]
 author: rical
-last_modified_at: 2026-12-26
+last_modified_at: 2027-01-01
 pin: true
 image:
   path: /assets/img/posts/2026-04-03-membangun-infrastruktur-digital-mandiri-dari-nol/thumbnail.webp
@@ -420,29 +420,30 @@ Untuk membangun lapisan ketiga, mulai dari [Integrasi Wazuh ke Grafana: Unified 
 - [Panduan Konfigurasi External Storage di Nextcloud](https://docs.ricalnet.my.id/posts/panduan-konfigurasi-external-storage-di-nextcloud/)
 - [Nextcloud Talk HPB: Podman, Nginx, Cloudflare, TURN](https://docs.ricalnet.my.id/posts/nextcloud-talk-hpb-podman-nginx-cloudflare-turn/)
 
-### Communications
+### DNS Server
 - [Deploy Technitium DNS Server sebagai DoH Privat di Debian dengan Podman Caddy dan Cloudflare Tunnel](https://docs.ricalnet.my.id/posts/deploy-technitium-dns-server-sebagai-doh-privat-di-debian-dengan-podman-caddy-dan-cloudflare-tunnel/)
 - [Instalasi dan Konfigurasi Pi-hole untuk Blokir Iklan di Seluruh Jaringan](https://docs.ricalnet.my.id/posts/instalasi-dan-konfigurasi-pi-hole-untuk-blokir-iklan-di-seluruh-jaringan/)
-- [Panduan Aktivis untuk Menyebarkan Tor Bridge Obfs4](https://docs.ricalnet.my.id/posts/panduan-aktivis-untuk-menyebarkan-tor-bridge-obfs4/)
-- [Panduan Deployment Matrix Synapse Self-Hosted dengan Mautrix Bridge WhatsApp dan Telegram](https://docs.ricalnet.my.id/posts/panduan-deployment-matrix-synapse-self-hosted-dengan-mautrix-bridge-whatsapp-dan-telegram/)
-
-### Dashboard
-- [Cara Install Homarr: Dashboard Server Modern dan Rapi](https://docs.ricalnet.my.id/posts/cara-install-homarr-dashboard-server-modern-dan-rapi/)
 
 ### Monitoring
 - [Panduan Lengkap Deploy Monitoring Stack Self-Hosted dengan Podman, Prometheus, dan Grafana](https://docs.ricalnet.my.id/posts/panduan-lengkap-deploy-monitoring-stack-self-hosted-dengan-podman-prometheus-dan-grafana/)
 
+#### Wazuh
 - [Panduan Lengkap Instalasi dan Konfigurasi Wazuh](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-dan-konfigurasi-wazuh/)
-
 - [Konfigurasi Wazuh Agent untuk Keamanan Host: FIM, Rootcheck, dan SCA](https://docs.ricalnet.my.id/posts/konfigurasi-wazuh-agent-untuk-keamanan-host-fim-rootcheck-dan-sca)
-
 - [Integrasi Wazuh ke Grafana: Unified SOC Dashboard dengan Plugin Data Source](https://docs.ricalnet.my.id/posts/integrasi-wazuh-ke-grafana-unified-soc-dashboard-dengan-plugin-data-source/)
+
+#### Dashboard
+- [Cara Install Homarr: Dashboard Server Modern dan Rapi](https://docs.ricalnet.my.id/posts/cara-install-homarr-dashboard-server-modern-dan-rapi/)
 
 ### Multimedia
 - [Instalasi Jellyfin untuk Media Server Pribadi](https://docs.ricalnet.my.id/posts/instalasi-jellyfin-untuk-media-server-pribadi/)
 
-### Password Manager
+### Vault / Password Manager
 - [Panduan Self-Hosting Vaultwarden untuk Password Manager Mandiri](https://docs.ricalnet.my.id/posts/panduan-self-hosting-vaultwarden-untuk-password-manager-mandiri/)
+
+### Private Chat Server
+- [Panduan Deployment Matrix Synapse Self-Hosted dengan Mautrix Bridge WhatsApp dan Telegram](https://docs.ricalnet.my.id/posts/panduan-deployment-matrix-synapse-self-hosted-dengan-mautrix-bridge-whatsapp-dan-telegram/)
+- [Panduan Lengkap Konfigurasi MatrixRTC dengan Synapse, LiveKit, dan Caddy](https://docs.ricalnet.my.id/posts/panduan-lengkap-konfigurasi-matrixrtc-dengan-synapse-livekit-dan-caddy/)
 
 ### Single Sign-On (SSO)
 - [Panduan Self-Hosting Authentik untuk Digital Independence](https://docs.ricalnet.my.id/posts/panduan-self-hosting-authentik-untuk-digital-independence/)
@@ -469,6 +470,9 @@ Untuk membangun lapisan ketiga, mulai dari [Integrasi Wazuh ke Grafana: Unified 
 - [Membangun VoIP Server](https://docs.ricalnet.my.id/posts/membangun-voip-server/)
 - [Panduan Membangun 5G Core Sendiri Menggunakan Open5GS dan UERANSIM](https://docs.ricalnet.my.id/posts/panduan-membangun-5g-core-sendiri-menggunakan-open5gs-dan-ueransim/)
 - [Uji Ketahanan 5G Core terhadap Serangan DDoS dengan Open5GS dan UERANSIM](https://docs.ricalnet.my.id/posts/uji-ketahanan-5g-core-terhadap-serangan-ddos-dengan-open5gs-dan-ueransim/)
+
+### The Onion Router
+- [Panduan Aktivis untuk Menyebarkan Tor Bridge Obfs4](https://docs.ricalnet.my.id/posts/panduan-aktivis-untuk-menyebarkan-tor-bridge-obfs4/)
 
 ### Wiki
 - [Panduan Lengkap Instalasi MediaWiki untuk Digital Independence](https://docs.ricalnet.my.id/posts/panduan-lengkap-instalasi-mediawiki-untuk-digital-independence/)

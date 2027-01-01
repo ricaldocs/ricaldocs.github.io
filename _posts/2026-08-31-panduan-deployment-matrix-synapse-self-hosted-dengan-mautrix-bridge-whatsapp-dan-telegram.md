@@ -4,10 +4,7 @@ description: Panduan lengkap deploy Matrix Synapse self-hosted dengan Mautrix br
 categories: [Digital Independence, Communications]
 tags: [self-hosted, matrix protocol, podman]
 author: rical
-last_modified_at: 2026-10-11
-image:
-  path: /assets/img/posts/2025-09-14-cara-instal-matrix-synapse-dengan-docker-untuk-komunikasi-yang-aman-dan-privat/mind-map.webp
-  lqip: data:image/webp;base64,UklGRpoAAABXRUJQVlA4WAoAAAAQAAAADwAABwAAQUxQSDIAAAARL0AmbZurmr57yyIiqE8oiG0bejIYEQTgqiDA9vqnsUSI6H+oAERp2HZ65qP/VIAWAFZQOCBCAAAA8AEAnQEqEAAIAAVAfCWkAALp8sF8rgRgAP7o9FDvMCkMde9PK7euH5M1m6VWoDXf2FkP3BqV0ZYbO6NA/VFIAAAA
+last_modified_at: 2027-01-01
 ---
 
 ## Membangun Infrastruktur Komunikasi Terdesentralisasi dan Mengapa Ini Penting
@@ -473,9 +470,5 @@ dipen ps element-web synapse-mautrix synapse
   │   (External API)    │  │  (MTProto API)      │
   └─────────────────────┘  └─────────────────────┘
 ```
-
-## Mind Map
-
-![alt text](../assets/img/posts/2025-09-14-cara-instal-matrix-synapse-dengan-docker-untuk-komunikasi-yang-aman-dan-privat/mind-map.webp)
 
 Konfigurasi ini menggunakan `127.0.0.1` untuk jaringan lokal. Untuk deployment produksi, ganti dengan domain yang valid, aktifkan TLS/HTTPS (gunakan reverse proxy seperti Caddy atau Nginx), dan ubah password default dengan password yang kuat.
