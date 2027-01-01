@@ -1,6 +1,6 @@
 ---
 title: Panduan Deployment Matrix Synapse Self-Hosted dengan Mautrix Bridge WhatsApp & Telegram
-description: Panduan lengkap deploy Matrix Synapse self-hosted dengan Mautrix bridge WhatsApp dan Telegram. Bangun infrastruktur komunikasi terdesentralisasi dengan PostgreSQL, Element Web & Podman.
+description: Panduan lengkap deploy Matrix Synapse self-hosted dengan Mautrix bridge WhatsApp & Telegram. Bangun komunikasi terdesentralisasi dengan PostgreSQL, Element Web & Podman.
 categories: [Digital Independence, Communications]
 tags: [self-hosted, matrix protocol, podman]
 author: rical
@@ -17,7 +17,7 @@ Dengan menyelesaikan panduan ini, akan memiliki:
 
 1. Matrix Synapse Homeserver untuk server komunikasi yang sepenuhnya di bawah kendali, dengan federasi ke jaringan Matrix global
 2. Mautrix Bridges sebagai jembatan yang menghubungkan server ke WhatsApp dan Telegram, memungkinkan pengguna mengakses kedua platform dari satu antarmuka
-3. Element Web untuk antarmuka pengguna yang elegan untuk mengakses semua komunikasi 
+3. Element Web untuk antarmuka pengguna yang elegan untuk mengakses semua komunikasi
 
 ### Arsitektur yang Dibangun
 
@@ -48,13 +48,13 @@ Untuk Profesional (SysAdmin/DevOps):
 
 Sebelum memulai, pastikan memiliki:
 
-| Komponen | Minimum                 | Rekomendasi                       |
-| -------- | ----------------------- | --------------------------------- |
-| CPU      | 2 core                  | 4+ core                           |
-| RAM      | 4 GB                    | 8+ GB                             |
-| Storage  | 20 GB                   | 50+ GB SSD                        |
-| OS       | Debian 11/12            | Debian 12 atau Ubuntu 22.04 LTS   |
-| Network  | Koneksi internet stabil | Koneksi dengan bandwidth simetris |
+| Komponen | Minimum | Rekomendasi |
+| -------- | ------- | ----------- |
+| CPU | 2 core | 4+ core |
+| RAM | 4 GB | 8+ GB |
+| Storage | 20 GB | 50+ GB SSD |
+| OS | Debian 11/12 | Debian 12 atau Ubuntu 22.04 LTS |
+| Network | Koneksi internet stabil | Koneksi dengan bandwidth simetris |
 
 ### Konsep Kunci yang Perlu Dipahami
 
@@ -130,8 +130,8 @@ Akan memiliki:
 
 Panduan ini dibangun di atas tiga pilar:
 
-1. Kemandirian Digital - memiliki kendali penuh atas data dan komunikasi 
-2. Privasi by Design - Tidak ada pihak ketiga yang dapat mengakses percakapan 
+1. Kemandirian Digital - memiliki kendali penuh atas data dan komunikasi
+2. Privasi by Design - Tidak ada pihak ketiga yang dapat mengakses percakapan
 3. Interoperabilitas - Terhubung dengan platform lain tanpa kehilangan kendali
 
 Setelah selesai, akan memiliki platform komunikasi yang dapat dikembangkan lebih lanjut dengan menambahkan bridge untuk Signal, IRC, Discord, atau mengintegrasikan dengan sistem otomatisasi dan bot. Yang terpenting, memulai perjalanan menuju kemandirian digital yang sesungguhnya.
@@ -169,6 +169,7 @@ podman network create matrix-network
 Network `matrix-network` memungkinkan container-container berkomunikasi melalui hostname yang didefinisikan dalam compose file. Tanpa network custom, container hanya dapat berkomunikasi melalui IP dinamis yang tidak dapat diprediksi.
 
 Setup Direktori Data:
+
 ```bash
 mkdir -p synapse-data
 ```
@@ -206,6 +207,7 @@ sleep 30
 Mengapa sleep 30 detik? Memberikan waktu bagi container PostgreSQL untuk inisialisasi dan Synapse untuk melakukan koneksi pertama.
 
 Konfigurasi Database PostgreSQL:
+
 ```bash
 sudo nano synapse-data/homeserver.yaml
 ```
@@ -227,12 +229,12 @@ database:
 
 Penjelasan Parameter Database:
 
-| Parameter        | Fungsi                                                                          |
-| ---------------- | ------------------------------------------------------------------------------- |
+| Parameter | Fungsi |
+| --------- | ------ |
 | `name: psycopg2` | Driver PostgreSQL untuk Python, lebih performan dibanding SQLite untuk produksi |
-| `host: postgres` | Hostname container PostgreSQL dalam network `matrix-network`                    |
-| `cp_min: 5`      | Minimum connection pool untuk menghindari overhead koneksi                      |
-| `cp_max: 10`     | Maximum connection pool untuk mencegah overload database                        |
+| `host: postgres` | Hostname container PostgreSQL dalam network `matrix-network` |
+| `cp_min: 5` | Minimum connection pool untuk menghindari overhead koneksi |
+| `cp_max: 10` | Maximum connection pool untuk mencegah overload database |
 
 ### 2.4 Restart Synapse dengan PostgreSQL
 
@@ -245,6 +247,7 @@ dipen logs synapse
 Setelah mengganti konfigurasi database dari SQLite ke PostgreSQL, Synapse akan secara otomatis membuat skema database yang diperlukan di PostgreSQL. Password `CHANGE_ME_POSTGRES_PASSWORD` harus sesuai dengan password yang terdefinisi di `.env` file.
 
 Verifikasi file yang dihasilkan:
+
 ```bash
 ls -la synapse-data/
 ```
@@ -268,9 +271,180 @@ Buka `http://127.0.0.1:9518` untuk verifikasi homeserver berjalan.
 
 ![alt text](../assets/img/posts/2025-09-14-cara-instal-matrix-synapse-dengan-docker-untuk-komunikasi-yang-aman-dan-privat/synapse-running.webp)
 
-## 3. Deployment Mautrix Bridges
+## 3. Integrasi Matrix Authentication Service (MAS) dengan SSO Authentik
 
-### 3.1 Persiapan Environment
+Matrix Authentication Service (MAS) mengambil alih seluruh urusan login dari Synapse. Ibaratnya, Synapse tetap menjadi "ruang keluarga", sedangkan MAS menjadi "penjaga pintu". MAS dibutuhkan oleh klien generasi baru seperti Element X. Pada konfigurasi ini registrasi mandiri dan login password dimatikan, sehingga pengguna hanya masuk lewat SSO Authentik.
+
+### 3.1 Prasyarat
+
+| Kebutuhan | Keterangan |
+| --------- | ---------- |
+| Synapse | Versi 1.136.0 atau lebih baru |
+| Domain dan TLS | `matrix.yourdomain.com` dan `mas.yourdomain.com` |
+| Authentik | Sudah berjalan, misalnya di `auth.yourdomain.com` |
+| Reverse proxy | Contoh di bab ini memakai Caddy |
+
+> Bab ini tidak bisa dijalankan dengan `server_name: 127.0.0.1`. `server_name` tidak dapat diganti setelah server berjalan, jadi untuk produksi ulangi langkah 2.2 dengan domain asli (contoh di sini: `matrix.yourdomain.com`) pada direktori data dan database yang masih kosong.
+{: .prompt-danger}
+
+> Dengan MAS, `register_new_matrix_user` (langkah 2.5) tidak dipakai lagi. Untuk instalasi baru, lewati langkah tersebut. Jika server sudah memiliki pengguna, backup lalu migrasikan dahulu dengan `mas-cli syn2mas` mengikuti [panduan migrasi resmi](https://element-hq.github.io/matrix-authentication-service/setup/migration.html).
+{: .prompt-warning}
+
+### 3.2 Siapkan Database MAS
+
+Buat secret terlebih dahulu:
+
+```bash
+openssl rand -hex 32   # password database MAS
+openssl rand -hex 32   # secret bersama Synapse <-> MAS
+```
+
+Buat user dan database. Sesuaikan nama container PostgreSQL milik Synapse dengan hasil `podman ps`.
+
+```bash
+podman exec -it synapse-postgres psql -U synapse -d synapse \
+  -c "CREATE USER mas WITH PASSWORD 'CHANGE_ME_MAS_DB_PASSWORD';" \
+  -c "CREATE DATABASE mas OWNER mas;"
+```
+
+### 3.3 Konfigurasi Authentik
+
+1. Buka Applications → New Application.
+2. Buat Application dengan slug `mas`.
+3. Pilih provider OAuth2/OpenID.
+4. Isi parameter berikut:
+   - Authorization Flow: default-provider-authorization-implicit-consent (Authorize Application)
+   - Client type: Confidential
+   - Redirect URI (Strict): `https://mas.yourdomain.com/upstream/callback/01HFRQFT5QFMJFGF01P7JAV2ME`
+   - Logout URI: `https://mas.yourdomain.com/upstream/backchannel-logout/01HFRQFT5QFMJFGF01P7JAV2ME` (metode Back-channel)
+   - Signing Key: authentik Self-signed Certificate
+   - Scopes: `openid`, `profile`, `email`
+5. Catat Client ID dan Client Secret.
+
+### 3.4 Konfigurasi MAS
+
+Generate konfigurasi awal:
+
+```bash
+cd ~/digital-independence/synapse/
+mkdir -p mas-data
+podman run --rm ghcr.io/element-hq/matrix-authentication-service:latest \
+  config generate > mas-data/config.yaml
+nano mas-data/config.yaml
+```
+
+Pertahankan blok `secrets` dan `listeners` hasil generate, lalu sesuaikan blok berikut:
+
+```yaml
+http:
+  public_base: https://mas.yourdomain.com/
+  issuer: https://mas.yourdomain.com/
+
+database:
+  uri: postgresql://mas:CHANGE_ME_MAS_DB_PASSWORD@postgres:5432/mas
+
+passwords:
+  enabled: false
+  schemes:
+  - version: 1
+    algorithm: argon2id
+  minimum_complexity: 3
+
+matrix:
+  kind: synapse
+  homeserver: "yourdomain.com"
+  endpoint: "http://synapse:8008/"
+  secret: "CHANGE_ME_SHARED_SECRET"
+
+account:
+  password_registration_enabled: false
+  password_change_allowed: false
+  password_recovery_enabled: false
+  email_change_allowed: false
+
+upstream_oauth2:
+  providers:
+    - id: 01HFRQFT5QFMJFGF01P7JAV2ME
+      human_name: Authentik
+      issuer: "https://auth.yourdomain.com/application/o/mas/"
+      client_id: "CHANGE_ME_CLIENT_ID"
+      client_secret: "CHANGE_ME_CLIENT_SECRET"
+      token_endpoint_auth_method: client_secret_basic
+      scope: "openid profile email"
+      on_backchannel_logout: logout_browser_only
+      additional_authorization_parameters:
+        prompt: "{% if logged_out %}login{% endif %}"
+      claims_imports:
+        localpart:
+          action: require
+          template: "{{ user.preferred_username | lower }}"
+        displayname:
+          action: suggest
+          template: "{{ user.name }}"
+        email:
+          action: suggest
+          template: "{{ user.email }}"
+```
+
+> `endpoint` memakai port yang didengarkan Synapse di dalam container. Panduan ini memakai `9518`. Jika listener Anda di `8008`, gunakan `8008`.
+{: .prompt-info}
+
+### 3.5 Konfigurasi Synapse
+
+```bash
+sudo nano synapse-data/homeserver.yaml
+```
+
+```yaml
+public_baseurl: "https://matrix.yourdomain.com/"
+
+matrix_authentication_service:
+  enabled: true
+  endpoint: "http://mas:8080/"
+  secret: "CHANGE_ME_SHARED_SECRET"
+
+enable_registration: false
+password_config:
+  enabled: false
+```
+
+Pastikan listener memakai `x_forwarded: true`. Hapus `oidc_providers`, `session_lifetime`, `refresh_token_lifetime`, dan `nonrefreshable_access_token_lifetime` jika ada. Opsi tersebut bentrok dengan MAS.
+
+### 3.6 Jalankan dan Verifikasi
+
+```bash
+dipen fresh synapse
+dipen logs synapse
+
+podman exec mas mas-cli doctor
+curl https://mas.yourdomain.com/.well-known/openid-configuration
+curl https://matrix.yourdomain.com/_matrix/client/v1/auth_metadata
+curl https://matrix.yourdomain.com/_matrix/client/v3/login
+```
+
+Hasil yang diharapkan: issuer menunjuk ke `https://mas.yourdomain.com/`, `/login` hanya menawarkan `m.login.sso`, dan Element Web mengarahkan pengguna ke Authentik.
+
+Setelah login pertama lewat SSO, jadikan akun Anda admin:
+
+```bash
+podman exec mas mas-cli manage promote-admin NAMA_PENGGUNA
+```
+
+### 3.7 Arsitektur Setelah Integrasi
+
+```
+Client (Element Web / Element X)
+        │
+        ├── login, logout, refresh ──▶ MAS (9525) ──▶ Authentik (SSO)
+        │                               ▲   │
+        │                   verifikasi  │   │ provisioning user
+        │                   token       │   ▼
+        └── API Matrix lainnya ──────▶ Synapse (9518) ◀──▶ Mautrix Bridges
+```
+
+## 4. Deployment Mautrix Bridges
+
+### 4.1 Persiapan Environment
 
 ```bash
 dipen env synapse-mautrix
@@ -278,19 +452,20 @@ dipen env synapse-mautrix
 
 `.env` file berisi variabel environment yang digunakan oleh semua service Mautrix. Pastikan `POSTGRES_PASSWORD` konsisten dengan yang digunakan di Synapse.
 
-### 3.2 Initial Bridge Configuration
+### 4.2 Initial Bridge Configuration
 
 ```bash
 dipen up synapse-mautrix
-sleep 10 
+sleep 10
 dipen down synapse-mautrix
 ```
 
 Mengapa up-down cycle? Proses ini membuat container generate konfigurasi default dan file `registration.yaml` yang diperlukan untuk registrasi bridge sebagai Application Service di Synapse.
 
-### 3.3 Konfigurasi Bridge
+### 4.3 Konfigurasi Bridge
 
 WhatsApp Bridge Configuration:
+
 ```bash
 nano mautrix-whatsapp-data/config.yaml
 ```
@@ -298,13 +473,14 @@ nano mautrix-whatsapp-data/config.yaml
 Parameter yang perlu disesuaikan tersedia di repositori GitHub Digital Independence: [config.mautrix-whatsapp.yaml](https://git.privoss.web.id/Privoss/digital-independence/src/branch/main/synapse/templates/config.mautrix-whatsapp.yaml)
 
 Telegram Bridge Configuration:
+
 ```bash
 nano mautrix-telegram-data/config.yaml
 ```
 
 Parameter yang perlu disesuaikan tersedia di repositori GitHub Digital Independence: [config.mautrix-telegram.yaml](https://git.privoss.web.id/Privoss/digital-independence/src/branch/main/synapse/templates/config.mautrix-telegram.yaml)
 
-### 3.4 Generate Registration Files
+### 4.4 Generate Registration Files
 
 Generate file registrasi dengan menjalankan bridge:
 
@@ -321,7 +497,7 @@ Bridge akan mengenerate `registration.yaml` yang berisi informasi Application Se
 - `hs_token`: Token untuk autentikasi dari Synapse ke bridge
 - `namespaces`: Definisi room alias dan user ID yang dihandle bridge
 
-### 3.5 Registrasi Bridge ke Synapse
+### 4.5 Registrasi Bridge ke Synapse
 
 ```bash
 sudo cp mautrix-whatsapp-data/registration.yaml ~/digital-independence/synapse/synapse-data/mautrix-whatsapp-registration.yaml
@@ -337,9 +513,10 @@ ls -la ~/digital-independence/synapse/synapse-data/
 
 UID 100990 adalah UID dari user `synapse` dalam container. Perubahan kepemilikan diperlukan agar Synapse dapat membaca file registration.
 
-### 3.6 Integrasi ke Synapse
+### 4.6 Integrasi ke Synapse
 
 Tambahkan ke homeserver.yaml:
+
 ```bash
 sudo nano ~/digital-independence/synapse/synapse-data/homeserver.yaml
 ```
@@ -356,7 +533,7 @@ app_service_config_files:
 
 Synapse akan membaca semua registration file di direktori yang ditentukan dan memuat bridge sebagai Application Service. Setiap bridge akan memiliki ruang nama sendiri untuk user dan room alias.
 
-### 3.7 Restart Mautrix Services
+### 4.7 Restart Mautrix Services
 
 ```bash
 dipen up synapse-mautrix
@@ -366,7 +543,7 @@ Verifikasi:
 - Pastikan bridge terhubung ke Synapse
 - Periksa apakah `registration.yaml` terbaca oleh Synapse
 
-### 3.8 Pembuatan Database Terpisah
+### 4.8 Pembuatan Database Terpisah
 
 Buat database terpisah untuk setiap bridge:
 
@@ -383,13 +560,14 @@ CREATE DATABASE mautrix_whatsapp;
 Memisahkan database per bridge memberikan isolasi data yang lebih baik, memudahkan backup dan restore individual, serta mencegah tabel yang bertabrakan. Masing-masing bridge akan memiliki schema sendiri.
 
 Restart Services:
+
 ```bash
 dipen fresh synapse-mautrix
 sleep 10
 dipen fresh synapse
 ```
 
-## 4. Deployment Element Web
+## 5. Deployment Element Web
 
 Element Web adalah client Matrix yang paling umum digunakan, menyediakan antarmuka pengguna untuk mengakses homeserver.
 
@@ -415,30 +593,34 @@ Buka `http://127.0.0.1:9502` di browser.
 ![Privoss Chat](../assets/img/posts/2025-09-14-cara-instal-matrix-synapse-dengan-docker-untuk-komunikasi-yang-aman-dan-privat/privoss-chat.webp)
 _Privoss Chat_
 
-## 5. Verifikasi dan Troubleshooting
+## 6. Verifikasi dan Troubleshooting
 
-### 5.1 Cek Status Container
+### 6.1 Cek Status Container
+
 ```bash
 dipen ps element-web synapse-mautrix synapse
 ```
 
-### 5.3 Masalah Umum
+### 6.2 Masalah Umum
 
-| Masalah                           | Solusi                                                             |
-| --------------------------------- | ------------------------------------------------------------------ |
-| Bridge tidak terhubung ke Synapse | Periksa `homeserver.address` dan network connectivity              |
-| Registration file tidak terbaca   | Periksa permission file (UID 100990) dan path di `homeserver.yaml` |
-| Database connection error         | Verifikasi password PostgreSQL di `.env` dan konfigurasi bridge    |
-| Enkripsi tidak berfungsi          | Pastikan `encryption.require: true` di bridge config               |
+| Masalah | Solusi |
+| ------- | ------ |
+| Bridge tidak terhubung ke Synapse | Periksa `homeserver.address` dan network connectivity |
+| Registration file tidak terbaca | Periksa permission file (UID 100990) dan path di `homeserver.yaml` |
+| Database connection error | Verifikasi password PostgreSQL di `.env` dan konfigurasi bridge |
+| Enkripsi tidak berfungsi | Pastikan `encryption.require: true` di bridge config |
 
-### 5.4 Test Bridge
+### 6.3 Test Bridge
+
 1. Login ke Element Web dengan akun admin
-2. Start chat `@telegrambot:matrix.yourdomain.com` dan `@whatsappbot:matrix.yourdomain.com` 
+2. Start chat `@telegrambot:matrix.yourdomain.com` dan `@whatsappbot:matrix.yourdomain.com`
 3. Kirim `help` untuk melihat perintah bridge
 4. Login ke WhatsApp dengan `login qr`
+
    ![alt text](../assets/img/posts/2025-09-14-cara-instal-matrix-synapse-dengan-docker-untuk-komunikasi-yang-aman-dan-privat/wa-login.webp)
 
-6. Login ke Telegram dengan `login qr`
+5. Login ke Telegram dengan `login qr`
+
    ![alt text](../assets/img/posts/2025-09-14-cara-instal-matrix-synapse-dengan-docker-untuk-komunikasi-yang-aman-dan-privat/telegram-login.webp)
 
 ## Ringkasan Arsitektur
